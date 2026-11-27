@@ -218,7 +218,6 @@ wc.blocksCheckout.registerCheckoutBlock({
 					billing_first_name: props.cart.billingAddress.first_name,
 					billing_last_name: props.cart.billingAddress.last_name,
 					billing_company: props.cart.billingAddress.company,
-					billing_company_vat: '', // TODO
 					billing_country: props.cart.billingAddress.country,
 					billing_address_1: props.cart.billingAddress.address_1,
 					billing_address_2: props.cart.billingAddress.address_2,
@@ -230,7 +229,7 @@ wc.blocksCheckout.registerCheckoutBlock({
 					shipping_first_name: props.cart.shippingAddress.first_name,
 					shipping_last_name: props.cart.shippingAddress.last_name,
 					shipping_company: props.cart.shippingAddress.company,
-					shipping_company_vat: '', // TODO
+					shipping_company_vat: checkout_state.getExtensionData().eascompliance?.company_vat || '',
 					shipping_country: props.cart.shippingAddress.country,
 					shipping_address_1: props.cart.shippingAddress.address_1,
 					shipping_address_2: props.cart.shippingAddress.address_2,
@@ -344,7 +343,7 @@ wc.blocksCheckout.registerCheckoutBlock({
 					speak: true,
 					type: 'snackbar',
 					id: 'eascompliance-notice-error'})
-				throw err
+				console.log(err)
 			} finally {
 				setLoading(false)
 			}
