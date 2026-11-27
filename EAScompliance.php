@@ -4503,8 +4503,21 @@ function eascompliance_order_createpostsaleorder($order)
 
         $tax_rate_id0 = eascompliance_tax_rate_id();
 
+        // try to take tax rate for shipping country
+        $tax_rate_country = $order->get_shipping_country();
+        if (!empty($tax_rate_country)) {
+            global $wpdb;
+            $tax_rates = $wpdb->get_results($wpdb->prepare("SELECT tax_rate_id, tax_rate_name, tax_rate  FROM {$wpdb->prefix}woocommerce_tax_rates WHERE tax_rate_country = %s", $tax_rate_country), ARRAY_A);
+            if ($wpdb->last_error) {
+                throw new Exception($wpdb->last_error);
+            }
+            if (!empty($tax_rates)) {
+                $tax_rate_id0 = $tax_rates[0]['tax_rate_id'];
+            }
+        }
+
         foreach ($order->get_items() as $k => &$order_item) {
-            $product_id = $order_item['variation_id'] ?: $cart_item['product_id'];
+            $product_id = $order_item['variation_id'] ?: $order_item['product_id'];
             $product = wc_get_product($product_id);
             if ($product === false) {
                continue;
