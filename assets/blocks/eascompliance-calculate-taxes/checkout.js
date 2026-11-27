@@ -203,6 +203,32 @@ wc.blocksCheckout.registerCheckoutBlock({
 			]
 		)
 
+		// block checkout while loading
+		useEffect(
+			() => {
+				try {
+					if (loading) {
+						window.eascompliance.block($('.wc-block-checkout__main'))
+					} else {
+						window.eascompliance.unblock($('.wc-block-checkout__main'))
+					}
+				} catch (e) {
+					console.log(e)
+				}
+
+				return () => {
+				}
+			},
+			// values to monitor
+			[
+				loading,
+			]
+			// monitored values names
+			, [
+				'loading'
+			]
+		)
+
 
 		//Calculate button click handler
 		const onCalculateClick = async () => {

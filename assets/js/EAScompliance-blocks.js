@@ -46,3 +46,25 @@
         element.dispatchEvent(event)
         return event
     }
+
+
+    //// block, unblock UI
+    window.eascompliance.unblock = function( $node ) {
+        $node.removeClass( 'processing' ).unblock()
+    }
+
+    window.eascompliance.is_blocked = function( $node ) {
+        return $node.is( '.processing' ) || $node.parents( '.processing' ).length
+    }
+
+    window.eascompliance.block = function( $node ) {
+        if ( ! window.eascompliance.is_blocked( $node ) ) {
+            $node.addClass( 'processing' ).block( {
+                message: null,
+                overlayCSS: {
+                    background: '#fff',
+                    opacity: 0.6
+                }
+            } )
+        }
+    }
