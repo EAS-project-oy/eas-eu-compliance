@@ -9111,7 +9111,7 @@ function eascompliance_woocommerce_update_options_settings_tab_compliance()
 
         // create attributes that did not exist //.
         $slug = eascompliance_woocommerce_settings_get_option_sql('easproj_hs6p_received');
-        if (!array_key_exists($slug, wc_get_attribute_taxonomy_labels())) {
+        if (!array_key_exists($slug, wc_get_attribute_taxonomy_labels()) && strpos($slug, 'meta_') !== 0 ) {
             $attr = array(
                 'id' => $slug,
                 'name' => 'HSCODE',
@@ -9127,7 +9127,7 @@ function eascompliance_woocommerce_update_options_settings_tab_compliance()
         };
 
         $slug = eascompliance_woocommerce_settings_get_option_sql('easproj_disclosed_agent');
-        if (!array_key_exists($slug, wc_get_attribute_taxonomy_labels())) {
+        if (!array_key_exists($slug, wc_get_attribute_taxonomy_labels()) && strpos($slug, 'meta_') !== 0) {
             $attr = array(
                 'id' => $slug,
                 'name' => 'Act as Disclosed Agent',
@@ -9164,7 +9164,7 @@ function eascompliance_woocommerce_update_options_settings_tab_compliance()
         }
 
         $slug = eascompliance_woocommerce_settings_get_option_sql('easproj_seller_reg_country');
-        if (!array_key_exists($slug, wc_get_attribute_taxonomy_labels())) {
+        if (!array_key_exists($slug, wc_get_attribute_taxonomy_labels()) && strpos($slug, 'meta_') !== 0) {
             $attr = array(
                 'id' => $slug,
                 'name' => 'Seller registration country',
@@ -9210,7 +9210,7 @@ function eascompliance_woocommerce_update_options_settings_tab_compliance()
         }
 
         $slug = eascompliance_woocommerce_settings_get_option_sql('easproj_originating_country');
-        if (!array_key_exists($slug, wc_get_attribute_taxonomy_labels())) {
+        if (!array_key_exists($slug, wc_get_attribute_taxonomy_labels()) && strpos($slug, 'meta_') !== 0) {
             $attr = array(
                 'id' => $slug,
                 'name' => 'Originating Country',
@@ -9256,7 +9256,7 @@ function eascompliance_woocommerce_update_options_settings_tab_compliance()
         }
 
         $slug = eascompliance_woocommerce_settings_get_option_sql('easproj_warehouse_country');
-        if (!array_key_exists($slug, wc_get_attribute_taxonomy_labels())) {
+        if (!array_key_exists($slug, wc_get_attribute_taxonomy_labels()) && strpos($slug, 'meta_') !== 0) {
             $attr = array(
                 'id' => $slug,
                 'name' => 'Warehouse country',
@@ -9319,7 +9319,7 @@ function eascompliance_woocommerce_update_options_settings_tab_compliance()
         };
 
         $slug = eascompliance_woocommerce_settings_get_option_sql('easproj_reduced_vat_group');
-        if (!array_key_exists($slug, wc_get_attribute_taxonomy_labels())) {
+        if (!array_key_exists($slug, wc_get_attribute_taxonomy_labels()) && strpos($slug, 'meta_') !== 0) {
             $attr = array(
                 'id' => $slug,
                 'name' => 'Reduced VAT for TBE',
