@@ -57,8 +57,15 @@
         return $node.is( '.processing' ) || $node.parents( '.processing' ).length
     }
 
-    window.eascompliance.block = function( $node ) {
+    window.eascompliance.block = async function( $node ) {
+
         if ( ! window.eascompliance.is_blocked( $node ) ) {
+
+            // make sure jquery-blockui plugin is already loaded
+            if (!(window.jQuery && typeof window.jQuery.fn.block === 'function')) {
+                return
+            }
+
             $node.addClass( 'processing' ).block( {
                 message: null,
                 overlayCSS: {

@@ -31,7 +31,7 @@ class EascomplianceCheckoutIntegration implements IntegrationInterface
             if (!wp_register_script(
                 'eascompliance-blocks',
                 plugins_url('/assets/js/EAScompliance-blocks.js', __FILE__),
-                array('EAScompliance', 'wc-blocks', 'jquery', 'wc-blocks-checkout', 'wc-settings'),
+                array('EAScompliance', 'jquery', 'wc-jquery-blockui', 'wc-blocks', 'wc-blocks-checkout', 'wc-settings'),
                 filemtime(__DIR__ . '/assets/js/EAScompliance-blocks.js'),
                 true
             )){
