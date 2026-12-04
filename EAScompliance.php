@@ -1262,6 +1262,47 @@ function eascompliance_log($level, $message, $vars = null, $callstack = false)
         }
     }
 
+    if ($callstack) {
+        $STRLEN_MAX = 100;
+        $trace = '';
+        $rn = 0;
+        foreach (debug_backtrace(1, 100) as $frame) {
+            $args = '';
+            if (isset($frame['args'])) {
+                $args = array();
+                foreach ($frame['args'] as $arg) {
+                    if (is_string($arg)) {
+                        $args[] = "'" . ( strlen($arg) > $STRLEN_MAX ? substr($arg, 0 ,$STRLEN_MAX/2) . "'...'" .substr($arg, -$STRLEN_MAX/2) : $arg ). "'";
+                    } elseif (is_array($arg)) {
+                        $j = json_encode($arg);
+                        $args[] = strlen($j) > $STRLEN_MAX ? substr($j, 0 ,$STRLEN_MAX/2) . "'...'" .substr($j, -$STRLEN_MAX/2): $j;
+                    } elseif (is_null($arg)) {
+                        $args[] = 'null';
+                    } elseif (is_bool($arg)) {
+                        $args[] = ($arg) ? 'Y' : 'N';
+                    } elseif (is_object($arg)) {
+                        $args[] = get_class($arg);
+                    } elseif (is_resource($arg)) {
+                        $args[] = get_resource_type($arg);
+                    } else {
+                        $args[] = $arg;
+                    }
+                }
+                $args = join(', ', $args);
+            }
+            $trace .= eascompliance_format('$rn $file:$line $class$type$function($args)',[
+                    'rn'=>"\n#" . str_pad($rn, 2, '0', STR_PAD_LEFT),
+                    'file'=>isset($frame['file']) ? (str_starts_with($frame['file'], ABSPATH) ? substr($frame['file'], strlen(ABSPATH)): $frame['file']) : '[internal function]',
+                    'line'=>isset($frame['line']) ? $frame['line'] : '',
+                    'class'=>isset($frame['class']) ? $frame['class'] : '',
+                    'type'=>isset($frame['type']) ? $frame['type'] : '',
+                    'function'=>$frame['function'],
+                    'args'=>isset($frame['args']) ? $args : '',
+            ]);
+            $rn++;
+        }
+    }
+
 
     // collect log data when blackbox-level enabled
     if (eascompliance_log_level('blackbox')) {
@@ -1288,6 +1329,9 @@ function eascompliance_log($level, $message, $vars = null, $callstack = false)
             $frix++;
         }
         $bb['stack'] = join('->', array_reverse($stack));
+        if ($callstack) {
+            $bb['callstack'] =   preg_split('/\n/', $trace);
+        }
 
         $bb['message'] = $txt;
         if (!empty($vars)) {
@@ -1334,46 +1378,7 @@ function eascompliance_log($level, $message, $vars = null, $callstack = false)
         $callstack = true;
     }
 
-
     if ($callstack) {
-        $STRLEN_MAX = 100;
-        $trace = '';
-        $rn = 0;
-        foreach (debug_backtrace(1, 100) as $frame) {
-            $args = '';
-            if (isset($frame['args'])) {
-                $args = array();
-                foreach ($frame['args'] as $arg) {
-                    if (is_string($arg)) {
-                        $args[] = "'" . ( strlen($arg) > $STRLEN_MAX ? substr($arg, 0 ,$STRLEN_MAX/2) . "'...'" .substr($arg, -$STRLEN_MAX/2) : $arg ). "'";
-                    } elseif (is_array($arg)) {
-                        $j = json_encode($arg);
-                        $args[] = strlen($j) > $STRLEN_MAX ? substr($j, 0 ,$STRLEN_MAX/2) . "'...'" .substr($j, -$STRLEN_MAX/2): $j;
-                    } elseif (is_null($arg)) {
-                        $args[] = 'null';
-                    } elseif (is_bool($arg)) {
-                        $args[] = ($arg) ? 'Y' : 'N';
-                    } elseif (is_object($arg)) {
-                        $args[] = get_class($arg);
-                    } elseif (is_resource($arg)) {
-                        $args[] = get_resource_type($arg);
-                    } else {
-                        $args[] = $arg;
-                    }
-                }
-                $args = join(', ', $args);
-            }
-            $trace .= eascompliance_format('$rn $file:$line $class$type$function($args)',[
-                'rn'=>"\n#" . str_pad($rn, 2, '0', STR_PAD_LEFT),
-                'file'=>isset($frame['file']) ? (str_starts_with($frame['file'], ABSPATH) ? substr($frame['file'], strlen(ABSPATH)): $frame['file']) : '[internal function]',
-                'line'=>isset($frame['line']) ? $frame['line'] : '',
-                'class'=>isset($frame['class']) ? $frame['class'] : '',
-                'type'=>isset($frame['type']) ? $frame['type'] : '',
-                'function'=>$frame['function'],
-                'args'=>isset($frame['args']) ? $args : '',
-            ]);
-            $rn++;
-        }
         $txt .= "\nCallstack: ". ABSPATH . $trace;
     }
 
@@ -2820,6 +2825,10 @@ function eascompliance_make_eas_api_request_json_from_order($order_id)
 
         // avoid -0
         $order_item_tax = $order_item->get_meta('VAT Amount');
+        if ($order_item_tax === '') {
+            // for orders created manually at admin page, there will be no 'VAT Amount', so we use $order_item['line_tax'] as in checkout process
+            $order_item_tax = (float)$order_item['line_tax'];
+        }
         $cost_provided_by_em = (float)number_format(((float)$order_item['line_total'] + (float)$order_item_tax) / $order_item['quantity'], 2, '.', '');
 
         $order_breakdown_item = array(
@@ -4781,6 +4790,19 @@ function eascompliance_recalculate_ajax()
 		$order = wc_get_order($order_id);
         $order_num = $order->get_order_number();
 
+        // for orders created manually at admin page, there will be no taxes so we calculate taxes as Recalculate button does
+        $calculate_tax_args = array(
+                'country'  => $order->get_shipping_country(),
+                'state'    => $order->get_shipping_state(),
+                'postcode' => $order->get_shipping_postcode(),
+                'city'     => $order->get_shipping_city(),
+        );
+
+        $order->calculate_taxes( $calculate_tax_args );
+        $order->calculate_totals( true );
+
+        $order->save();
+
 		eascompliance_order_createpostsaleorder($order);
 
 		eascompliance_log('info', "Sales order $order_id update successful", array('$order_id'=>$order_num));
@@ -6042,6 +6064,11 @@ function eascompliance_woocommerce_order_item_after_calculate_taxes($order_item,
         // set taxes from _item customs duties for 'taxable orders'
         $tax_rate_id0 = eascompliance_tax_rate_id();
         $order_item_tax = $order_item->get_meta('_item customs duties');
+
+        // let WC to calculate default taxes when they are not present in payload
+        if ($order_item_tax === '') {
+            return $order_item;
+        }
 
         eascompliance_log('place_order', 'setting taxes for order item name $name type $type amount $amount'
             , array('name' => $order_item->get_name(), 'type' => $order_item->get_type(), 'amount' => $order_item_tax));
