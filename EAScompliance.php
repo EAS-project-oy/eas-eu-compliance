@@ -289,9 +289,9 @@ function eascompliance_plugin_activation_hook() {
 
 register_uninstall_hook(__FILE__, 'eascompliance_plugin_uninstall_hook');
 function eascompliance_plugin_uninstall_hook() {
-    eascompliance_log('entry', 'function ' . __FUNCTION__ . '()');
-
     try {
+        eascompliance_log('entry', 'function ' . __FUNCTION__ . '()');
+
         set_error_handler('eascompliance_error_handler');
 
         eascompliance_plugin_status_change_notification('deleted');
@@ -305,8 +305,11 @@ function eascompliance_plugin_uninstall_hook() {
         }
 
     } catch (Exception $ex) {
-        eascompliance_log('error', $ex);
-        throw $ex;
+        // don't use eascompliance_log here due to this may fail if session table not exists
+        $logger = eascompliance_logger();
+        $logger->error($ex->getMessage());
+        // don't throw error because we want uninstall to work anyways
+        // throw $ex;
     } finally {
         restore_error_handler();
     }
@@ -755,8 +758,10 @@ function eascompliance_session_get(string $key) {
         return $value;
 
 	} catch (Exception $ex) {
-		eascompliance_log('error', $ex);
-		throw $ex;
+        // don't use eascompliance_log due to this may create recursion eascompliance_log -> eascompliance_session_get -> eascompliance_log
+        $logger = eascompliance_logger();
+        $logger->error($ex->getMessage());
+        throw $ex;
 	} finally {
 		restore_error_handler();
 	}
@@ -1474,7 +1479,8 @@ function eascompliance_shutdown_function_blackbox($session)
 
         eascompliance_session_set('blackbox', $blackbox_encoded);
 
-    } catch (Exception $ex) {
+    } catch (\Throwable $ex) {
+        // don't use eascompliance_log due to it may throw exceptions that prevents shutdown
         $logger->error($session . ' error ' . 'blackbox save to session failed, discarding: '. $ex->getMessage()
                 // log discarded blackbox if present
                 . (is_null($blackbox_encoded)?'':"\nBlackbox:".$blackbox_encoded));
@@ -1482,7 +1488,11 @@ function eascompliance_shutdown_function_blackbox($session)
         $eascompliance_blackbox = [['time'=>date_create('now')->format('c .u'), 'level'=>'error', 'session'=>$session
             , 'message'=>'blackbox restore from session failed, discarding: '. $ex->getMessage()]];
 
-        eascompliance_session_set('blackbox', null);
+        try {
+            eascompliance_session_set('blackbox', null);
+        } catch (\Throwable $ex2) {
+            $logger->error('could reset blackbox: ' . $ex2->getMessage());
+        }
     }
 }
 
