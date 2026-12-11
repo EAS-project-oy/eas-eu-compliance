@@ -2434,24 +2434,12 @@ function eascompliance_make_eas_api_request_json()
             $cost_provided_by_em = $woocommerce_wpml->multi_currency->prices->convert_price_amount_by_currencies($cost_provided_by_em, $wcml_currency_from, $wcml_currency_to);
         }
 
-        $id_provided_by_em = '' . $product->get_sku() === '' ? $k : $product->get_sku();
-        // append suffix if items with same id_provided_by_em already present in order_breakdown_items
-        $suffix = 1;
-        foreach($order_breakdown_items as $item) {
-            if ( $item['id_provided_by_em'] == $id_provided_by_em . ($suffix == 1 ? '' : "#{$suffix}") ) {
-                $suffix += 1;
-            }
-        }
-        if ($suffix > 1) {
-            $id_provided_by_em = $id_provided_by_em . "#{$suffix}";
-        }
-
         $hs6p_received = (string)eascompliance_coalesce(array(eascompliance_product_attribute_or_meta($product, 'easproj_hs6p_received'), get_option('easproj_default_hscode')));
 
         $order_breakdown_item = array(
             'short_description' => $product->get_name(),
             'long_description' => '',
-            'id_provided_by_em' => strval($id_provided_by_em),
+            'id_provided_by_em' => 'product_'.(string)$product_id,
             'quantity' => (int)$cart_item['quantity'],
             'cost_provided_by_em' => $cost_provided_by_em,
             'weight' => $product->get_weight() === '' ? 0 : floatval($product->get_weight()),
@@ -2821,18 +2809,6 @@ function eascompliance_make_eas_api_request_json_from_order($order_id)
 		}
 
 
-        $id_provided_by_em = '' . $product->get_sku() === '' ? $k : $product->get_sku();
-        // append suffix if items with same id_provided_by_em already present in order_breakdown_items
-        $suffix = 1;
-        foreach($order_breakdown_items as $item) {
-            if ( $item['id_provided_by_em'] == $id_provided_by_em . ($suffix == 1 ? '' : "#{$suffix}") ) {
-                $suffix += 1;
-            }
-        }
-        if ($suffix > 1) {
-            $id_provided_by_em = $id_provided_by_em . "#{$suffix}";
-        }
-
         // avoid -0
         $order_item_tax = $order_item->get_meta('VAT Amount');
         if ($order_item_tax === '') {
@@ -2844,7 +2820,7 @@ function eascompliance_make_eas_api_request_json_from_order($order_id)
         $order_breakdown_item = array(
             'short_description' => $product->get_name(),
             'long_description' => '',
-            'id_provided_by_em' => strval($id_provided_by_em),
+            'id_provided_by_em' => 'product_'.(string)$product_id,
             'quantity' => $order_item['quantity'],
             'cost_provided_by_em' => $cost_provided_by_em,
             'weight' => $product->get_weight() === '' ? 0 : floatval($product->get_weight()),
@@ -3081,18 +3057,6 @@ function eascompliance_make_eas_api_request_json_from_order2($order_id)
             $type_of_goods = 'GIFTCARD';
         }
 
-        $id_provided_by_em = '' . $product->get_sku() === '' ? $k : $product->get_sku();
-        // append suffix if items with same id_provided_by_em already present in order_breakdown_items
-        $suffix = 1;
-        foreach($order_breakdown_items as $item) {
-            if ( $item['id_provided_by_em'] == $id_provided_by_em . ($suffix == 1 ? '' : "#{$suffix}") ) {
-                $suffix += 1;
-            }
-        }
-        if ($suffix > 1) {
-            $id_provided_by_em = $id_provided_by_em . "#{$suffix}";
-        }
-
         // take vat_rate from first order item tax with positive tax amount
         $vat_rate = 0;
         foreach ($order_item->get_data()['taxes']['total'] as $tax_rate_id => $tax_amount) {
@@ -3108,7 +3072,7 @@ function eascompliance_make_eas_api_request_json_from_order2($order_id)
         $order_breakdown_item = array(
             'short_description' => $product->get_name(),
             'long_description' => '',
-            'id_provided_by_em' => strval($id_provided_by_em),
+            'id_provided_by_em' => 'product_'.(string)$product_id,
             'quantity' => $order_item['quantity'],
             'weight' => $product->get_weight() === '' ? 0 : floatval($product->get_weight()),
 			'type_of_goods' => $type_of_goods,
@@ -3803,34 +3767,27 @@ function eascompliance_redirect_confirm($eas_checkout_token=null)
         }
         $has_goods_in_cart = false;
 
-        $sku_suffix = array(); // sku => suffix
         foreach ($cart->cart_contents as $k => &$cart_item) {
             $product_id = $cart_item['variation_id'] ?: $cart_item['product_id'];
-            $sku = wc_get_product($product_id)->get_sku();
+            $product = wc_get_product($product_id);
+
+            // match cart_item with payload_item
             $payload_item = null;
-            $sku_suffix[$sku] += 1;
             foreach ($payload_items as $pi) {
                 if ($pi['item_id'] === $k) {
                     $payload_item = $pi;
                     break;
                 }
-                // $payload_item['item_id'] is sku when it is available in product
-                if ($pi['item_id'] === $sku) {
-                    $payload_item = $pi;
-                    break;
-                }
 
-                // account for product suffix in payload item_id
-                if ($sku_suffix[$sku] > 1 && $pi['item_id'] === $sku . "#{$sku_suffix[$sku]}") {
+                if ($pi['item_id'] === 'product_'.(string)$product_id) {
                     $payload_item = $pi;
                     break;
                 }
             }
-
             if (is_null($payload_item)) {
                 throw new Exception('Cart item not found from payload');
             }
-            $product= wc_get_product($product_id);
+
             $product_is_virtual = $product->is_virtual();
             // Plugin 'WooCommerce Product Bundles'
             if ( $product->get_type() === 'bundle' ) {
@@ -4541,24 +4498,23 @@ function eascompliance_order_createpostsaleorder($order)
             if ($product === false) {
                continue;
             }
-            $sku = $product->get_sku();
+
             $payload_item_found = false;
             foreach ($payload_items as $payload_item) {
                 if ((string)$payload_item['item_id'] === (string)$k) {
                     $payload_item_found = true;
                     break;
                 }
-                // $payload_item['item_id'] is sku when it is available in product
-                if ((string)$payload_item['item_id'] === $sku) {
+                if ((string)$payload_item['item_id'] === 'product_'.(string)$product_id) {
                     $payload_item_found = true;
                     break;
                 }
             }
             // paranoid check that payload_item matching order_item was found
             if (!$payload_item_found) {
-                throw new Exception('no $payload_item found for $order_item key ' . print_r($k, true) . ' $sku ' . $sku . ' $payload_items ' . print_r($payload_items, true));
+                throw new Exception(eascompliance_format(EAS_TR('no payload item found for order item $oi'),
+                        ['oi'=>'product_'.(string)$product_id]));
             }
-
 
             // save item_customs_duties to be used in eascompliance_woocommerce_order_item_after_calculate_taxes() for taxable orders
             $order_item->add_meta_data('_item customs duties', $payload_item['item_customs_duties'], true);
