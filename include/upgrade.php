@@ -57,7 +57,7 @@ function eascompliance_upgrade_wp196_session_data()
 			, session_id varchar(100) NOT NULL
 			, session_key varchar(1000) NOT NULL
 			, session_key_type varchar(100) NOT NULL
-			, session_value varchar(50000) NULL
+			, session_value MEDIUMTEXT NULL
           	, PRIMARY KEY (session_data_id)
         )
     ");
