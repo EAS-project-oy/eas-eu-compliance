@@ -2472,6 +2472,29 @@ function eascompliance_make_eas_api_request_json()
         $order_breakdown_items[] = $order_breakdown_item;
     }
 
+    // add fees as separate item
+    if ($cart->get_fee_total() != 0) {
+        $fee_total = $cart->get_fee_total() + $cart->get_fee_tax();
+        $order_breakdown_item = array(
+                'short_description' => 'Fees',
+                'long_description' => '',
+                'id_provided_by_em' => 'fees',
+                'quantity' => 1,
+                'cost_provided_by_em' => $fee_total,
+                'weight' => 0,
+                'hs6p_received' => (string)get_option('easproj_default_hscode'),
+                'location_warehouse_country' => wc_get_base_location()['country'],
+
+                'type_of_goods' => 'TBE',
+                'reduced_tbe_vat_group' => false,
+                'act_as_disclosed_agent' => false,
+                'seller_registration_country' => wc_get_base_location()['country'],
+                'originating_country' => wc_get_base_location()['country']
+        );
+
+        $order_breakdown_items[] = $order_breakdown_item;
+    }
+
     $calc_jreq['order_breakdown'] = $order_breakdown_items;
 
 	eascompliance_log('request', 'api request json from cart is $j ', array('$j'=>$calc_jreq));
@@ -2843,6 +2866,33 @@ function eascompliance_make_eas_api_request_json_from_order($order_id)
         if (!empty($product->get_sku())) {
             $order_breakdown_item['sku'] = $product->get_sku();
         }
+
+        $order_breakdown_items[] = $order_breakdown_item;
+    }
+
+    // add fees as separate item
+    $fee_total = 0;
+    foreach($order->get_fees() as $fee) {
+        $fee_total += $fee->get_total() + $fee->get_total_tax();
+
+    }
+    if ($fee_total != 0) {
+        $order_breakdown_item = array(
+                'short_description' => 'Fees',
+                'long_description' => '',
+                'id_provided_by_em' => 'fees',
+                'quantity' => 1,
+                'cost_provided_by_em' => $fee_total,
+                'weight' => 0,
+                'hs6p_received' => (string)get_option('easproj_default_hscode'),
+                'location_warehouse_country' => wc_get_base_location()['country'],
+
+                'type_of_goods' => 'TBE',
+                'reduced_tbe_vat_group' => false,
+                'act_as_disclosed_agent' => false,
+                'seller_registration_country' => wc_get_base_location()['country'],
+                'originating_country' => wc_get_base_location()['country']
+        );
 
         $order_breakdown_items[] = $order_breakdown_item;
     }
@@ -5116,6 +5166,13 @@ function eascompliance_cart_total($current_total = null)
 					$cart_total_log .= eascompliance_format('subtract WC Gift Card discount $d;', ['d'=>$discount_amount]);
                 };
 
+            }
+
+            // add cart fees from payload separate item
+            foreach ($payload['items'] as $payload_item) {
+                if ($payload_item['item_id'] === 'cart_fees') {
+                    $cart_total += $payload_item['unit_cost'];
+                }
             }
 
             // check that payload total_order_amount equals Order total //.
