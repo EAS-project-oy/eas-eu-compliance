@@ -3877,7 +3877,8 @@ function eascompliance_redirect_confirm($eas_checkout_token=null)
                     - $payload_item['item_customs_duties']
                     - $payload_item['item_eas_fee']
                     - $payload_item['item_eas_fee_vat']
-                    - $payload_item['item_delivery_charge_vat'];
+                    - $payload_item['item_delivery_charge_vat']
+                    - round($payload_item['item_customs_duties'] * $payload_item['vat_rate'] /  100.0, 2);
             eascompliance_log('request','cart_item_price is $p, cart_item_price_log value was $pl',[
                     'p'=>$cart_item_price,
                     'pl'=>$cart_item_price_log,
@@ -4572,7 +4573,8 @@ function eascompliance_order_createpostsaleorder($order)
                     - $payload_item['item_customs_duties']
                     - $payload_item['item_eas_fee']
                     - $payload_item['item_eas_fee_vat']
-                    - $payload_item['item_delivery_charge_vat'];
+                    - $payload_item['item_delivery_charge_vat']
+                    - round($payload_item['vat_rate'] * $payload_item['item_customs_duties'] / 100.0, 2);
             $order_item->add_meta_data('VAT Amount', $vat_amount, true);
             $order_item->add_meta_data('VAT Rate', $payload_item['vat_rate'], true);
             $order_item->add_meta_data('Other fees', $payload_item['item_eas_fee'], true);
