@@ -5142,12 +5142,6 @@ function eascompliance_cart_total($current_total = null)
                 $cart_total_log .= eascompliance_format('add item tax $it;', ['it'=>$cart_item['EAScompliance item tax']]);
             }
 
-            $price_inclusive = eascompliance_price_inclusive();
-            if ( $price_inclusive===false ) {
-				$cart_total += (float)WC()->cart->get_discount_tax();
-				$cart_total_log .= eascompliance_format('add cart discount tax $dt;', ['dt'=>(float)WC()->cart->get_discount_tax()]);
-			}
-
             // PW Gift Cards plugin fix: take discounts of gift cards //.
             if (defined('PWGC_SESSION_KEY')) {
                 $pwgc_session = (array)WC()->session->get(PWGC_SESSION_KEY);
@@ -5328,10 +5322,10 @@ function eascompliance_is_standard_mode_above_ioss_threshold($cart_contents_cost
 /**
  * Order review Tax field
  *
- * @param array $total_taxes total_taxes.
+ * @param array $cart_taxes total_taxes.
  * @throws Exception May throw exception.
  */
-function eascompliance_woocommerce_cart_get_taxes($total_taxes, $cart)
+function eascompliance_woocommerce_cart_get_taxes($cart_taxes, $cart)
 {
     eascompliance_log('entry', 'filter ' . __FUNCTION__ . '()');
 
@@ -5344,46 +5338,53 @@ function eascompliance_woocommerce_cart_get_taxes($total_taxes, $cart)
 
             if (eascompliance_is_standard_mode_above_ioss_threshold()) {
                 $cart_tax_log .= eascompliance_format('removing cart taxes due to items cost exceeds threshold; ');
-                $total_taxes = array();
-                return $total_taxes;
+                $cart_taxes = array();
+                return $cart_taxes;
             }
 
-            return $total_taxes;
+            return $cart_taxes;
         }
 
         if (eascompliance_is_deduct_vat_outside_eu()) {
-            $cart_tax_log .= eascompliance_format('no tax changes for deduct vat outside EU, cart total tax is $t; ', array('$t' => $total_taxes));
-            return $total_taxes;
+            $cart_tax_log .= eascompliance_format('no tax changes for deduct vat outside EU, cart total tax is $t; ', array('$t' => $cart_taxes));
+            return $cart_taxes;
         }
 
         if (!eascompliance_is_set()) {
-            return $total_taxes;
+            return $cart_taxes;
         }
 
         $tax_rate_id0 = eascompliance_tax_rate_id();
 
-        $total_tax = 0;
+        $cart_tax = 0;
         $cart_items = array_values($cart->cart_contents);
         foreach ($cart_items as $cart_item) {
             $delivery_charge_vat = eascompliance_array_get($cart_item, 'EAScompliance DELIVERY CHARGE VAT', 0);
             if (0 != $delivery_charge_vat) {
                 $cart_tax_log .= eascompliance_format( 'add delivery_charge_vat $dcv to cart total tax; ', array('$dcv' => $delivery_charge_vat));
-                $total_tax += $delivery_charge_vat;
+                $cart_tax += $delivery_charge_vat;
             }
-            $total_tax += $cart_item['EAScompliance item tax'];
+            $cart_tax += $cart_item['EAScompliance item tax'];
+        }
+
+        // discount/coupons taxes
+        $discount_tax = (float)WC()->cart->get_discount_tax();
+        if ($discount_tax != 0) {
+            $cart_tax -= $discount_tax;
+            $cart_tax_log .= eascompliance_format('minus cart discount tax $dt; ', ['dt'=>$discount_tax]);
         }
 
         // tax may not present in $total_taxes when buying only gift-cards
-        if (!array_key_exists($tax_rate_id0, $total_taxes)) {
-            return $total_taxes;
+        if (!array_key_exists($tax_rate_id0, $cart_taxes)) {
+            return $cart_taxes;
         }
 
         // clean taxes from all other rates
-        $total_taxes = array();
-        $total_taxes[$tax_rate_id0] = $total_tax;
-        $cart_tax_log .= eascompliance_format( 'cart total tax set to $tax; ', array('$tax' => $total_tax));
+        $cart_taxes = array();
+        $cart_taxes[$tax_rate_id0] = $cart_tax;
+        $cart_tax_log .= eascompliance_format( 'cart total tax set to $tax; ', array('$tax' => $cart_tax));
 
-        return $total_taxes;
+        return $cart_taxes;
     } catch (Exception $ex) {
         eascompliance_log('error', $ex);
         throw $ex;
@@ -5392,7 +5393,7 @@ function eascompliance_woocommerce_cart_get_taxes($total_taxes, $cart)
 
         static $cart_tax_log_saved;
         if ($cart_tax_log_saved != $cart_tax_log) {
-            eascompliance_log('cart_total', 'cart total tax is $total, cart_tax_log was $tl', array('$total' => array_sum($total_taxes), 'tl'=>$cart_tax_log));
+            eascompliance_log('cart_total', 'cart total tax is $t, cart_tax_log was $tl', array('t' => array_sum($cart_taxes), 'tl'=>$cart_tax_log));
             $cart_tax_log_saved = $cart_tax_log;
         }
 
