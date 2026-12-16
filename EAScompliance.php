@@ -3868,7 +3868,10 @@ function eascompliance_redirect_confirm($eas_checkout_token=null)
 					$cart_item['EAScompliance item discount'] = $wcml_discounted;
 				}
                 else {
-					$cart_item_discount = $cart_item['line_subtotal'] - $cart_item['line_total'] + $cart_item['line_subtotal_tax']-$cart_item['line_tax'];
+                    $cart_item_discount = $cart_item['line_subtotal'] - $cart_item['line_total'];
+                    if (eascompliance_price_inclusive()) {
+                        $cart_item_discount += $cart_item['line_subtotal_tax'] - $cart_item['line_tax'];
+                    }
 					$cart_item['EAScompliance item discount'] = $cart_item_discount;
                 }
             }
@@ -5367,13 +5370,6 @@ function eascompliance_woocommerce_cart_get_taxes($cart_taxes, $cart)
             $cart_tax += $cart_item['EAScompliance item tax'];
         }
 
-        // discount/coupons taxes
-        $discount_tax = (float)WC()->cart->get_discount_tax();
-        if ($discount_tax != 0) {
-            $cart_tax -= $discount_tax;
-            $cart_tax_log .= eascompliance_format('minus cart discount tax $dt; ', ['dt'=>$discount_tax]);
-        }
-
         // tax may not present in $total_taxes when buying only gift-cards
         if (!array_key_exists($tax_rate_id0, $cart_taxes)) {
             return $cart_taxes;
@@ -6655,6 +6651,8 @@ function eascompliance_woocommerce_checkout_create_order($order, $args = array()
                 ));
                 $customs_fee->save();
                 $order->add_item( $customs_fee );
+
+                $taxes[$duty['tax_rate_id']] += $duty['tax_amount'];
             }
 
             $shipping_taxes = array();
