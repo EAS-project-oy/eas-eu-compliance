@@ -3874,15 +3874,15 @@ function eascompliance_redirect_confirm($eas_checkout_token=null)
             }
 
             $vat_amount = $payload_item['item_duties_and_taxes']
-                    - $payload_item['item_customs_duties']
+                    - $payload_item['item_delivery_charge_vat']
                     - $payload_item['item_eas_fee']
                     - $payload_item['item_eas_fee_vat']
-                    - $payload_item['item_delivery_charge_vat']
+                    - $payload_item['item_customs_duties']
                     - round($payload_item['item_customs_duties'] * $payload_item['vat_rate'] /  100.0, 2);
-            eascompliance_log('request','cart_item_price is $p, cart_item_price_log value was $pl',[
+            eascompliance_log('request','cart_item_price is $p, cart_item_price_log value was $pl vat_amount $v',[
                     'p'=>$cart_item_price,
                     'pl'=>$cart_item_price_log,
-                    'vat_amount'=>$vat_amount,
+                    'v'=>$vat_amount,
             ]);
             $cart_item['EAScompliance item VAT'] = $vat_amount;
             $cart_item['EAScompliance SET'] = true;
@@ -5534,8 +5534,8 @@ function eascompliance_woocommerce_cart_item_subtotal($price_html, $cart_item, $
 		$price_inclusive = eascompliance_price_inclusive();
 
 		if ($price_inclusive===true) {
-			$cart_item_total += $cart_item['EAScompliance item VAT'] + $item_payload['item_eas_fee'] + $item_payload['item_eas_fee_vat'];
-			$cart_item_total_log .= eascompliance_format('add EAScompliance item VAT $v, item_eas_fee $fee, item_eas_fee_vat $feev;',['v'=>$cart_item['EAScompliance item VAT'], 'fee'=>$item_payload['item_eas_fee'], 'feev'=>$item_payload['item_eas_fee_vat']]);
+			$cart_item_total += $item_payload['item_duties_and_taxes'] - $item_payload['item_delivery_charge_vat'];
+			$cart_item_total_log .= eascompliance_format('add item_duties_and_taxes $d, minus item_delivery_charge_vat $dv;',['d'=>$item_payload['item_duties_and_taxes'], 'dv'=>$item_payload['item_delivery_charge_vat']]);
 		}
 
         // $item_total = eascompliance_convert_price_to_selected_currency($item_total);
@@ -5684,8 +5684,8 @@ function eascompliance_woocommerce_cart_subtotal($cart_subtotal, $compound, $car
 			$item_payload = $cart_item['EAScompliance item payload'];
 
 			if ($price_inclusive===true) {
-				$cart_subtotal += $cart_item['EAScompliance item VAT'] + $item_payload['item_eas_fee'] + $item_payload['item_eas_fee_vat'];
-				$cart_subtotal_log .= eascompliance_format('add item VAT $v, add eas_fee $f, add eas_fee_vat $fv;',['v'=>$cart_item['EAScompliance item VAT'],'f'=>$item_payload['item_eas_fee'], 'fv'=>$item_payload['item_eas_fee_vat']]);
+				$cart_subtotal += $item_payload['item_duties_and_taxes'] - $item_payload['item_delivery_charge_vat'];
+				$cart_subtotal_log .= eascompliance_format('add item_duties_and_taxes $d, minus item_delivery_charge_vat $dv;',['d'=>$item_payload['item_duties_and_taxes'], 'dv'=>$item_payload['item_delivery_charge_vat']]);
 			}
         }
 
