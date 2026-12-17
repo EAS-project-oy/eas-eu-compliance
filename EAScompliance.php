@@ -5814,71 +5814,45 @@ function eascompliance_ppcp_create_order_request_body_data($data, $payment_metho
     try {
         set_error_handler('eascompliance_error_handler');
 
-        if (eascompliance_is_set()) {
-
-            // in blocks checkout paypal does array_merge($items, $fees), undo this by truncating items array to length of cart_contents
-            if (eascompliance_is_blocks_checkout()) {
-                $data['purchase_units'][0]['items'] = array_slice($data['purchase_units'][0]['items'], 0, count(WC()->cart->cart_contents));
-            }
-
-            $cart_total = eascompliance_cart_total();
-            $cart_tax = 0;
-            $first = true;
-            $item_total = 0;
-            $shipping_total = 0;
-            $tax_total = 0;
-            $ix = -1;
-            // set purchase item tax and calculate item_total, shipping_total, tax_total
-            foreach (WC()->cart->cart_contents as $cart_item_key => $cart_item) {
-                $ix++;
-
-                if ($first) {
-                    $shipping_total = $cart_item['EAScompliance DELIVERY CHARGE'] + $cart_item['EAScompliance DELIVERY CHARGE VAT'];
-                    $first = false;
-                }
-
-                $pix = -1;
-                foreach ($data['purchase_units'][0]['items'] as &$purchase_item) {
-                    $pix++;
-
-
-                    // in blocks checkout there is no cart_item_key, compare indexes instead
-                    if ($purchase_item['cart_item_key'] === $cart_item_key || (eascompliance_is_blocks_checkout() && $ix === $pix)) {
-                        $qnty = (int)$purchase_item['quantity'];
-
-                        $cart_item_tax = round($cart_item['EAScompliance item tax'] / $qnty, 2);
-                        $tax_total += $cart_item_tax * $qnty;
-
-                        $purchase_item['tax'] = array(
-                                'currency_code' => $purchase_item['unit_amount']['currency_code'],
-                                'value' => number_format($cart_item_tax, 2, '.', '')
-                        );
-
-                        $item_total +=  round((float)$purchase_item['unit_amount']['value'] * $qnty, 2);
-                        continue;
-                    }
-                }
-
-            }
-
-            // cart total must match $cart_total_actual or we get these errors:
-            // TAX_TOTAL_MISMATCH Should equal sum of (tax * quantity) across all items for a given purchase_unit
-            // AMOUNT_MISMATCH Should equal item_total + tax_total + shipping + handling + insurance + gratuity + additional_charges - shipping_discount - discount.
-            $cart_total_actual =  $item_total + $tax_total + $shipping_total;
-            if ($cart_total != $cart_total_actual) {
-                $diff = round($cart_total_actual - $cart_total, 2);
-                eascompliance_log('place_order', 'paypal cart_total must be $ca but it is $ct, adjusting difference $d', ['ca'=>$cart_total_actual, 'ct'=>$cart_total, 'd'=> $diff]);
-
-                $cart_total = $cart_total_actual;
-            }
-
-            $data['purchase_units'][0]['amount']['value'] = number_format($cart_total, 2, '.', '');
-            $data['purchase_units'][0]['amount']['breakdown']['item_total']['value'] = number_format($item_total, 2, '.', '');
-            $data['purchase_units'][0]['amount']['breakdown']['shipping']['value'] = number_format($shipping_total, 2, '.', '');
-            $data['purchase_units'][0]['amount']['breakdown']['tax_total']['value'] = number_format($tax_total, 2, '.', '');
-            eascompliance_log('place_order', 'paypal data is $d blocks checkout is $b', ['d'=>$data, 'b'=>eascompliance_is_blocks_checkout()?'Y':'N']);
+        if (!eascompliance_is_set()) {
+            return $data;
         }
 
+        $data_original = $data;
+
+        $cart = WC()->cart;
+
+        $cart_total = eascompliance_cart_total();
+        $tax_total = array_sum($cart->get_taxes());
+        $shipping_total = $cart->get_shipping_total();
+        $discount_total = $cart->get_discount_total();
+        $item_total = $cart_total - $tax_total - $shipping_total - $discount_total;
+
+        // restore cart total
+        $data['purchase_units'][0]['amount']['value'] = number_format($cart_total, 2, '.', '');
+
+        // ditch paypal items
+        unset($data['purchase_units'][0]['items']);
+
+        // restore order breakdown or we get these errors:
+        // TAX_TOTAL_MISMATCH Should equal sum of (tax * quantity) across all items for a given purchase_unit
+        // AMOUNT_MISMATCH Should equal item_total + tax_total + shipping + handling + insurance + gratuity + additional_charges - shipping_discount - discount.
+        // ITEM_TOTAL_MISMATCH Should equal sum of unit_amount * quantity) across all items for a given purchase_unit
+        $breakdown = &$data['purchase_units'][0]['amount']['breakdown'];
+        if (!empty($breakdown['item_total'])) {
+            $data['purchase_units'][0]['amount']['breakdown']['item_total']['value'] = number_format($item_total, 2, '.', '');
+        }
+        if (!empty($breakdown['shipping'])) {
+            $breakdown['shipping']['value'] = number_format($shipping_total, 2, '.', '');
+        }
+        if (!empty($breakdown['tax_total'])) {
+            $breakdown['tax_total']['value'] = number_format($tax_total, 2, '.', '');
+        }
+        if (!empty($breakdown['discount'])) {
+            $breakdown['discount']['value'] = number_format($discount_total, 2, '.', '');
+        }
+
+        eascompliance_log('place_order', 'paypal original data is $o paypal new data is $d', ['o'=>$data_original, 'd'=>$data]);
         return $data;
 
     } catch (Exception $ex) {
