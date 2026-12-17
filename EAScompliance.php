@@ -1310,7 +1310,9 @@ function eascompliance_log($level, $message, $vars = null, $callstack = false)
 
 
     // collect log data when blackbox-level enabled
-    if (eascompliance_log_level('blackbox')) {
+    // only save entry records when entry logs enabled
+    $blackbox_entry = $level === 'entry' ? eascompliance_log_level('entry') : true;
+    if (eascompliance_log_level('blackbox') && $blackbox_entry) {
 
         // register function for saving blackbox in session on script exit
         static $registered_once = true;
