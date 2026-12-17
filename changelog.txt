@@ -1,4 +1,17 @@
 == Changelog ==
+
+17-12-2026 - version 1.8.25
+
+* Coupons Support: Enhanced compatibility and handling for WooCommerce coupons.
+* Admin Order Controls: Improved calculation accuracy by ensuring VAT applied by the WooCommerce tax engine are properly feflected in the final calculation.
+* Checkout Blocks: Improved the checkout experience by blocking the entire checkout page during landed cost calculations to prevent unexpected API calls or race conditions.
+* Plugin Removal: Streamlined and enhanced the plugin uninstallation and cleanup flow.
+* WooCommerce PayPal Payments compatibility: Improved compatibility and integration with the WooCommerce PayPal Payments plugin.
+* Product Metadata: Resolved an issue with retrieving product meta information (e.g., HS code, warehouse country) used in landed cost calculations.
+* Fees in the cart: Resolved an issue with fees not being included into the landed cost caclulation. Fees are treated as a digital product.
+* Debug data collection: Improved performance. 
+
+
 09-11-2026 - version 1.8.20 
 
 * Added Direct EAS API Integration: Integrated direct currency exchange rate syncing via the EAS API.
