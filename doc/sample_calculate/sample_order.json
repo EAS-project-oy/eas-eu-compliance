@@ -1,0 +1,37 @@
+{
+  "external_order_id": "12345",
+  "delivery_method": "courier",
+  "delivery_cost": 12.4,
+  "payment_currency": "EUR",
+  "is_delivery_to_person": false,
+  "recipient_title": "Mr.",
+  "recipient_first_name": "First",
+  "recipient_last_name": "Last",
+  "recipient_company_name": "Company",
+  "recipient_company_vat": "EL094259216",
+  "delivery_address_line_1": "Street",
+  "delivery_address_line_2": "Address",
+  "delivery_city": "City",
+  "delivery_state_province": "",
+  "delivery_postal_code": "12345",
+  "delivery_country": "GR",
+  "delivery_phone": "111111",
+  "delivery_email": "roman@store.example",
+  "order_breakdown": [
+    {
+      "short_description": "Blue bird T-shirt",
+      "long_description": "",
+      "id_provided_by_em": "product_127",
+      "quantity": 1,
+      "cost_provided_by_em": 77.5,
+      "weight": 0,
+      "hs6p_received": "76644565",
+      "location_warehouse_country": "MX",
+      "type_of_goods": "GOODS",
+      "reduced_tbe_vat_group": false,
+      "act_as_disclosed_agent": false,
+      "seller_registration_country": "CA",
+      "originating_country": "US"
+    }
+  ]
+}
