@@ -42,10 +42,13 @@ const MIN_WC_VERSION = '4.4.0';
  * @param string $text text.
  * @param string $textdomain textdomain.
  * */
-function EAS_TR($text, $textdomain = 'eas-eu-compliance')
+function eascompliance_loadtextdomain()
 {
+
+    $textdomain = 'eas-eu-compliance';
+
     if (is_textdomain_loaded($textdomain)) {
-        return translate($text, $textdomain);
+        return;
     }
 
     $plugin_lang = eascompliance_woocommerce_settings_get_option_sql('easproj_language');
@@ -79,9 +82,7 @@ function EAS_TR($text, $textdomain = 'eas-eu-compliance')
         $mo_file = dirname(__FILE__) . '/languages/eas-eu-compliance-en_US.mo';
     }
     eascompliance_log('lang', 'plugin lang set to $pl, current locale is $loc loading mo_file $mo', array('pl'=>$plugin_lang,'mo'=>$mo_file, 'loc'=>eascompliance_get_locale()));
-    load_textdomain($textdomain, $mo_file);
-
-    return translate($text, $textdomain);
+    return load_textdomain($textdomain, $mo_file);
 
 }
 
@@ -132,19 +133,12 @@ function eascompliance_settings_link($links)
         'eas-settings',
         admin_url('admin.php')
     ));
-    $settings_link = "<a href='$url'>" . EAS_TR('Settings') . '</a>';
+    $settings_link = "<a href='$url'>" . __('Settings', 'eas-eu-compliance') . '</a>';
     array_unshift(
         $links,
         $settings_link
     );
     return $links;
-}
-
-/**
- * Prevent Data Leaks: https://docs.woocommerce.com/document/create-a-plugin/
- * */
-if (!defined('ABSPATH')) {
-    exit; // Exit if accessed directly //.
 }
 
 /**
@@ -254,7 +248,7 @@ function eascompliance_plugin_status_change_notification($status)
         $req = (new WP_Http)->request($url, $options);
         if (is_wp_error($req)) {
             eascompliance_log('error', 'Auth request failed: ' . $req->get_error_message());
-            throw new Exception(EAS_TR('Plugin activation request failed'));
+            throw new Exception(__('Plugin activation request failed', 'eas-eu-compliance'));
         }
 
         $response_status = (string)$req['response']['code'];
@@ -349,6 +343,8 @@ function eascompliance_woocommerce_init()
     try {
         set_error_handler('eascompliance_error_handler');
 
+        eascompliance_loadtextdomain();
+
         if ( version_compare(WC()->version, MIN_WC_VERSION ) === -1 ) {
             add_action( 'admin_notices', 'eascompliance_plugins_loaded_with_error' );
             eascompliance_log('error', 'Incompatible WooCommerce version ' . WC()->version . '. Plugin deactivated');
@@ -441,7 +437,7 @@ function eascompliance_woocommerce_init()
 		}
 
         if ( empty(get_option('easproj_limit_ioss_sales_message')) ) {
-			update_option('easproj_limit_ioss_sales_message', EAS_TR("Sorry, we don't support sales over 150€. Please remove some items from the cart to place the order."));
+			update_option('easproj_limit_ioss_sales_message', __("Sorry, we don't support sales over 150€. Please remove some items from the cart to place the order.", 'eas-eu-compliance'));
         };
 
 
@@ -1037,7 +1033,7 @@ function eascompliance_woocommerce_order_item_display_meta_key( $display_key, $m
 	try {
 		set_error_handler('eascompliance_error_handler');
 
-        return EAS_TR($display_key);
+        return __($display_key, 'eas-eu-compliance');
 
 
 	} catch (Exception $ex) {
@@ -1073,7 +1069,7 @@ function eascompliance_woocommerce_no_available_payment_methods_message($message
 
 		}
 
-		return EAS_TR('Please calculate taxes and duties to proceed with order payment');
+		return __('Please calculate taxes and duties to proceed with order payment', 'eas-eu-compliance');
 
     } catch (Exception $ex) {
         eascompliance_log('error', $ex);
@@ -1106,7 +1102,7 @@ function eascompliance_woocommerce_order_get_tax_totals($tax_totals, $order)
         $tax_rate_id0 = eascompliance_tax_rate_id();
         foreach ($tax_totals as $code => &$tax) {
             if ($tax->rate_id === $tax_rate_id0) {
-                $tax->label = EAS_TR('Taxes & Duties');
+                $tax->label = __('Taxes & Duties', 'eas-eu-compliance');
             }
         }
 
@@ -1524,32 +1520,32 @@ function eascompliance_is_active()
  */
 function eascompliance_frontend_dictionary()
 {
-    $button_calc_name = EAS_TR('Calculate Taxes and Duties');
+    $button_calc_name = __('Calculate Taxes and Duties', 'eas-eu-compliance');
     if (!empty(eascompliance_woocommerce_settings_get_option_sql('eas_button_text'))) {
         $button_calc_name = eascompliance_woocommerce_settings_get_option_sql('eas_button_text');
     }
 
     return array(
-        'error_required_billing_details' => EAS_TR('Please check for required billing details. All fields marked as required should be filled.'),
-        'error_required_shipping_details' => EAS_TR('Please check for required shipping details. All fields marked as required should be filled.'),
-        'calculating_taxes' => EAS_TR('Calculating taxes and duties ...'),
-        'taxes_added' => EAS_TR('Customs taxes and duties added...'),
-        'waiting_for_confirmation' => EAS_TR('Waiting for Customs Duties Calculation and confirmation details'),
-        'confirmation' => EAS_TR('confirmation'),
-        'sorry_didnt_work' => EAS_TR("Sorry, didn't work, please try again"),
-        'recalculate_taxes' => EAS_TR('Recalculate Taxes and Duties'),
-        'standard_checkout' => EAS_TR('Standard Checkout'),
-        'reload_link' => EAS_TR('reload'),
-        'security_check' => EAS_TR('Security check, please reload page. '),
+        'error_required_billing_details' => __('Please check for required billing details. All fields marked as required should be filled.', 'eas-eu-compliance'),
+        'error_required_shipping_details' => __('Please check for required shipping details. All fields marked as required should be filled.', 'eas-eu-compliance'),
+        'calculating_taxes' => __('Calculating taxes and duties ...', 'eas-eu-compliance'),
+        'taxes_added' => __('Customs taxes and duties added...', 'eas-eu-compliance'),
+        'waiting_for_confirmation' => __('Waiting for Customs Duties Calculation and confirmation details', 'eas-eu-compliance'),
+        'confirmation' => __('confirmation', 'eas-eu-compliance'),
+        'sorry_didnt_work' => __("Sorry, didn't work, please try again", 'eas-eu-compliance'),
+        'recalculate_taxes' => __('Recalculate Taxes and Duties', 'eas-eu-compliance'),
+        'standard_checkout' => __('Standard Checkout', 'eas-eu-compliance'),
+        'reload_link' => __('reload', 'eas-eu-compliance'),
+        'security_check' => __('Security check, please reload page. ', 'eas-eu-compliance'),
         'limit_ioss_sales_message' => get_option( 'easproj_limit_ioss_sales_message' ),
-        'vat_validation_successful' => EAS_TR('VAT validation successful'),
-        'vat_validation_failed' => EAS_TR('VAT validation failed for $vat in $country'),
-        'vat_validating' => EAS_TR('Validating VAT...'),
-        'company_vat' => EAS_TR('Company VAT number for EU customers only (optional)'),
-        'company_vat_validate' => EAS_TR('Validate'),
+        'vat_validation_successful' => __('VAT validation successful', 'eas-eu-compliance'),
+        'vat_validation_failed' => __('VAT validation failed for $vat in $country', 'eas-eu-compliance'),
+        'vat_validating' => __('Validating VAT...', 'eas-eu-compliance'),
+        'company_vat' => __('Company VAT number for EU customers only (optional)', 'eas-eu-compliance'),
+        'company_vat_validate' => __('Validate', 'eas-eu-compliance'),
         'button_calc_name' => $button_calc_name,
-        'calculate_status_initial' => EAS_TR('Please calculate taxes before placing order'),
-        'payment_methods_message' => EAS_TR('Please calculate taxes and duties to proceed with order payment'),
+        'calculate_status_initial' => __('Please calculate taxes before placing order', 'eas-eu-compliance'),
+        'payment_methods_message' => __('Please calculate taxes and duties to proceed with order payment', 'eas-eu-compliance'),
     );
 }
 /**
@@ -1619,7 +1615,7 @@ function eascompliance_settings_scripts()
             'easproj_active' => eascompliance_woocommerce_settings_get_option_sql('easproj_active'),
             'supported_countries' =>  eascompliance_supported_countries(),
             'EASCOMPLIANCE_PRODUCT_ATTRIBUTES' => $attributes,
-		    'prevent_attributes_delete_message' => EAS_TR('This attribute is required for EAScompliance plugin. Please don\'t delete'),
+		    'prevent_attributes_delete_message' => __('This attribute is required for EAScompliance plugin. Please don\'t delete', 'eas-eu-compliance'),
         ));
 
 }
@@ -1672,7 +1668,7 @@ function eascompliance_woocommerce_billing_fields($address_fields, $country)
 
         if (get_option('easproj_company_vat_validate') === 'yes' && array_key_exists('billing_company', $address_fields)) {
 			$address_fields['billing_company_vat'] = array(
-				'label'        => EAS_TR('Company VAT number for EU customers only'),
+				'label'        => __('Company VAT number for EU customers only', 'eas-eu-compliance'),
 				'priority'     => 31,
 				'required'     => $address_fields['billing_company']['required'],
 			);
@@ -1680,7 +1676,7 @@ function eascompliance_woocommerce_billing_fields($address_fields, $country)
 
         $address_fields = array_replace_recursive($address_fields, $required_fields);
         if (is_null($address_fields)) {
-            throw new Exception(EAS_TR('Unable to set required fields', 'eascompliance'));
+            throw new Exception(__('Unable to set required fields', 'eas-eu-compliance'));
         }
 
         return $address_fields;
@@ -1732,7 +1728,7 @@ function eascompliance_woocommerce_shipping_fields($address_fields, $country)
 
 		if (get_option('easproj_company_vat_validate') === 'yes' && array_key_exists('shipping_company', $address_fields)) {
 			$address_fields['shipping_company_vat'] = array(
-				'label' => EAS_TR('Company VAT number for EU customers only'),
+				'label' => __('Company VAT number for EU customers only', 'eas-eu-compliance'),
 				'priority' => 31,
 				'required' => $address_fields['shipping_company']['required'],
 			);
@@ -1740,7 +1736,7 @@ function eascompliance_woocommerce_shipping_fields($address_fields, $country)
 
         $address_fields = array_replace_recursive($address_fields, $required_fields);
         if (is_null($address_fields)) {
-            throw new Exception(EAS_TR('Unable to set required fields', 'eascompliance'));
+            throw new Exception(__('Unable to set required fields', 'eas-eu-compliance'));
         }
 
         return $address_fields;
@@ -1842,7 +1838,7 @@ function eascompliance_woocommerce_checkout_update_order_review($post_data)
         if ( get_option('easproj_skip_vat_validation_with_warning') == 'yes' ) {
             $vat_check_attempt = eascompliance_session_get('company_vat_check_attempt') ?? 0;
             if ($vat_check_attempt == 3) {
-                $vat_validate_message = EAS_TR('System was not able to check entered VAT number. You can proceed with order. You will be contacted for VAT number check.');
+                $vat_validate_message = __('System was not able to check entered VAT number. You can proceed with order. You will be contacted for VAT number check.', 'eas-eu-compliance');
                 wc_add_notice($vat_validate_message, 'success');
                 eascompliance_session_set('company_vat_check_attempt', 0);
             }
@@ -1994,7 +1990,7 @@ function eascompliance_woocommerce_review_order_before_payment()
             $checkout_form_data = eascompliance_array_get($cart_item0, 'EAScompliance CHECKOUT FORM DATA', '');
 
             // reset calculation when Cart Abandonment Link is opened
-            
+
             if ($_SERVER['REQUEST_METHOD'] == 'GET' && preg_match('/[\?&]wcf_ac_token=/', $_SERVER['REQUEST_URI'])) {
                 eascompliance_unset('Cart Abandonment Link opened');
             }
@@ -2022,7 +2018,7 @@ function eascompliance_woocommerce_review_order_before_payment()
         if (!empty(eascompliance_woocommerce_settings_get_option_sql('eas_button_text'))) {
             $button_name = eascompliance_woocommerce_settings_get_option_sql('eas_button_text');
         } else {
-            $button_name = EAS_TR('Calculate Taxes and Duties');
+            $button_name = __('Calculate Taxes and Duties', 'eas-eu-compliance');
         }
 
         $status = eascompliance_status();
@@ -2033,7 +2029,7 @@ function eascompliance_woocommerce_review_order_before_payment()
 
             <button type="button" class="button alt button_calc"><?php echo esc_html($button_name); ?></button>
         <?php    } ?>
-        
+
             <input type="hidden" id="eascompliance_nonce_calc" name="eascompliance_nonce_calc"
                    value="<?php echo esc_attr($nonce_calc); ?>"/>
             <p class="eascompliance_status"
@@ -2146,22 +2142,22 @@ function eascompliance_get_oauth_token()
                 ob_end_clean();
                 $jdebug['allow_url_fopen'] = ini_get('allow_url_fopen');
             }
-            throw new Exception(EAS_TR('EU tax calculation service temporary unavailable. Please try to place an order later.'));
+            throw new Exception(__('EU tax calculation service temporary unavailable. Please try to place an order later.', 'eas-eu-compliance'));
         }
 
         $auth_response_status = (string)$auth_response['response']['code'];
         if ('200' === $auth_response_status) {
             // authentication failed with code 200 and empty response for any reason //.
             if ('' === $auth_response['http_response']->get_data()) {
-                throw new Exception(EAS_TR('Invalid Credentials provided. Please check EAS client ID and EAS client secret.'));
+                throw new Exception(__('Invalid Credentials provided. Please check EAS client ID and EAS client secret.', 'eas-eu-compliance'));
             }
         } elseif ('401' === $auth_response_status) {
             // Unauthorized
             eascompliance_log('error', 'Authorization failed: $r', array('$r' => $auth_response));
-            throw new EAScomplianceAuthorizationFaliedException(EAS_TR('Invalid Client credentials provided. Please check EAS client ID and EAS client secret.'));
+            throw new EAScomplianceAuthorizationFaliedException(__('Invalid Client credentials provided. Please check EAS client ID and EAS client secret.', 'eas-eu-compliance'));
         } else {
             eascompliance_log('error', 'Auth response not OK: $r', array('$r' => $auth_response));
-            throw new Exception(EAS_TR('EU tax calculation service temporary unavailable. Please try to place an order later.'));
+            throw new Exception(__('EU tax calculation service temporary unavailable. Please try to place an order later.', 'eas-eu-compliance'));
         }
 
         $jdebug['step'] = 'decode AUTH token';
@@ -2348,10 +2344,10 @@ function eascompliance_make_eas_api_request_json()
     $required_fields = preg_split('/\s/', 'shipping_country shipping_first_name shipping_last_name shipping_address_1 shipping_city shipping_postcode billing_email');
     foreach ($required_fields as $field) {
         if (!array_key_exists($field, $checkout)) {
-            throw new Exception(eascompliance_format(EAS_TR('We can’t proceed landed cost calculation because required delivery address field \'$field_name\' is disabled. Please contact support to fix the issue.'), array('field_name' => $field)));
+            throw new Exception(sprintf(__('We can’t proceed landed cost calculation because required delivery address field \'%s\' is disabled. Please contact support to fix the issue.', 'eas-eu-compliance'), $field));
         }
         if (eascompliance_array_get($checkout, $field, '') === '') {
-            throw new Exception(eascompliance_format(EAS_TR('We can’t proceed landed cost calculation because required delivery address field \'$field_name\' is empty.'), array('field_name' => $field)));
+            throw new Exception(sprintf(__('We can’t proceed landed cost calculation because required delivery address field \'%s\' is empty.', 'eas-eu-compliance'), $field));
         }
     }
 
@@ -2810,9 +2806,9 @@ function eascompliance_make_eas_api_request_json_from_order($order_id)
     if (count($empty_fields) == 0) {
 
     } elseif (count($empty_fields) == 1) {
-        throw new Exception(eascompliance_format(EAS_TR('Field $fields is required, please enter $fields and try again.'), array('$fields' => join(', ', $empty_fields))));
+        throw new Exception(sprintf(__('Field %s is required, please enter %s and try again.', 'eas-eu-compliance'), join(', ', $empty_fields), join(', ', $empty_fields)));
     } else {
-        throw new Exception(eascompliance_format(EAS_TR('Fields [$fields] are required, please enter [$fields], and try again.'), array('$fields' => join(', ', $empty_fields))));
+        throw new Exception(sprintf(__('Fields [%s] are required, please enter [%s], and try again.', 'eas-eu-compliance'), join(', ', $empty_fields), join(', ', $empty_fields)));
     }
 
 
@@ -3084,9 +3080,9 @@ function eascompliance_make_eas_api_request_json_from_order2($order_id)
     if (count($empty_fields) == 0) {
 
     } elseif (count($empty_fields) == 1) {
-        throw new Exception(eascompliance_format(EAS_TR('Field $fields is required, please enter $fields and try again.'), array('$fields' => join(', ', $empty_fields))));
+        throw new Exception(sprintf(__('Field %s is required, please enter %s and try again.', 'eas-eu-compliance'), join(', ', $empty_fields), join(', ', $empty_fields)));
     } else {
-        throw new Exception(eascompliance_format(EAS_TR('Fields [$fields] are required, please enter [$fields], and try again.'), array('$fields' => join(', ', $empty_fields))));
+        throw new Exception(sprintf(__('Fields [%s] are required, please enter [%s], and try again.', 'eas-eu-compliance'), join(', ', $empty_fields), join(', ', $empty_fields)));
     }
 
 	$ix = 0;
@@ -3266,10 +3262,10 @@ function eascompliance_ajaxhandler()
 			// require company VAT number
 			if ( $company_vat == '') {
                 if ( get_option('easproj_skip_vat_validation_with_warning') === 'yes' ) {
-                    throw new Exception(EAS_TR('Please provide company VAT number. If your company is not registered for VAT, please enter any number and press "...try again" 3 times.  Do not leave the VAT field empty for B2B sales. Note that VAT validation field may be visible in the "Shipping address" section.'));
+                    throw new Exception(__('Please provide company VAT number. If your company is not registered for VAT, please enter any number and press "...try again" 3 times.  Do not leave the VAT field empty for B2B sales. Note that VAT validation field may be visible in the "Shipping address" section.', 'eas-eu-compliance'));
                 }
                 else {
-                    throw new Exception(EAS_TR('Please provide company VAT number. If your company is not registered for VAT, please remove Company field above. Do not leave the VAT field empty for B2B sales. Note that VAT validation field may be visible in the "Shipping address" section.'));
+                    throw new Exception(__('Please provide company VAT number. If your company is not registered for VAT, please remove Company field above. Do not leave the VAT field empty for B2B sales. Note that VAT validation field may be visible in the "Shipping address" section.', 'eas-eu-compliance'));
                 }
             }
 
@@ -3295,7 +3291,7 @@ function eascompliance_ajaxhandler()
 					eascompliance_session_set('company_vat_check_attempt', $vat_check_attempt);
 
 					if ($vat_check_attempt == 1 || $vat_check_attempt == 2) {
-						throw new Exception(EAS_TR('Entered VAT number is not valid in the destination country. It must be registered in the country the order is being delivered to. If this isn`t a business order, please clear the Company field above to continue.'));
+						throw new Exception(__('Entered VAT number is not valid in the destination country. It must be registered in the country the order is being delivered to. If this isn`t a business order, please clear the Company field above to continue.', 'eas-eu-compliance'));
 					}
 
 					if ($vat_check_attempt >= 3) {
@@ -3303,7 +3299,7 @@ function eascompliance_ajaxhandler()
                         throw new EAScomplianceBreakException();
 					}
 				}
-				throw new Exception(EAS_TR('Provided VAT number  is not valid in the destination country. It must be registered in the country the order is being delivered to. If this isn`t a business order, please clear the Company field above to continue.'));
+				throw new Exception(__('Provided VAT number  is not valid in the destination country. It must be registered in the country the order is being delivered to. If this isn`t a business order, please clear the Company field above to continue.', 'eas-eu-compliance'));
 			}
 		} catch (EAScomplianceBreakException $ex) {}
 
@@ -3367,7 +3363,7 @@ function eascompliance_ajaxhandler()
 
         if ('200' !== $calc_status) {
             $error_message = $response['response']['message'];
- 
+
             $calc_error = (array)json_decode($response['http_response']->get_data(), true);
             if (array_key_exists('code', $calc_error) && array_key_exists('type', $calc_error)) {
 
@@ -3389,9 +3385,9 @@ function eascompliance_ajaxhandler()
                 $error_message = $calc_error['message'];
                 if (array_key_exists('data', $calc_error) && array_key_exists('field', $calc_error['data'])) {
                     if('id_provided_by_em'==$calc_error['data']['field']){
-                      $error_message =  str_replace('Sorry, duplicate item Ids found for these items,',EAS_TR('Sorry, duplicate item Ids found for these items: '),$error_message);
-                      $error_message =  str_replace('Please correct the item Ids to be unique within the order and try again.',EAS_TR('Please correct the item Ids to be unique within the order and try again.'),$error_message);
-                      
+                      $error_message =  str_replace('Sorry, duplicate item Ids found for these items,',__('Sorry, duplicate item Ids found for these items: ', 'eas-eu-compliance'), $error_message);
+                      $error_message =  str_replace('Please correct the item Ids to be unique within the order and try again.',__('Please correct the item Ids to be unique within the order and try again.', 'eas-eu-compliance'),$error_message);
+
                     }
 
                 }
@@ -3523,7 +3519,7 @@ function eascompliance_ajaxhandler()
         $jres['message'] = $ex->getMessage();
         $jres['CALC response'] = 'STANDARD_CHECKOUT';
 
-        // this line saves cart here, but does not save before EAScomplianceStandardCheckoutException thrown. 
+        // this line saves cart here, but does not save before EAScomplianceStandardCheckoutException thrown.
         WC()->cart->set_session();
     } catch (Exception $ex) {
 
@@ -4210,7 +4206,7 @@ function eascompliance_is_wpml_enabled()
            if (function_exists('wpml_mlo_init')) {
                 $wpml_enabled = true;
             }
-        
+
         return $wpml_enabled;
     }
     catch (Exception $ex) {
@@ -4489,11 +4485,11 @@ function eascompliance_order_createpostsaleorder($order)
         || '' === $shipping_last_name
         || '' === $shipping_country
         || '' === $shipping_address_1) {
-        throw new Exception(EAS_TR('Landed cost calculation can’t be processed until Delivery Name and address provided'));
+        throw new Exception(__('Landed cost calculation can’t be processed until Delivery Name and address provided', 'eas-eu-compliance'));
     }
 
     if (!eascompliance_supported_country($shipping_country, $shipping_postcode)) {
-        throw new Exception(EAS_TR('Order shipping country must be in EU'));
+        throw new Exception(__('Order shipping country must be in EU', 'eas-eu-compliance'));
     }
 
     if (!eascompliance_order_shipping_country_supported($order, $auth_token)) {
@@ -4573,8 +4569,8 @@ function eascompliance_order_createpostsaleorder($order)
             }
             // paranoid check that payload_item matching order_item was found
             if (!$payload_item_found) {
-                throw new Exception(eascompliance_format(EAS_TR('no payload item found for order item $oi'),
-                        ['oi'=>'product_'.(string)$product_id]));
+                throw new Exception(sprintf(__('no payload item found for order item %s', 'eas-eu-compliance'),
+                        'product_'.(string)$product_id));
             }
 
             // save item_customs_duties to be used in eascompliance_woocommerce_order_item_after_calculate_taxes() for taxable orders
@@ -4623,7 +4619,7 @@ function eascompliance_order_createpostsaleorder($order)
 		    $order->add_meta_data('_easproj_api_save_notification_started', '', true);
 		    $order->save_meta_data();
         eascompliance_log('error', 'sales_order response is $s', array('$s' => $sales_order_response));
-        throw new Exception(EAS_TR('createpostsaleorder failed'));
+        throw new Exception(__('createpostsaleorder failed', 'eas-eu-compliance'));
     }
 
     $order->save();
@@ -4716,7 +4712,7 @@ function eascompliance_woocommerce_after_order_object_save2($order)
 
 		$tracking_numbers[] = $order->get_meta('_asendia_tracking_number');
         $order_id = $order->get_id();
-         
+
         if ($order->get_meta('_wc_shipment_tracking_items') !== '') {
             foreach($order->get_meta('_wc_shipment_tracking_items') as $tracking_item) {
 				$tracking_numbers[] = $tracking_item['tracking_number'];
@@ -4727,7 +4723,7 @@ function eascompliance_woocommerce_after_order_object_save2($order)
         }
 
 		$tracking_no =  join(';', array_filter($tracking_numbers));
-      
+
 
         if ($tracking_no === '') {
             return;
@@ -4741,7 +4737,7 @@ function eascompliance_woocommerce_after_order_object_save2($order)
 		if ($order->get_meta('_easproj_token') === '') {
 			return;
 		}
-        
+
 		// EAS shipment can only be created for paid orders
 		if ($order->get_meta('_easproj_payment_processed') !== 'yes') {
 			return;
@@ -4776,21 +4772,21 @@ function eascompliance_woocommerce_after_order_object_save2($order)
 		$status = (string)$response['response']['code'];
 		if ('200' === $status) {
 			$order->add_meta_data('_eascompliance_tracking_number_notified', $tracking_no, true);
-			$order->add_order_note(EAS_TR( eascompliance_format('Tracking number $tr notify successful for order $o', array('$tr'=>$tracking_no,'$o'=>$order->get_order_number()))));
+			$order->add_order_note(sprintf(__('Tracking number %s notify successful for order %s', 'eas-eu-compliance'), $tracking_no, $order->get_order_number()));
 			eascompliance_log('info', 'Tracking number $tr notify successful for order $o', array('$tr'=>$tracking_no,'$o'=>$order->get_order_number()));
             $order->save();
 		}
         else {
 			eascompliance_log('error', 'Tracking number $tr notify response is $s', array('$tr'=>$tracking_no,'$s' => $response['body']));
-            throw new Exception(EAS_TR(eascompliance_format('Tracking number notify failed for order $o', array('$o'=>$order->get_order_number()))));
+            throw new Exception(sprintf(__('Tracking number notify failed for order %s', 'eas-eu-compliance'), $order->get_order_number()));
 		}
     } catch (Exception $ex) {
         eascompliance_log('error', $ex);
-        
+
 		  //Let's skip adding this error message, due to unsolvable incompatibility with Shipstation
         //$order->add_order_note($ex->getMessage());
         //$order->save();
-       
+
     } finally {
         restore_error_handler();
     }
@@ -5612,7 +5608,7 @@ function eascompliance_cart_tax_caption_html() {
 		$payload_j = $cart_item0['EAScompliance API PAYLOAD'];
 		$total_customs_duties = $payload_j['total_customs_duties'];
 		if ( $total_customs_duties > 0) {
-			$customs_duties = EAS_TR(' & duties');
+			$customs_duties = __(' & duties', 'eas-eu-compliance');
 		}
 	}
 
@@ -5701,7 +5697,7 @@ function eascompliance_woocommerce_cart_subtotal($cart_subtotal, $compound, $car
 		$html = wc_price($cart_subtotal);
 
 		if ($price_inclusive===true) {
-			$html .= ' <small>(' . EAS_TR('incl.') . ' '. eascompliance_cart_tax_caption_html() . ')</small>';
+			$html .= ' <small>(' . __('incl.', 'eas-eu-compliance') . ' '. eascompliance_cart_tax_caption_html() . ')</small>';
 		}
 
         return $html;
@@ -5741,11 +5737,11 @@ function eascompliance_woocommerce_cart_totals_order_total_html2($value)
         if (eascompliance_is_set() && $price_inclusive===true) {
             $tax_rate_id0 = eascompliance_tax_rate_id();
             $total_taxes = eascompliance_woocommerce_cart_get_taxes(array("$tax_rate_id0" => 0), WC()->cart);
-            $html .= '(' . EAS_TR('Incl.') . ' '. eascompliance_cart_tax_caption_html() . ': ' . wc_price(wc_format_decimal($total_taxes[$tax_rate_id0], wc_get_price_decimals())) . ')';
+            $html .= '(' . __('Incl.', 'eas-eu-compliance') . ' '. eascompliance_cart_tax_caption_html() . ': ' . wc_price(wc_format_decimal($total_taxes[$tax_rate_id0], wc_get_price_decimals())) . ')';
         }
 
         if (eascompliance_is_deduct_vat_outside_eu()) {
-            $html .= EAS_TR('Prices are VAT exclusive, you might be obligated to pay VAT on delivery');
+            $html .= __('Prices are VAT exclusive, you might be obligated to pay VAT on delivery', 'eas-eu-compliance');
         }
 
         if (!eascompliance_is_set() && $price_inclusive===true) {
@@ -6215,7 +6211,7 @@ function eascompliance_woocommerce_shipping_packages($packages)
 
                 }
                 else {
-                    $delivery_cost =round((float)$cart_item0['EAScompliance DELIVERY CHARGE VAT INCLUSIVE'],2);                    
+                    $delivery_cost =round((float)$cart_item0['EAScompliance DELIVERY CHARGE VAT INCLUSIVE'],2);
                 }
                 $calc_jreq_saved['delivery_cost'] = $delivery_cost;
 
@@ -6312,7 +6308,7 @@ function eascompliance_woocommerce_checkout_create_order($order, $args = array()
         if (!eascompliance_is_set()) {
             eascompliance_log('blackbox', 'cart during Customs Duties Missing error',
                     ['cart'=>$cart, 'user_agent'=>$_SERVER['HTTP_USER_AGENT']]);
-            throw new Exception(EAS_TR('Customs Duties Missing. We found error in your cart. Please reload page. <a href="./">reload</a>'));
+            throw new Exception(__('Customs Duties Missing. We found error in your cart. Please reload page. <a href="./">reload</a>', 'eas-eu-compliance'));
         }
 
         // compare new json with saved version. We need to offer customs duties recalculation if json changed //.
@@ -6324,7 +6320,7 @@ function eascompliance_woocommerce_checkout_create_order($order, $args = array()
         if (!(array_key_exists('order_breakdown', $calc_jreq_saved))) {
             eascompliance_log('place_order', 'order_breakdown key is not present in $calc_jreq_saved ' . print_r($calc_jreq_saved, true));
             eascompliance_unset('order_breakdown not present in $calc_jreq_saved');
-            throw new Exception(EAS_TR('PLEASE RE-CALCULATE CUSTOMS DUTIES'));
+            throw new Exception(__('PLEASE RE-CALCULATE CUSTOMS DUTIES', 'eas-eu-compliance'));
         }
 
         $calc_jreq_new = eascompliance_make_eas_api_request_json();
@@ -6360,7 +6356,7 @@ function eascompliance_woocommerce_checkout_create_order($order, $args = array()
         if (!array_key_exists('order_breakdown', $calc_jreq_new)) {
             eascompliance_log('place_order', 'order_breakdown key is not present in $calc_jreq_new ' . print_r($calc_jreq_new, true));
             eascompliance_unset('order_breakdown key is not present in $calc_jreq_new');
-            throw new Exception(EAS_TR('PLEASE RE-CALCULATE CUSTOMS DUTIES'));
+            throw new Exception(__('PLEASE RE-CALCULATE CUSTOMS DUTIES', 'eas-eu-compliance'));
         }
 
       /*$wcml_enabled = eascompliance_is_wcml_enabled();
@@ -6393,7 +6389,7 @@ function eascompliance_woocommerce_checkout_create_order($order, $args = array()
         }
 
         $cart->set_session();
-        
+
         //fixing issue with cyber security plugin
         $calc_jreq_new['delivery_phone'] = $calc_jreq_saved['delivery_phone'];
         // exclude delivery_state_province from new/saved json comparison
@@ -6427,13 +6423,13 @@ function eascompliance_woocommerce_checkout_create_order($order, $args = array()
             eascompliance_log('place_order', '$calc_jreq_new: ' . json_encode($calc_jreq_new));
             // reset EAScompliance if json's mismatch //.
 
-            $unset_reason = EAS_TR('PLEASE RE-CALCULATE CUSTOMS DUTIES');
+            $unset_reason = __('PLEASE RE-CALCULATE CUSTOMS DUTIES', 'eas-eu-compliance');
 
             // specify reason on why re-calculation is needed
             if ($calc_jreq_saved['order_breakdown'] == $calc_jreq_new['order_breakdown']) {
-                $unset_reason = EAS_TR('Customer information/delivery address changed. This might influence on the taxes in your order. Please press button "Recalculate taxes and duties"');
+                $unset_reason = __('Customer information/delivery address changed. This might influence on the taxes in your order. Please press button "Recalculate taxes and duties"', 'eas-eu-compliance');
             } else {
-                $unset_reason = EAS_TR('Cart contend changed. Taxes should be recalculated. Please press button "Recalculate taxes and duties"');
+                $unset_reason = __('Cart contend changed. Taxes should be recalculated. Please press button "Recalculate taxes and duties"', 'eas-eu-compliance');
 
                 if (count($calc_jreq_saved['order_breakdown']) == count($calc_jreq_new['order_breakdown']) ) {
                     $total_cost_saved = 0;
@@ -6446,7 +6442,7 @@ function eascompliance_woocommerce_checkout_create_order($order, $args = array()
                         $total_cost_new += $item_new['cost_provided_by_em'];
                     }
                     if ( $total_cost_saved !== $total_cost_new) {
-                        $unset_reason = EAS_TR('Total order amount unexpectedly changed. Taxes should be recalculated. Please press button "Recalculate taxes and duties"');
+                        $unset_reason = __('Total order amount unexpectedly changed. Taxes should be recalculated. Please press button "Recalculate taxes and duties"', 'eas-eu-compliance');
                     }
                 }
             }
@@ -6523,7 +6519,7 @@ function eascompliance_woocommerce_checkout_create_order($order, $args = array()
             };
             if (count($order_items) != count($cart_items)) {
                 eascompliance_log('error', 'number of order_items $oi does not match number of items in cart $ci, please check', array('$oi' => count($order_items), '$ci' => count($cart_items)));
-                throw new Exception(EAS_TR('number of order_items does not match number of items in cart'));
+                throw new Exception(__('number of order_items does not match number of items in cart', 'eas-eu-compliance'));
             }
 
             // check if item_customs_duties and item_eas_fee are zero for every item in payload
@@ -6816,7 +6812,7 @@ function eascompliance_woocommerce_checkout_order_created($order)
         $notify_status = (string)$notify_response['response']['code'];
 
         if ('200' === $notify_status) {
-            $order->add_order_note(eascompliance_format(EAS_TR('Notify Order number $order_id successful'), array('order_id' => $order_id)));
+            $order->add_order_note(sprintf(__('Notify Order number %s successful', 'eas-eu-compliance'), $order_id));
         } else {
             eascompliance_log('error', 'Notify failed response is $r', array('$r' => $notify_response));
             throw new Exception($notify_status . ' ' . $notify_response['response']['message']);
@@ -6827,7 +6823,7 @@ function eascompliance_woocommerce_checkout_order_created($order)
         eascompliance_log('info', "Notify Order number $order_id successful");
     } catch (Exception $ex) {
         eascompliance_log('error', $ex);
-        $order->add_order_note(eascompliance_format(EAS_TR('Notify Order number $order_id failed: '), array('order_id' => $order_id)) . $ex->getMessage());
+        $order->add_order_note(sprintf(__('Notify Order number %s failed: ', 'eas-eu-compliance'), $order_id) . $ex->getMessage());
     } finally {
         restore_error_handler();
     }
@@ -6948,7 +6944,7 @@ function eascompliance_woocommerce_order_status_changed($order_id, $status_from,
             eascompliance_log('payment', 'verification successful');
             $order->add_order_note(
                 eascompliance_format(
-                    EAS_TR('Order status changed from $status_from to $status_to .  EAS API payment notified'),
+                    __('Order status changed from $status_from to $status_to .  EAS API payment notified', 'eas-eu-compliance'),
                     array(
                         'status_from' => $status_from,
                         'status_to' => $status_to,
@@ -6967,7 +6963,7 @@ function eascompliance_woocommerce_order_status_changed($order_id, $status_from,
 
     } catch (Exception $ex) {
         eascompliance_log('error', $ex);
-        $order->add_order_note(EAS_TR('Order status change notification failed: ') . $ex->getMessage());
+        $order->add_order_note(__('Order status change notification failed: ', 'eas-eu-compliance') . $ex->getMessage());
     } finally {
         $order->add_meta_data('_easproj_payment_processing', 'no', true);
         $order->save_meta_data();
@@ -7037,18 +7033,16 @@ function eascompliance_woocommerce_order_status_changed2($order_id, $status_from
 
         if ('200' === $payment_status) {
             $order->add_order_note(
-                eascompliance_format(
-                    EAS_TR('Order $order_id payment notified to EAS'),
-                    array(
-                        'order_id' => $order->get_order_number(),
-                    )
+                sprintf(
+                    __('Order %s payment notified to EAS', 'eas-eu-compliance')
+                    , $order->get_order_number()
                 )
             );
 
             $order->save();
         } elseif ('206' === $payment_status) {
             $order->add_order_note(
-                EAS_TR('EAS EU compliance: Order created. Cannot make shipments as S10 is not provided. Login to dashboard to create shipments')
+                __('EAS EU compliance: Order created. Cannot make shipments as S10 is not provided. Login to dashboard to create shipments', 'eas-eu-compliance')
             );
         } else {
             eascompliance_log('error', 'Notify failed response is $r', array('$r' => $payment_response));
@@ -7058,7 +7052,7 @@ function eascompliance_woocommerce_order_status_changed2($order_id, $status_from
         eascompliance_log('info', "Order ".$order->get_order_number()." payment confirmed");
     } catch (Exception $ex) {
         eascompliance_log('error', $ex);
-        $order->add_order_note(EAS_TR("Order ".$order->get_order_number()." payment notification failed: ") . $ex->getMessage());
+        $order->add_order_note(sprintf(__('Order %s payment notification failed: ', 'eas-eu-compliance'), $order->get_order_number()). $ex->getMessage());
     } finally {
         restore_error_handler();
     }
@@ -7126,9 +7120,9 @@ function eascompliance_woocommerce_order_status_changed3($order_id, $status_from
         }
 
         $response_status = (string)$response['response']['code'];
-       
+
         if ('200' === $response_status) {
-            $order->add_order_note(EAS_TR('Order status changed to Canceled. EAS API notified.'));
+            $order->add_order_note(__('Order status changed to Canceled. EAS API notified.', 'eas-eu-compliance'));
             $order->save();
         } else {
             //eascompliance_log('error', 'Order status changed to Canceled. Notify failed, response is $r', array('$r' => $response['body']['message']));
@@ -7224,7 +7218,7 @@ function eascompliance_woocommerce_order_status_changed4($order_id, $status_from
 
 				//if order is present, add a note, enable processed EAS logo and return, otherwise continue to mass-sale
                 if ( $row_count != 0 ) {
-                    $order->add_order_note(EAS_TR('Order was processed by EAS solution, but returns should be handled in the EAS dashboard https:///dashaboard.easproject.com ') );
+                    $order->add_order_note(__('Order was processed by EAS solution, but returns should be handled in the EAS dashboard https:///dashaboard.easproject.com ', 'eas-eu-compliance') );
 					$order->add_meta_data('_easproj_order_created_with_create_post_sale_without_lc_orders', '1', true);
 					$order->save_meta_data();
                     return 5;
@@ -7320,7 +7314,7 @@ function eascompliance_woocommerce_order_status_changed4($order_id, $status_from
 	} catch (Throwable $ex) {
 		eascompliance_log('error', $ex);
         $order_num = $order->get_order_number();
-		$order->add_order_note(EAS_TR("Order $order_num payment notification failed: ") . $ex->getMessage());
+		$order->add_order_note(sprintf(__('Order %s payment notification failed: ', 'eas-eu-compliance'), $order_num) . $ex->getMessage());
 
         return -1;
 	} finally {
@@ -7770,7 +7764,7 @@ function eascompliance_woocommerce_create_refund($refund, $args)
             }
 
             if ($error_message === 'Invalid ID Token' || eascompliance_array_get($refund_error, 'code', -1) == 400) {
-                $error_message = EAS_TR('Refund is cancelled. This order was created by different EM from that is configured in EAS EU compliance plugin.');
+                $error_message = __('Refund is cancelled. This order was created by different EM from that is configured in EAS EU compliance plugin.', 'eas-eu-compliance');
             }
 
             if (array_key_exists('code', $refund_error)) {
@@ -7785,7 +7779,7 @@ function eascompliance_woocommerce_create_refund($refund, $args)
 
     } catch (Throwable $ex) {
         eascompliance_log('error', $ex);
-        $order->add_order_note(EAS_TR('Refund create failed: ') . $ex->getMessage());
+        $order->add_order_note(__('Refund create failed: ', 'eas-eu-compliance') . $ex->getMessage());
     } finally {
         restore_error_handler();
     }
@@ -7823,37 +7817,37 @@ function eascompliance_woocommerce_order_refunded($order_id, $refund_id)
 
         // insufficient remaining quantity //.
         if ('1' === $reason) {
-            $order->add_order_note(eascompliance_format(EAS_TR('EAS solution reported "insufficient remaining quantity". Please create refund in <a href="https://dashboard.easproject.com">EAS dashboard</a> manually.')));
+            $order->add_order_note(__('EAS solution reported "insufficient remaining quantity". Please create refund in <a href="https://dashboard.easproject.com">EAS dashboard</a> manually.', 'eas-eu-compliance'));
             return;
         }
 
         // refunded giftcards  //.
         if ('2' === $reason) {
-            $order->add_order_note(eascompliance_format(EAS_TR('EAS solution does not support gift card refunds. No actions required.')));
+            $order->add_order_note(__('EAS solution does not support gift card refunds. No actions required.', 'eas-eu-compliance'));
             return;
         }
 
         // refund with too many failed attempts  //.
         if ('3' === $reason) {
-            $order->add_order_note(eascompliance_format(EAS_TR('EAS solution was not able to process refund. Please create refund in <a href="https://dashboard.easproject.com">EAS dashboard</a> manually.')));
+            $order->add_order_note(__('EAS solution was not able to process refund. Please create refund in <a href="https://dashboard.easproject.com">EAS dashboard</a> manually.', 'eas-eu-compliance'));
             return;
         }
 
         // refund with no items to refund //.
         if ('4' === $reason) {
-            $order->add_order_note(eascompliance_format(EAS_TR('EAS does not support zero quantity refunds. Refund $refund_id was not captured by EAS solution. Please create refund/discount in <a href="https://dashboard.easproject.com">EAS dashboard</a> manually.'), array('$refund_id' => $refund_id)));
+            $order->add_order_note(sprintf(__('EAS does not support zero quantity refunds. Refund %s was not captured by EAS solution. Please create refund/discount in <a href="https://dashboard.easproject.com">EAS dashboard</a> manually.', 'eas-eu-compliance'), $refund_id));
             return;
         }
 
         // refund when its total is larger than order total //.
         if ('5' === $reason) {
-            $order->add_order_note(eascompliance_format(EAS_TR('EAS solution reported "Refund total cannot be more than order total". Please create refund in <a href="https://dashboard.easproject.com">EAS dashboard</a> manually.')));
+            $order->add_order_note(__('EAS solution reported "Refund total cannot be more than order total". Please create refund in <a href="https://dashboard.easproject.com">EAS dashboard</a> manually.', 'eas-eu-compliance'));
             return;
         }
 
         // refund when /create_return_with_lc request status is not OK //.
         if ('6' === $reason) {
-            $order->add_order_note(eascompliance_format(EAS_TR('EAS solution was not able to process refund. Please create refund in <a href="https://dashboard.easproject.com">EAS dashboard</a> manually.')));
+            $order->add_order_note(__('EAS solution was not able to process refund. Please create refund in <a href="https://dashboard.easproject.com">EAS dashboard</a> manually.', 'eas-eu-compliance'));
             return;
         }
 
@@ -7891,15 +7885,15 @@ function eascompliance_woocommerce_order_refunded($order_id, $refund_id)
         $refund_status = (string)$refund_response['response']['code'];
 
         if ('200' !== $refund_status) {
-            throw new Exception(eascompliance_format('EAS refund confirm failed with status $status body $body', array('$status' => $refund_status, '$body' => $refund_body)));
+            throw new Exception(sprintf(__('EAS refund confirm failed with status %s body %s', 'eas-eu-compliance'), $refund_status, $refund_body));
         }
 
-        $order->add_order_note(EAS_TR('Refund confirmed to EAS'));
+        $order->add_order_note(__('Refund confirmed to EAS', 'eas-eu-compliance'));
         eascompliance_log('refund', 'refund confirmed to EAS', array('$refund_id' => $refund_id));
 
     } catch (Exception $ex) {
         eascompliance_log('error', $ex);
-        $order->add_order_note(EAS_TR('Refund confirm failed: ') . $ex->getMessage());
+        $order->add_order_note(__('Refund confirm failed: ', 'eas-eu-compliance') . $ex->getMessage());
     } finally {
         restore_error_handler();
     }
@@ -7948,7 +7942,7 @@ function eascompliance_woocommerce_order_item_add_action_buttons($order)
 
 /**
  * WPML response with wrong locale this will fix it
- * 
+ *
  */
 function eascompliance_get_locale()
 {
@@ -7970,8 +7964,8 @@ function eascompliance_get_locale()
             $locale = 'nl_NL';
         } elseif ('SE' === $locale) {
             $locale = 'se_SE';
-        }      
-    } 
+        }
+    }
     return($locale);
 }
 
@@ -8257,8 +8251,8 @@ function eascompliance_settings()
     $version = get_plugin_data(__FILE__, false, false)['Version'];
 
     $easproj_debug_options = array(
-        'info' => EAS_TR('Info'),
-        'error' => EAS_TR('Error'),
+        'info' => __('Info', 'eas-eu-compliance'),
+        'error' => __('Error', 'eas-eu-compliance'),
     );
     $easproj_debug = woocommerce_settings_get_option('easproj_debug');
 
@@ -8291,78 +8285,78 @@ function eascompliance_settings()
 
     return array(
         'section_general' => array(
-            'title' => EAS_TR('General'),
+            'title' => __('General', 'eas-eu-compliance'),
             'type' => 'title',
         ),
         'active' => array(
-            'name' => EAS_TR('Enable/Disable'),
+            'name' => __('Enable/Disable', 'eas-eu-compliance'),
             'type' => 'checkbox',
             'desc' => 'Enable ' . EASCOMPLIANCE_PLUGIN_NAME,
             'id' => 'easproj_active',
             'default' => 'no',
         ),
 		'language' => array(
-			'name' => EAS_TR('Language'),
+			'name' => __('Language', 'eas-eu-compliance'),
 			'type' => 'select',
-			'desc' => EAS_TR('Choose language for user interface of plugin'),
+			'desc' => __('Choose language for user interface of plugin', 'eas-eu-compliance'),
 			'id' => 'easproj_language',
-			'default' => EAS_TR('Default'),
+			'default' => __('Default', 'eas-eu-compliance'),
 			'options' => array(
-				'Default' => EAS_TR('Store Default'),
-				'EN' => EAS_TR('English'),
-				'FI' => EAS_TR('Finnish'),
-				'FR' => EAS_TR('French'),
-				'DE' => EAS_TR('German'),
-				'IT' => EAS_TR('Italian'),
-				'NL' => EAS_TR('Netherlands'),
-				'SE' => EAS_TR('Swedish'),
-                'CZ' => EAS_TR('Czech'),
+				'Default' => __('Store Default', 'eas-eu-compliance'),
+				'EN' => __('English', 'eas-eu-compliance'),
+				'FI' => __('Finnish', 'eas-eu-compliance'),
+				'FR' => __('French', 'eas-eu-compliance'),
+				'DE' => __('German', 'eas-eu-compliance'),
+				'IT' => __('Italian', 'eas-eu-compliance'),
+				'NL' => __('Netherlands', 'eas-eu-compliance'),
+				'SE' => __('Swedish', 'eas-eu-compliance'),
+                'CZ' => __('Czech', 'eas-eu-compliance'),
 
 
 			),
 		),
         'test_mode' => array(
-            'name' => EAS_TR('Enable test mode'),
+            'name' => __('Enable test mode', 'eas-eu-compliance'),
             'type' => 'checkbox',
-            'desc' => EAS_TR('Check this option, if you are using test credentials'),
+            'desc' => __('Check this option, if you are using test credentials', 'eas-eu-compliance'),
             'id' => 'easproj_test_mode',
             'default' => 'no',
 
         ),
         'AUTH_client_id' => array(
-            'name' => EAS_TR('EAS client ID'),
+            'name' => __('EAS client ID', 'eas-eu-compliance'),
             'type' => 'text',
-            'desc' => EAS_TR('Use the client ID you received from EAS Project Dashboard <a class="easproj_dashboard_url"></a>'),
+            'desc' => __('Use the client ID you received from EAS Project Dashboard <a class="easproj_dashboard_url"></a>', 'eas-eu-compliance'),
             'id' => 'easproj_auth_client_id',
             'custom_attributes' => array('autocomplete' => 'off'),
 
         ),
         'AUTH_client_secret' => array(
-            'name' => EAS_TR('EAS client secret'),
+            'name' => __('EAS client secret', 'eas-eu-compliance'),
             'type' => 'password',
-            'desc' => EAS_TR('Use the client secret you received from EAS Project Dashboard <a class="easproj_dashboard_url"></a>'),
+            'desc' => __('Use the client secret you received from EAS Project Dashboard <a class="easproj_dashboard_url"></a>', 'eas-eu-compliance'),
             'id' => 'easproj_auth_client_secret',
             'custom_attributes' => array('autocomplete' => 'off'),
 
         ),
-        
+
         'standard_mode' => array(
-            'name' => EAS_TR('Standard mode'),
+            'name' => __('Standard mode', 'eas-eu-compliance'),
             'type' => 'checkbox',
-            'desc' => EAS_TR('This integration type is to be used predominantly by Non-EU electronic merchants that use only IOSS special VAT scheme. Do not use this option if you supply goods from within EU territory. VAT will be calculated by WooCommerce or any third party plugins.'),
+            'desc' => __('This integration type is to be used predominantly by Non-EU electronic merchants that use only IOSS special VAT scheme. Do not use this option if you supply goods from within EU territory. VAT will be calculated by WooCommerce or any third party plugins.', 'eas-eu-compliance'),
             'id' => 'easproj_standard_mode',
             'default' => 'no',
         ),
         'standard_mode_ioss_threshold' => array(
-            'name' => EAS_TR('IOSS threshold in Standard mode'),
+            'name' => __('IOSS threshold in Standard mode', 'eas-eu-compliance'),
             'type' => 'checkbox',
-            'desc' => EAS_TR('Apply 150 EUR IOSS threshold in EAS standard mode. Option is available only when EAS plugin is in standard mode.'),
+            'desc' => __('Apply 150 EUR IOSS threshold in EAS standard mode. Option is available only when EAS plugin is in standard mode.', 'eas-eu-compliance'),
             'id' => 'easproj_standard_mode_ioss_threshold',
             'default' => 'no',
             'custom_attributes' => get_option('easproj_standard_mode') !== 'yes' ? array('disabled'=>'') : array(),
         ),
         'process_imported_orders' => array(
-            'name' => EAS_TR('Process imported orders'),
+            'name' => __('Process imported orders', 'eas-eu-compliance'),
             'type' => 'checkbox',
             'desc' => 'Automatic processing of orders imported via API',
             'id' => 'easproj_process_imported_orders',
@@ -8370,51 +8364,51 @@ function eascompliance_settings()
             'custom_attributes' => get_option('easproj_standard_mode') === 'yes' ? array('disabled'=>'') : array(),
         ),
         'limit_ioss_sales' => array(
-            'name' => EAS_TR('Prohibit non IOSS sales to EU countries'),
+            'name' => __('Prohibit non IOSS sales to EU countries', 'eas-eu-compliance'),
             'type' => 'checkbox',
-            'desc' => EAS_TR('This option will prohibit sales for orders over 150€ (intrinsic value - the cost of merchandise only without VAT and shipping rate)'),
+            'desc' => __('This option will prohibit sales for orders over 150€ (intrinsic value - the cost of merchandise only without VAT and shipping rate)', 'eas-eu-compliance'),
             'id' => 'easproj_limit_ioss_sales',
             'default' => 'no',
         ),
         'company_vat_validate' => array(
-            'name' => EAS_TR('B2B VAT validation'),
+            'name' => __('B2B VAT validation', 'eas-eu-compliance'),
             'type' => 'checkbox',
-            'desc' => EAS_TR('Add company VAT number validation on the checkout page'),
+            'desc' => __('Add company VAT number validation on the checkout page', 'eas-eu-compliance'),
             'id' => 'easproj_company_vat_validate',
             'default' => 'yes',
         ),
         'skip_vat_validation_with_warning' => array(
-            'name' => EAS_TR('B2B skip VAT number validation with warning'),
+            'name' => __('B2B skip VAT number validation with warning', 'eas-eu-compliance'),
             'type' => 'checkbox',
-            'desc' => EAS_TR('The option allows for B2B customer to finalise order even after three unsuccessful attempts of their VAT number validation.'),
+            'desc' => __('The option allows for B2B customer to finalise order even after three unsuccessful attempts of their VAT number validation.', 'eas-eu-compliance'),
             'id' => 'easproj_skip_vat_validation_with_warning',
             'default' => 'no',
         ),
         'limit_ioss_sales_message' => array(
-            'name' => EAS_TR('Notification text for the customer will be displayed. '),
+            'name' => __('Notification text for the customer will be displayed. ', 'eas-eu-compliance'),
             'type' => 'text',
-            'desc' => EAS_TR('You can change the text. Notice, text will be saved for default store language only.'),
+            'desc' => __('You can change the text. Notice, text will be saved for default store language only.', 'eas-eu-compliance'),
             'id' => 'easproj_limit_ioss_sales_message',
         ),
         'show_payment_methods' => array(
-            'name' => EAS_TR('Show payment methods'),
+            'name' => __('Show payment methods', 'eas-eu-compliance'),
             'type' => 'checkbox',
-            'desc' => EAS_TR('Load payment methods from server before taxes are calculated'),
+            'desc' => __('Load payment methods from server before taxes are calculated', 'eas-eu-compliance'),
             'id' => 'easproj_show_payment_methods',
             'default' => 'yes',
         ),
 		'debug' => array(
-			'name' => EAS_TR('Log levels'),
+			'name' => __('Log levels', 'eas-eu-compliance'),
 			'type' => 'multiselect',
 			'class' => 'wc-enhanced-select',
-			'desc' => EAS_TR('Debug messages levels'),
+			'desc' => __('Debug messages levels', 'eas-eu-compliance'),
 			'id' => 'easproj_debug',
 			'default' => array('info', 'error'),
 			'options' => $easproj_debug_options,
 		),
         // only show when blackbox log is enabled
         'blackbox_dump' => in_array('blackbox', get_option('easproj_debug', array())) ?array(
-            'name' => EAS_TR('Dump blackbox'),
+            'name' => __('Dump blackbox', 'eas-eu-compliance'),
             'type' => 'checkbox',
             'desc' => eascompliance_format('Dump blackbox from all sessions into logs ($count sessions, $size). Single session blackboxes are dumped automatically on Exception.',
                     ['size'=>$size_h, 'count'=>$blackbox_stats[0]['count']]),
@@ -8426,10 +8420,10 @@ function eascompliance_settings()
 		),
 		'section_vat' => array(
 			'type' => 'title',
-			'title' => EAS_TR('Taxation'),
+			'title' => __('Taxation', 'eas-eu-compliance'),
 		),
         'deduct_vat_outside_eu' => array(
-            'name' => EAS_TR('Deduct home VAT for deliveries to countries where tax calculations are  not supported'),
+            'name' => __('Deduct home VAT for deliveries to countries where tax calculations are  not supported', 'eas-eu-compliance'),
             'type' => 'number',
             'desc' => 'Enter home country VAT rate for VAT to be deducted from catalog price for countries where no support for tax calculation is available. Option is to be used only if prices in the catalog are VAT inclusive!',
             'id' => 'easproj_deduct_vat_outside_eu',
@@ -8437,51 +8431,51 @@ function eascompliance_settings()
             'custom_attributes' => array('min' => 0, 'max' => 100, 'step' => 0.01, 'prices_include_tax' => get_option('woocommerce_prices_include_tax')),
         ),
         'handle_norther_ireland_as_ioss' => array(
-            'name' => EAS_TR('Handle Northern Ireland as IOSS'),
+            'name' => __('Handle Northern Ireland as IOSS', 'eas-eu-compliance'),
             'type' => 'checkbox',
             'desc' => 'This option enables handling of orders to the Northern Ireland as IOSS. Before enabling please carefully read  <a href="https://help.easproject.com/hc/en-gb/articles/502384373993">EAS KB article</a> to ensure that your store is ready for this.',
             'id' => 'easproj_handle_norther_ireland_as_ioss',
             'default' => 'no',
         ),
         'supported_countries_outside_eu' => array(
-			'name' => EAS_TR('Non-EU Countries support'),
+			'name' => __('Non-EU Countries support', 'eas-eu-compliance'),
 			'type' => 'multiselect',
 			'class' => 'wc-enhanced-select',
-			'desc' => EAS_TR('Supported countries outside EU'),
+			'desc' => __('Supported countries outside EU', 'eas-eu-compliance'),
 			'id' => 'easproj_supported_countries_outside_eu',
 			'default' => array(),
 			'options' => $countries_outside_eu,
         ),
         'shipping_methods_postal' => array(
-            'name' => EAS_TR('Shipping methods by post'),
+            'name' => __('Shipping methods by post', 'eas-eu-compliance'),
             'type' => 'multiselect',
             'class' => 'wc-enhanced-select',
-            'desc' => EAS_TR('Select shipping methods for delivery by post'),
+            'desc' => __('Select shipping methods for delivery by post', 'eas-eu-compliance'),
             'id' => 'easproj_shipping_method_postal',
             'options' => $shipping_methods,
         ),
 		'default_product_type' => array(
-			'name' => EAS_TR('Default product type'),
+			'name' => __('Default product type', 'eas-eu-compliance'),
 			'type' => 'select',
-			'desc' => EAS_TR('Default product type'),
+			'desc' => __('Default product type', 'eas-eu-compliance'),
 			'id' => 'easproj_default_product_type',
 			'default' => 'physical',
-			'options' => array('physical'=> EAS_TR('Physical goods'), 'virtual'=>'Downloadable'),
+			'options' => array('physical'=> __('Physical goods', 'eas-eu-compliance'), 'virtual'=>'Downloadable'),
 		),
         'orders_been_paid' => array(
-            'name' => EAS_TR('Paid order statuses'),
+            'name' => __('Paid order statuses', 'eas-eu-compliance'),
             'type' => 'multiselect',
             'class' => 'wc-enhanced-select',
-            'desc' => EAS_TR('Status(es) denoting orders which have been paid for'),
+            'desc' => __('Status(es) denoting orders which have been paid for', 'eas-eu-compliance'),
             'id' => 'easproj_paid_statuses',
             'default' => array('wc-processing', 'wc-completed'),
             'options' => $order_statuses,
         ),
             'giftcard_product_types' => array(
-            'name' => EAS_TR('Giftcard product types'),
+            'name' => __('Giftcard product types', 'eas-eu-compliance'),
             'type' => 'multiselect',
             'class' => 'wc-enhanced-select',
-            'desc' => EAS_TR('Product type(s) used for Gift cards management'),
+            'desc' => __('Product type(s) used for Gift cards management', 'eas-eu-compliance'),
             'id' => 'easproj_giftcard_product_types',
             'options' => $product_types,
         ),
@@ -8495,14 +8489,14 @@ function eascompliance_settings()
             'value' => array_keys($shipping_methods),
         ),
         'freeze_prices_for_countries' => array(
-            'name' => EAS_TR('Freeze prices for all countries'),
+            'name' => __('Freeze prices for all countries', 'eas-eu-compliance'),
             'type' => 'checkbox',
             'desc' => 'When enabled, prices will be the same for all customers.',
             'id' => 'easproj_freeze_prices_for_countries',
             'default' => 'no',
         ),
         'multicurrency_convert_cart_prices' => array(
-            'name' => EAS_TR('Multi-currency convert cart prices'),
+            'name' => __('Multi-currency convert cart prices', 'eas-eu-compliance'),
             'type' => 'checkbox',
             'desc' => '<span style="color:red;font-weight:bold;">Use with caution!</span> When enabled along with <a href="https://woocommerce.com/document/woopayments/currencies/multi-currency-setup/" target="_blank">Multi-Currency with WooPayments</a>, converts cart prices to client currency upon sending to EAS. <b>Please double check that prices are properly displayed at checkout after taxes are calculated</b>',
             'default' => 'no',
@@ -8512,65 +8506,65 @@ function eascompliance_settings()
 		),
 		'section_product_attributes' => array(
 			'type' => 'title',
-			'title' => EAS_TR('Product Attributes'),
+			'title' => __('Product Attributes', 'eas-eu-compliance'),
 		),
         'eas_special_attributes_label' => array(
-            'text' => '<div style="font-size:18px;">'.EAS_TR('Additional products attributes settings').'</div>',
+            'text' => '<div style="font-size:18px;">'.__('Additional products attributes settings', 'eas-eu-compliance').'</div>',
             'type' => 'info',
             'id' => 'eas_design_label',
             'css' => 'font-weight: bold;'
-          
+
         ),
         'HSCode_field' => array(
-            'name' => EAS_TR('HSCODE'),
+            'name' => __('HSCODE', 'eas-eu-compliance'),
             'type' => 'select',
             'class' => 'wc-enhanced-select',
-            'desc' => EAS_TR('HSCode attribute slug. Attribute will be created if does not exist.'),
+            'desc' => __('HSCode attribute slug. Attribute will be created if does not exist.', 'eas-eu-compliance'),
             'id' => 'easproj_hs6p_received',
             'default' => 'easproj_hs6p_received',
             'options' => $attributes,
         ),
         'Warehouse_country' => array(
-            'name' => 'Warehouse country',
+            'name' => __('Warehouse country', 'eas-eu-compliance'),
             'type' => 'select',
             'class' => 'wc-enhanced-select',
-            'desc' => EAS_TR('Location warehouse country attribute slug. Attribute will be created if does not exist.'),
+            'desc' => __('Location warehouse country attribute slug. Attribute will be created if does not exist.', 'eas-eu-compliance'),
             'id' => 'easproj_warehouse_country',
             'default' => 'easproj_warehouse_country',
             'options' => $attributes,
         ),
         'Reduced_tbe_vat_group' => array(
-            'name' => EAS_TR('Reduced VAT for TBE'),
+            'name' => __('Reduced VAT for TBE', 'eas-eu-compliance'),
             'type' => 'select',
             'class' => 'wc-enhanced-select',
-            'desc' => EAS_TR('Reduced VAT for TBE attribute attribute slug. Attribute will be created if does not exist.'),
+            'desc' => __('Reduced VAT for TBE attribute attribute slug. Attribute will be created if does not exist.', 'eas-eu-compliance'),
             'id' => 'easproj_reduced_vat_group',
             'default' => 'easproj_reduced_vat_group',
             'options' => $attributes,
         ),
         'Disclosed_agent' => array(
-            'name' => EAS_TR('Act as Disclosed Agent'),
+            'name' => __('Act as Disclosed Agent', 'eas-eu-compliance'),
             'type' => 'select',
             'class' => 'wc-enhanced-select',
-            'desc' => EAS_TR('Act as Disclosed Agent attribute slug. Attribute will be created if does not exist.'),
+            'desc' => __('Act as Disclosed Agent attribute slug. Attribute will be created if does not exist.', 'eas-eu-compliance'),
             'id' => 'easproj_disclosed_agent',
             'default' => 'easproj_disclosed_agent',
             'options' => $attributes,
         ),
         'Seller_country' => array(
-            'name' => EAS_TR('Seller registration country'),
+            'name' => __('Seller registration country', 'eas-eu-compliance'),
             'type' => 'select',
             'class' => 'wc-enhanced-select',
-            'desc' => EAS_TR('Seller registration country attribute slug. Attribute will be created if does not exist.'),
+            'desc' => __('Seller registration country attribute slug. Attribute will be created if does not exist.', 'eas-eu-compliance'),
             'id' => 'easproj_seller_reg_country',
             'default' => 'easproj_seller_reg_country',
             'options' => $attributes,
         ),
         'Originating_country' => array(
-            'name' => EAS_TR('Originating Country'),
+            'name' => __('Originating Country', 'eas-eu-compliance'),
             'type' => 'select',
             'class' => 'wc-enhanced-select',
-            'desc' => EAS_TR('Originating Country attribute slug. Attribute will be created if does not exist.'),
+            'desc' => __('Originating Country attribute slug. Attribute will be created if does not exist.', 'eas-eu-compliance'),
             'id' => 'easproj_originating_country',
             'default' => 'easproj_originating_country',
             'options' => $attributes,
@@ -8580,73 +8574,73 @@ function eascompliance_settings()
 		),
 		'section_design' => array(
 			'type' => 'title',
-			'title' => EAS_TR('Design'),
+			'title' => __('Design', 'eas-eu-compliance'),
 		),
         'eas_design_label' => array(
-            'name' => EAS_TR('Design'),
+            'name' => __('Design', 'eas-eu-compliance'),
             'type' => 'text',
             'id' => 'eas_design_label',
             'css' => 'font-size:20px;background-color: grey;display:none',
-            'desc' => '<p class="design_desc">' . EAS_TR('If empty values are left, default colors and font size will be applied to the button.') . '</p>'
+            'desc' => '<p class="design_desc">' . __('If empty values are left, default colors and font size will be applied to the button.', 'eas-eu-compliance') . '</p>'
         ),
 
         'eas_button_text' => array(
-            'name' => EAS_TR('Button text'),
+            'name' => __('Button text', 'eas-eu-compliance'),
             'type' => 'text',
             'id' => 'eas_button_text',
         ),
 
         'eas_button_font_size' => array(
-            'name' => EAS_TR('Button font size'),
+            'name' => __('Button font size', 'eas-eu-compliance'),
             'type' => 'number',
             'id' => 'eas_button_font_size',
-            'desc' => EAS_TR('Please select font size (without px , only number)'),
+            'desc' => __('Please select font size (without px , only number)', 'eas-eu-compliance'),
         ),
 
         'eas_button_text_color' => array(
-            'name' => EAS_TR('Button text color'),
+            'name' => __('Button text color', 'eas-eu-compliance'),
             'type' => 'text',
             'id' => 'eas_button_text_color',
-            'desc' => EAS_TR('Please select color for text on button'),
+            'desc' => __('Please select color for text on button', 'eas-eu-compliance'),
         ),
 
         'eas_button_background_color' => array(
-            'name' => EAS_TR('Button background color'),
+            'name' => __('Button background color', 'eas-eu-compliance'),
             'type' => 'text',
             'id' => 'eas_button_background_color',
-            'desc' => EAS_TR('Please select background color'),
+            'desc' => __('Please select background color', 'eas-eu-compliance'),
         ),
 
         'eas_button_background_color_hover' => array(
-            'name' => EAS_TR('Button background color on mouse over'),
+            'name' => __('Button background color on mouse over', 'eas-eu-compliance'),
             'type' => 'text',
             'id' => 'eas_button_background_color_hover',
-            'desc' => EAS_TR('Please select background color on mouse over'),
+            'desc' => __('Please select background color on mouse over', 'eas-eu-compliance'),
         ),
 
         'eas_button_text_color_hover' => array(
-            'name' => EAS_TR('Font color on mouse over'),
+            'name' => __('Font color on mouse over', 'eas-eu-compliance'),
             'type' => 'text',
             'id' => 'eas_button_text_color_hover',
-            'desc' => EAS_TR('Please select mouse over color for text on button'),
+            'desc' => __('Please select mouse over color for text on button', 'eas-eu-compliance'),
         ),
 
 
         'eas_check_button_attributes' => array(
-            'name' => EAS_TR('Button Example'),
+            'name' => __('Button Example', 'eas-eu-compliance'),
             'type' => 'text',
             'class' => 'eas_button_template',
             'id' => 'eas_button_template',
             'css' => 'font-size:20px;background-color: grey;display:none',
-            'desc' => '<button class="button_calc_test" style="background-color: ' . eascompliance_woocommerce_settings_get_option_sql('eas_button_background_color') . ';color: ' . eascompliance_woocommerce_settings_get_option_sql('eas_button_text_color') . ';font-size:' . eascompliance_woocommerce_settings_get_option_sql('eas_button_font_size') . 'px;" disabled="disabled">' . (eascompliance_woocommerce_settings_get_option_sql('eas_button_text') ? eascompliance_woocommerce_settings_get_option_sql('eas_button_text') : EAS_TR('Calculate Taxes and Duties')) . '</button>'
+            'desc' => '<button class="button_calc_test" style="background-color: ' . eascompliance_woocommerce_settings_get_option_sql('eas_button_background_color') . ';color: ' . eascompliance_woocommerce_settings_get_option_sql('eas_button_text_color') . ';font-size:' . eascompliance_woocommerce_settings_get_option_sql('eas_button_font_size') . 'px;" disabled="disabled">' . (eascompliance_woocommerce_settings_get_option_sql('eas_button_text') ? eascompliance_woocommerce_settings_get_option_sql('eas_button_text') : __('Calculate Taxes and Duties', 'eas-eu-compliance')) . '</button>'
         ),
 
         'easproj_reload_checkout_page' => array(
-            'name' => EAS_TR('Reload Checkout Page'),
+            'name' => __('Reload Checkout Page', 'eas-eu-compliance'),
             'type' => 'checkbox',
             'id' => 'easproj_reload_checkout_page',
             'default' => false,
-            'desc' => EAS_TR('Please use this option only if payment step in the store’s theme can’t be reached, until checkout page is reloaded')
+            'desc' => __('Please use this option only if payment step in the store’s theme can’t be reached, until checkout page is reloaded', 'eas-eu-compliance')
         ),
 
 		'section_design_end' => array(
@@ -8655,40 +8649,40 @@ function eascompliance_settings()
 
         'section_advanced' => array(
                 'type' => 'title',
-                'title' => EAS_TR('Advanced'),
+                'title' => __('Advanced', 'eas-eu-compliance'),
         ),
 
         'ignore_comparing_address_fields' => array(
-                'name' => EAS_TR('Exclude from change tracking'),
+                'name' => __('Exclude from change tracking', 'eas-eu-compliance'),
                 'type' => 'multiselect',
                 'class' => 'wc-enhanced-select',
-                'desc' => EAS_TR('Do not check equality for listed fields saved during calculation and when order is being created'),
+                'desc' => __('Do not check equality for listed fields saved during calculation and when order is being created', 'eas-eu-compliance'),
                 'id' => 'easproj_ignore_comparing_address_fields',
                 'default' => array(),
                 'options' => EASCOMPLIANCE_COMPARABLE_FIELDS,
         ),
 
         'ioss_number' => array(
-                'name' => EAS_TR('Linnworks IOSS Number'),
+                'name' => __('Linnworks IOSS Number', 'eas-eu-compliance'),
                 'type' => 'text',
-                'desc' => EAS_TR('Save IOSS number in the order meta'),
+                'desc' => __('Save IOSS number in the order meta', 'eas-eu-compliance'),
                 'id' => 'easproj_ioss_number',
         ),
 
         'default_hscode' => array(
-                'name' => EAS_TR('Default HS Code'),
+                'name' => __('Default HS Code', 'eas-eu-compliance'),
                 'type' => 'text',
-                'desc' => EAS_TR('The default HS code will be applied to products without a configured HS code.'),
+                'desc' => __('The default HS code will be applied to products without a configured HS code.', 'eas-eu-compliance'),
                 'id' => 'easproj_default_hscode',
         ),
 
 
         'blocks' => array(
-                'name' => EAS_TR('Checkout blocks'),
+                'name' => __('Checkout blocks', 'eas-eu-compliance'),
                 'type' => 'checkbox',
                 'id' => 'easproj_blocks',
                 'default' => false,
-                'desc' => EAS_TR('Enable plugin for checkout blocks. Warning: this feature is being developed and may have limited functionality.')
+                'desc' => __('Enable plugin for checkout blocks. Warning: this feature is being developed and may have limited functionality.', 'eas-eu-compliance')
         ),
 
 		'section_advanced_end' => array(
@@ -8727,11 +8721,11 @@ function eascompliance_woocommerce_settings_start()
         $gift_product_types_saved = $gift_product_types_saved ? $gift_product_types_saved : array();
         $giftcard_product_types = array_keys(preg_grep("/(Gift|Card)/i", wc_get_product_types()));
         if (array_diff($giftcard_product_types, $gift_product_types_saved)) {
-            WC_Admin_Settings::add_message(EAS_TR('Attention! EAS plugin detected gift card Product type(s),  please if you are selling Gift cards please enter Product type(s) in relevant configuration settings'));
+            WC_Admin_Settings::add_message(__('Attention! EAS plugin detected gift card Product type(s),  please if you are selling Gift cards please enter Product type(s) in relevant configuration settings', 'eas-eu-compliance'));
         }
 
         if ('hidden' === get_option('woocommerce_checkout_phone_field')) {
-            WC_Admin_Settings::add_error(EAS_TR('Landed cost calculation will be prohibited for EU on checkout because required delivery Phone field is disabled. Please visit Appearance > Customize page. Select "WooCommerce" then "Checkout" and change settings for the Phone field settings to Optional or Required.'));
+            WC_Admin_Settings::add_error(__('Landed cost calculation will be prohibited for EU on checkout because required delivery Phone field is disabled. Please visit Appearance > Customize page. Select "WooCommerce" then "Checkout" and change settings for the Phone field settings to Optional or Required.', 'eas-eu-compliance'));
         }
 
     } catch (Exception $ex) {
@@ -8759,16 +8753,16 @@ function eascompliance_woocommerce_settings_tabs_array($settings_tabs)
 
         global $current_tab;
         if ($current_tab === 'settings_tab_compliance' || $current_tab === 'settings_tab_merchant' || $current_tab === 'settings_tab_logs' || $current_tab == 'settings_tab_connection_status') {
-            return array('settings_tab_compliance' => EASCOMPLIANCE_PLUGIN_NAME, 'settings_tab_merchant' => EAS_TR('EAS MPM'), 'settings_tab_logs' => EAS_TR('EAS Logs'), 'settings_tab_connection_status' => EAS_TR('Connection status'));
+            return array('settings_tab_compliance' => EASCOMPLIANCE_PLUGIN_NAME, 'settings_tab_merchant' => __('EAS MPM', 'eas-eu-compliance'), 'settings_tab_logs' => __('EAS Logs', 'eas-eu-compliance'), 'settings_tab_connection_status' => __('Connection status', 'eas-eu-compliance'));
         } else {
             unset($settings_tabs['settings_tab_compliance'], $settings_tabs['settings_tab_merchant'], $settings_tabs['settings_tab_logs']);
             return $settings_tabs;
         }
 
         $settings_tabs['settings_tab_compliance'] = EASCOMPLIANCE_PLUGIN_NAME;
-        $settings_tabs['settings_tab_merchant'] = EAS_TR('EAS MPM');
-        $settings_tabs['settings_tab_logs'] = EAS_TR('Connection status');
-        $settings_tabs['settings_tab_logs'] = EAS_TR('EAS Logs');
+        $settings_tabs['settings_tab_merchant'] = __('EAS MPM', 'eas-eu-compliance');
+        $settings_tabs['settings_tab_logs'] = __('Connection status', 'eas-eu-compliance');
+        $settings_tabs['settings_tab_logs'] = __('EAS Logs', 'eas-eu-compliance');
 
         return $settings_tabs;
     } catch (Exception $ex) {
@@ -8824,7 +8818,7 @@ function eascompliance_woocommerce_settings_tabs_settings_tab_compliance()
  */
 function eascompliance_settings_logs_tab()
 { ?>
-    <h2><?php echo EAS_TR('EAS Logs'); ?></h2>
+    <h2><?php echo __('EAS Logs', 'eas-eu-compliance'); ?></h2>
     <div id="-description">
         <?php printf(
             __('EAS EU compliance plugin stores logs to the WooCommerce default logging folder.<br><br>
@@ -8980,7 +8974,7 @@ function eascompliance_woocommerce_settings_tabs_settings_tab_merchant()
     $conn_id = get_option('eascompliance_merchant_module_connection_id', '');
 
     ?>
-    <h2><?php echo EAS_TR('EAS Merchandise module'); ?></h2>
+    <h2><?php echo __('EAS Merchandise module', 'eas-eu-compliance'); ?></h2>
     <div class="eascompliance_mpm_auto">
         <div>
             Make Woocommerce REST API keys and send them to <a href="https://mpm.easproject.com/">EAS Merchandise module</a> (MPM) following <a href="https://help.easproject.com/hc/en-gb/articles/5021861255583-How-to-operate-and-handle-merchandise-data-in-EAS-Merchandise-module-with-WooCommerce" target="_blank"> manual guide</a>
@@ -9054,36 +9048,36 @@ function eascompliance_woocommerce_settings_tab_settings_tab_connection_status()
             throw new Exception($res_j['message']);
         }
 
-        echo '<h2>' . EAS_TR('Connection status') . '</h2><div id="--description"><ul>';
+        echo '<h2>' . __('Connection status', 'eas-eu-compliance') . '</h2><div id="--description"><ul>';
         foreach ($res_j as $key => $client_detail) {
             switch ($key) {
                 case 'identifier' :
-                    $key = EAS_TR('Your EAS Identifier:');
+                    $key = __('Your EAS Identifier:', 'eas-eu-compliance');
                     break;
                 case 'legal_status':
-                    $key = EAS_TR('EM legal status:');
+                    $key = __('EM legal status:', 'eas-eu-compliance');
                     break;
                 case 'is_ei':
-                    $key = EAS_TR('In EAS EM  registered as:');
+                    $key = __('In EAS EM  registered as:', 'eas-eu-compliance');
                     // is_ei
                     if ($res_j->is_ei == true) {
-                        $client_detail = EAS_TR('Electronic Interface');
+                        $client_detail = __('Electronic Interface', 'eas-eu-compliance');
                     }
                     else {
-                        $client_detail = EAS_TR('Not electronic Interface');
+                        $client_detail = __('Not electronic Interface', 'eas-eu-compliance');
                     }
                     break;
                 case 'oss_registered':
-                    $key = EAS_TR('OSS Registered:');
+                    $key = __('OSS Registered:', 'eas-eu-compliance');
                     // oss_registered
                     if ($res_j->oss_registered == true) {
-                        $client_detail = EAS_TR('YES');
+                        $client_detail = __('YES', 'eas-eu-compliance');
                     } else {
-                        $client_detail = EAS_TR('NO');
+                        $client_detail = __('NO', 'eas-eu-compliance');
                     }
                     break;
                 case 'product_description_language':
-                    $key = EAS_TR('Product Description language:');
+                    $key = __('Product Description language:', 'eas-eu-compliance');
                     break;
             }
             echo '<li><b>' . $key . '</b>  - ' . $client_detail . '</li>';
@@ -9093,7 +9087,10 @@ function eascompliance_woocommerce_settings_tab_settings_tab_connection_status()
 
     } catch (Exception $ex) {
         eascompliance_log('error', $ex);
-        echo eascompliance_format('<h2>$caption</h2><div id="error">$msg</div>', ['caption'=>esc_html(EAS_TR('Connection status')), 'msg'=> esc_html($ex->getMessage())]);
+        printf('<h2>%s</h2><div id="error">%s</div>'
+                , __('Connection status', 'eas-eu-compliance')
+                , esc_html__($ex->getMessage(), 'eas-eu-compliance')
+        );
     } finally {
         restore_error_handler();
     }
@@ -9390,7 +9387,7 @@ function eascompliance_woocommerce_update_options_settings_tab_compliance()
         // check EAS API connection / tax rates and deactivate plugin on failure //.
 
         if ( version_compare(WC_VERSION, '4.0', '>=' ) ) {
-    
+
             if (woocommerce_settings_get_option('easproj_active') === 'yes') {
                 try {
                     eascompliance_get_oauth_token();
@@ -9402,21 +9399,21 @@ function eascompliance_woocommerce_update_options_settings_tab_compliance()
                             if (true === $notified) break;
 		      				foreach (WC_Tax::find_rates(array('country' => $c)) as $tax_rate) {
 			     				if (EASCOMPLIANCE_TAX_RATE_NAME !== $tax_rate['label']) {
-		      						WC_Admin_Settings::add_message(EAS_TR(
+		      						WC_Admin_Settings::add_message(__(
                                         'VAT rates for European countries detected in the WooCommerce Tax Settings. ' .
                                         'EAS solution will consider all prices as VAT included. ' .
-                                        'Please contact EAS support at support@easproject.com to check that EAS solution is properly configured.')
+                                        'Please contact EAS support at support@easproject.com to check that EAS solution is properly configured.', 'eas-eu-compliance')
                                     );
                                     $notified = true;
                                     break;
 							     }
 						    }
 					   }
-                    }   
+                    }
 
                 } catch (EAScomplianceAuthorizationFaliedException $ex) {
                     eascompliance_log('error', $ex);
-                    WC_Admin_Settings::add_error(EAS_TR('Authorisation failed, wrong credentials provided. Please check your Client ID and Client secret.'));
+                    WC_Admin_Settings::add_error(__('Authorisation failed, wrong credentials provided. Please check your Client ID and Client secret.', 'eas-eu-compliance'));
                 } catch (Exception $ex) {
                     WC_Admin_Settings::save_fields(
                         array(
@@ -9439,9 +9436,9 @@ function eascompliance_woocommerce_update_options_settings_tab_compliance()
                 eascompliance_log('info', 'Plugin deactivated');
                 eascompliance_plugin_status_change_notification('disabled');
             }
-        } 
+        }
         else {
-            WC_Admin_Settings::add_error(EAS_TR('Sorry, your WooCommerce version "'.WC_VERSION.'" is not supported by EAS EU compliance plugin. Plugin is deactivated.'));
+            WC_Admin_Settings::add_error(__('Sorry, your WooCommerce version "'.WC_VERSION.'" is not supported by EAS EU compliance plugin. Plugin is deactivated.', 'eas-eu-compliance'));
             WC_Admin_Settings::save_fields(
                 array(
                         'active' => array(
@@ -9455,7 +9452,7 @@ function eascompliance_woocommerce_update_options_settings_tab_compliance()
                 array('easproj_active' => 'no')
                 );
             eascompliance_log('error', 'Plugin deactivated. Not supported WC version detected. Current WC version '.WC_VERSION.' is less then supported 4.8.0');
-        
+
         }
 
         // dump all blackboxes to logs when triggered
@@ -9527,7 +9524,7 @@ function eascompliance_woocommerce_sections_settings_tab_compliance() {
 
                 if (is_null($exchange_rate)) {
                     update_option('easproj_standard_mode_ioss_threshold', 'no');
-                    $notice_html = EAS_TR('Option "IOSS threshold in Standard mode" disabled. Default store currency is not supported by EU Central Bank and it is not possible to calculate IOSS threshold. Please change store currency before enabling the option. How to change currency <a href="https://woocommerce.com/document/shop-currency/">https://woocommerce.com/document/shop-currency/</a>');
+                    $notice_html = __('Option "IOSS threshold in Standard mode" disabled. Default store currency is not supported by EU Central Bank and it is not possible to calculate IOSS threshold. Please change store currency before enabling the option. How to change currency <a href="https://woocommerce.com/document/shop-currency/">https://woocommerce.com/document/shop-currency/</a>', 'eas-eu-compliance');
                     echo '<div id="message" class="updated inline error"><p><strong>' . $notice_html . '</strong></p></div>';
                 }
             }
@@ -9625,8 +9622,8 @@ function eascompliance_order_column($columns)
     foreach ($columns as $key => $column) {
         $reordered_columns[$key] = $column;
         if ($key == 'order_status') {
-            $reordered_columns['eas-processed'] = EAS_TR('EAS processed');
-            $reordered_columns['eas-scheme'] = EAS_TR('VAT Scheme');
+            $reordered_columns['eas-processed'] = __('EAS processed', 'eas-eu-compliance');
+            $reordered_columns['eas-scheme'] = __('VAT Scheme', 'eas-eu-compliance');
         }
     }
     return $reordered_columns;
@@ -9787,7 +9784,7 @@ function eascompliance_wc_order_statuses($order_statuses)
 {
     eascompliance_log('entry', 'filter ' . __FUNCTION__ . '()');
 
-    $order_statuses['wc-vat_scheme'] = EAS_TR('VAT Scheme');
+    $order_statuses['wc-vat_scheme'] = __('VAT Scheme', 'eas-eu-compliance');
 
     return $order_statuses;
 }
@@ -9825,7 +9822,7 @@ function eascompliance_woocommerce_register_shop_order_post_statuses($order_stat
     eascompliance_log('entry', 'filter ' . __FUNCTION__ . '()');
 
     $order_statuses['wc-vat_scheme']  = array(
-        'label'                     => EAS_TR('VAT Scheme'),
+        'label'                     => __('VAT Scheme', 'eas-eu-compliance'),
         'public'                    => false,
         'exclude_from_search'       => false,
         'show_in_admin_all_list'    => false,
@@ -9866,12 +9863,12 @@ function eascompliance_bulk_update($request)
 		set_error_handler('eascompliance_error_handler');
 
         //Get HTTP request headers
-         foreach($_SERVER as $key=>$value) { 
-                if (substr($key,0,5)=="HTTP_") { 
-                    $key=str_replace(" ","-",ucwords(strtolower(str_replace("_"," ",substr($key,5))))); 
-                    $auth[$key]=$value; 
-                } 
-            } 
+         foreach($_SERVER as $key=>$value) {
+                if (substr($key,0,5)=="HTTP_") {
+                    $key=str_replace(" ","-",ucwords(strtolower(str_replace("_"," ",substr($key,5)))));
+                    $auth[$key]=$value;
+                }
+            }
 
         //Get only Authorization header
 
@@ -9916,7 +9913,7 @@ function eascompliance_bulk_update($request)
 		}
         $request_json = json_decode($request->get_body(), true);
 		eascompliance_log('info', 'bulk update started');
-    
+
         // stats
         $updated_products = array();
         $skipped_products= array();
@@ -10083,7 +10080,7 @@ function eascompliance_woocommerce_get_B2B_info($order)
 
     } catch (Exception $ex) {
         eascompliance_log('error', $ex);
-        $order->add_order_note(EAS_TR('Order status change notification failed: ') . $ex->getMessage());
+        $order->add_order_note(__('Order status change notification failed: ', 'eas-eu-compliance') . $ex->getMessage());
     } finally {
         restore_error_handler();
     }
@@ -10097,7 +10094,7 @@ function eascompliance_woocommerce_add_order_meta_boxes($postType, $post)
         return;
     }
 
-    add_meta_box('eascompliance_woocommerce_custom_other_field', EAS_TR('B2B Sale'), 'eascompliance_woocommerce_add_order_single_metabox', ['shop_order', 'shop_order_placehold', 'woocommerce_page_wc-orders', $postType], 'side', 'core');
+    add_meta_box('eascompliance_woocommerce_custom_other_field', __('B2B Sale', 'eas-eu-compliance'), 'eascompliance_woocommerce_add_order_single_metabox', ['shop_order', 'shop_order_placehold', 'woocommerce_page_wc-orders', $postType], 'side', 'core');
 }
 
 
@@ -10109,22 +10106,22 @@ function eascompliance_woocommerce_add_order_single_metabox($post)
     }
 
     echo '<div style="border-bottom:solid 1px #eee;padding:5px 0;">
-            <span ><strong>'.EAS_TR('Company name').':</strong></span>
+            <span ><strong>'.__('Company name', 'eas-eu-compliance').':</strong></span>
             <span >'.$company['name'].'</span>
         </div>';
 
     echo '<div style="border-bottom:solid 1px #eee;padding:5px 0;">
-            <span ><strong>'.EAS_TR('Company VAT Number').':</strong></span>
+            <span ><strong>'.__('Company VAT Number', 'eas-eu-compliance').':</strong></span>
             <span >'.$company['vat_number'].'</span>
         </div>';
 
     echo '<div style="border-bottom:solid 1px #eee;padding:5px 0;">
-            <span ><strong>'.EAS_TR('Valid VAT Number').':</strong></span>
+            <span ><strong>'.__('Valid VAT Number', 'eas-eu-compliance').':</strong></span>
             <span >'.$company['vat_validated'].'</span>
         </div>';
 
-    echo '<div style="margin-top: 10px; padding:5px 0;">'.EAS_TR('VAT number can be validated manually at').'
-             <a href="https://ec.europa.eu/taxation_custom/vies/#/vat-validation" target="_blank">'.EAS_TR('European Commission VIES').'</a> 
+    echo '<div style="margin-top: 10px; padding:5px 0;">'.__('VAT number can be validated manually at', 'eas-eu-compliance').'
+             <a href="https://ec.europa.eu/taxation_custom/vies/#/vat-validation" target="_blank">'.__('European Commission VIES', 'eas-eu-compliance').'</a> 
         </div>';
 }
 
