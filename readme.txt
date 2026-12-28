@@ -2,12 +2,12 @@
 
 Contributors: easyaccesssystem
 Tags: IOSS, OSS, EU VAT compliance, VAT calculator, IOSS registration
-Requires at least: 4.8.0
+Requires at least: 6.2
 Requires PHP: 7.4
 WC tested up to: 11.0.1
-Tested up to: 7.0
-Stable Tag: 1.8.20
-Last updated time: 17.08.2026
+Tested up to: 7.1
+Stable Tag: 1.8.27
+Last updated time: 17.12.2026
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -15,7 +15,7 @@ EAS solution automates the complicated EU VAT and UK VAT compliance. With the co
  
 == Description ==
 
-__Note!__ EAS Registration is required. Register at [https://easproject.com/reg](https://easproject.com/reg "Get credentials by registering to EAS project OY")
+__Note!__ EAS Registration is required. Register at [https://easproject.com/reg](https://easproject.com/reg "Get credentials by registering to EAS project OU")
 
 **IOSS, OSS, Non-Union OSS and UK VAT - EAS automates your EU & UK VAT and Customs compliance.** 
 
@@ -45,7 +45,7 @@ EAS removes all the tax and customs compliance barriers preventing your sales th
 
 Getting started is easy!  EAS makes you EU and UK compliant within minutes.
 
-1. Register at  [https://easproject.com/reg](https://easproject.com/reg "Get credentials by registering to EAS project OY") 
+1. Register at  [https://easproject.com/reg](https://easproject.com/reg "Get credentials by registering to EAS project OU") 
 2. Install the EAS Plugin, or request free EAS installation assistance
 3. If you decide to install the plugin your self, please follow setup instructions at the [EAS Help Center](https://help.easproject.com/eas-for-woocommerce "EAS Help Centre").
 
@@ -76,7 +76,7 @@ EAS tool supports all the EU VAT schemes. Meaning EAS supports warehousing produ
 
 Everything is automated, and no manual use of the EAS tool is required. EAS OSS pricing is volume based while non-Union (digital goods) is a small % of the value
 
-Start by installing the EAS compliance plugin and registering at [https://easproject.com](https://easproject.com/ "Get credentials by registering to EAS project OY"), or contact us via email or visit the EAS website and book a meeting.
+Start by installing the EAS compliance plugin and registering at [https://easproject.com](https://easproject.com/ "Get credentials by registering to EAS project OU"), or contact us via email or visit the EAS website and book a meeting.
 
 **Transparent and clear pricing** 
 
@@ -102,17 +102,49 @@ The following currency switcher plugins are supported:
 * WC Currency Switcher by realmag777
 * Multi Currency for WooCommerce by VillaTheme
 
+== External services ==
+
+This plugin connects to external services (including EAS Project services and the European Commission's VIES service) to provide EU VAT validation, tax rate updates, checkout confirmation, and optional store integrations.
+
+= 1. European Commission VIES VAT Validation Service =
+* **Endpoint:** `http://ec.europa.eu/taxation_customs/vies/services/checkVatService`
+* **Purpose:** Validates EU customer VAT numbers.
+* **Data sent and when:** The customer's VAT number and country code are sent to the VIES service when a VAT validation check is performed.
+* **Provider & Policies:** Provided by the European Commission — [VIES Disclaimer / Terms](https://ec.europa.eu/taxation_customs/vies/#/disclaimer) | [European Commission Privacy Policy](https://ec.europa.eu/info/privacy-policy_en)
+
+= 2. EAS VAT Rate Updates Service =
+* **Endpoint:** `https://cc.easproject.com/api/vat_rate_updates`
+* **Purpose:** Retrieves up-to-date EU VAT rate data used by the plugin.
+* **Data sent and when:** Standard HTTP request metadata is sent when the plugin checks for or fetches VAT rate updates on monthly basis.
+* **Provider & Policies:** Provided by EAS Project OU (registered users only). The Terms of Service and Privacy Policy are available in the EAS customer dashboard after login.
+
+= 3. EAS Confirmation Service (Checkout) =
+* **Endpoints:** `https://apieas.easproject.com` (production) and `https://confirmation1.easproject.com` (test mode, when enabled)
+* **Purpose:** Confirms order and VAT/compliance data with EAS during checkout.
+* **Data sent and when:** Order and checkout details are sent when an order is processed through the checkout confirmation flow.
+* **Provider & Policies:** Provided by EAS Project OU (registered users only). The Terms of Service and Privacy Policy are available in the EAS customer dashboard after login.
+
+= 4. EAS Plugin Installation Status Service =
+* **Endpoint:** `https://plugin-installations.easproject.com/`
+* **Purpose:** Records plugin installation, deactivation, and uninstall status for technical and compatibility monitoring.
+* **Data sent and when:** Installation lifecycle status and store URL is sent on activation, deactivation, or uninstallation. **No email addresses or phone numbers are sent** during the install, deactivation, or uninstall flow.
+
+= 5. EAS Merchandise Module (MPM) =
+* **Endpoints:** `https://mpm.easproject.com/api/woo/save-woo-key` (production) and `https://mpm-dev.easproject.com/api/woo/save-woo-key` (development, when enabled)
+* **Purpose:** Connects your WooCommerce store with the EAS Merchandise Module for mass update of the products metadata required for EU complience.
+* **Data sent and when:** Store URL, product description  and WooCommerce API credentials are sent only when an administrator configures or saves the EAS Merchandise Module integration. 
+* **Provider & Policies:** Provided by EAS Project OU (registered users only). The Terms of Service and Privacy Policy are available in the EAS customer dashboard after login.
 
 == Installation ==
 
 EAS project providing service for assistance installation.
 
-1.	Register with EAS at [https://easproject.com](https://easproject.com "Get credentials by registering to EAS project OY") 
+1.	Register with EAS at [https://easproject.com](https://easproject.com "Get credentials by registering to EAS project OU") 
 2. Install the plugin through the WordPress plugin directory
 3. Activate  EAS EU compliance plugin through the 'Plugins' screen in WordPress.
 4. Go to WooCommerce → EAS EU compliance tab
 5. Input the following connection point for connection to EAS system API: https://manager.easproject.com/api.
-6. If you already registered, then obtain authorization keys in Merchant Dashboard [https://dashboard.easproject.com](https://dashboard.easproject.com "Visit EAS Dashboard for your credentials"). If no please register at [https://easproject.com/](https://easproject.com/ "Get credentials by registering to EAS project OY")
+6. If you already registered, then obtain authorization keys in Merchant Dashboard [https://dashboard.easproject.com](https://dashboard.easproject.com "Visit EAS Dashboard for your credentials"). If no please register at [https://easproject.com/reg/](https://easproject.com/reg/ "Get credentials by registering to EAS project OU")
 7. Set the language interface for the Plugin (EN for English is set by Default).
 8. Tick the box "Enable EAS EU compliance" and press "Save changes" to test connection with API and create necessary EAS system attributes.
 9. If wrong credentials provided Plugin won’t activate and an error message will be displayed.
@@ -128,6 +160,16 @@ EAS project providing service for assistance installation.
 3. No worries about OSS or IOSS reporting to authorities, everything is done by us. 
 
 == Changelog ==
+= 1.8.25 =
+* Coupons Support: Enhanced compatibility and handling for WooCommerce coupons.
+* Admin Order Controls: Improved calculation accuracy by ensuring VAT applied by the WooCommerce tax engine are properly feflected in the final calculation.
+* Checkout Blocks: Improved the checkout experience by blocking the entire checkout page during landed cost calculations to prevent unexpected API calls or race conditions.
+* Plugin Removal: Streamlined and enhanced the plugin uninstallation and cleanup flow.
+* WooCommerce PayPal Payments compatibility: Improved compatibility and integration with the WooCommerce PayPal Payments plugin.
+* Product Metadata: Resolved an issue with retrieving product meta information (e.g., HS code, warehouse country) used in landed cost calculations.
+* Fees in the cart: Resolved an issue with fees not being included into the landed cost caclulation. Fees are treated as a digital product.
+* Debug data collection: Improved performance. 
+
 = 1.8.20 =
 * Added Direct EAS API Integration: Integrated direct currency exchange rate syncing via the EAS API.
 * Expanded Order Metadata: Included product SKU and manufacturer code within the order breakdown payload.
@@ -139,7 +181,6 @@ EAS project providing service for assistance installation.
 
 = 1.8.16 =
 * Fixed issue with sending HS code for landed cost calculation.
-
 
 = 1.8.15 =
 * Fixed issue in activation flow, when activation fails in some cases.
@@ -200,15 +241,11 @@ EAS project providing service for assistance installation.
 * Fixed issue with calcualting final Shipping price
 * Minor bugs fixed
 
-
-
-
 = 1.6.2 =
 
 * Fixed issue with EU VAT validation component on the checkout.
 * Fixed a bug that prevented refund/return confirmation.
 * Added additional details to the logs for better traceability.
-
 
 = 1.6.0 =
 
