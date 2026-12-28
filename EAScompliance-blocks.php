@@ -1,12 +1,8 @@
 <?php
 
 
-/**
- * Prevent Data Leaks: https://docs.woocommerce.com/document/create-a-plugin/
- * */
-if (!defined('ABSPATH')) {
-    exit; // Exit if accessed directly //.
-}
+// prevent running without WordPress
+if ( !defined( 'ABSPATH') ) exit;
 
 use Automattic\WooCommerce\StoreApi\StoreApi;
 use Automattic\WooCommerce\StoreApi\Schemas\ExtendSchema;

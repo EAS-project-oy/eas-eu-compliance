@@ -13,10 +13,13 @@
  * WC tested up to: 11.0.1
  * Requires PHP: 7.4
  * License: GPL2
+ * Requires Plugins: woocommerce
  *
  * @package eascompliance
  **/
 
+// prevent running without WordPress
+if ( !defined( 'ABSPATH') ) exit;
 
 define('EASCOMPLIANCE_PLUGIN_NAME', 'EAS EU compliance');
 
@@ -127,7 +130,7 @@ function eascompliance_settings_link($links)
     $url = esc_url(add_query_arg(
         'page',
         'eas-settings',
-        get_admin_url() . 'admin.php'
+        admin_url('admin.php')
     ));
     $settings_link = "<a href='$url'>" . EAS_TR('Settings') . '</a>';
     array_unshift(
@@ -222,15 +225,15 @@ function eascompliance_plugin_status_change_notification($status)
             'store_url' => get_option('siteurl'),
             'action_date' => date_create('now')->format('Y-m-d\TH:i:s\Z'),
             'store_data' => array(
-                'address1' => get_option('woocommerce_store_address', ''),
-                'address2' => get_option('woocommerce_store_address_2', ''),
-                'country' => get_option('woocommerce_default_country', ''),
-                'city' => get_option('woocommerce_store_city', ''),
-                'postcode' => get_option('woocommerce_store_postcode', ''),
-                'store_email' => get_site_option('admin_email'),
+                'address1' => '',
+                'address2' => '',
+                'country' => '',
+                'city' => '',
+                'postcode' => '',
+                'store_email' => '',
                 'client_id' => eascompliance_woocommerce_settings_get_option_sql('easproj_auth_client_id'),
-                'store_name' => eascompliance_coalesce([get_option('woocommerce_pos_store_name'), get_bloginfo('name'), 'no found']),
-                'store_phone' => eascompliance_coalesce([get_option('woocommerce_pos_store_phone'), 'no found']),
+                'store_name' => 'no found',
+                'store_phone' => 'no found',
             ),
             'disabling_reason'=> '',
         );
@@ -454,12 +457,14 @@ function eascompliance_woocommerce_init()
 function eascompliance_plugins_loaded_with_error()
 {
     eascompliance_log('error', 'Incompatible WooCommerce version ' . WC_VERSION . '. Plugin deactivated');
-    $class = 'notice notice-error';
-            $message = __(eascompliance_format(EAS_TR('Plugin \'$plugin\' deactivated. Sorry we don’t support your WooCommerce version $wc. Please upgrade WooCommerce to latest version.')
-                    , array('$plugin'=>EASCOMPLIANCE_PLUGIN_NAME, '$wc'=>WC_VERSION)));
 
-    printf( '<div class="%1$s"><p>%2$s</p></div>', esc_attr( $class ), esc_html( $message ) ); 
     deactivate_plugins(plugin_basename( __FILE__ ));
+
+    $message = sprintf(
+            __('Plugin \'%s\' deactivated. Sorry we don’t support your WooCommerce version %s. Please upgrade WooCommerce to latest version.', 'eas-eu-compliance')
+                , EASCOMPLIANCE_PLUGIN_NAME, WC_VERSION);
+
+    printf( '<div class="%s"><p>%s</p></div>', esc_attr( 'notice notice-error' ), esc_html( $message ) );
 }
 
 
@@ -8817,15 +8822,16 @@ function eascompliance_woocommerce_settings_tabs_settings_tab_compliance()
 /**
  * Render EAS Settings logs page
  */
-
 function eascompliance_settings_logs_tab()
 { ?>
     <h2><?php echo EAS_TR('EAS Logs'); ?></h2>
     <div id="-description">
-        <?php echo EAS_TR('EAS EU compliance plugin stores logs to the WooCommerce default logging folder.<br><br> To see logs, please choose required log file with the following name template <b>eascomplience-YEAR-MONTH-DAY-UniqueID.log</b> from dropdown in upper right corner and press "View" in the
-            <a href="/wp-admin/admin.php?page=wc-status&tab=logs
-">Logs page</a>'); ?>
-
+        <?php printf(
+            __('EAS EU compliance plugin stores logs to the WooCommerce default logging folder.<br><br>
+                To see logs, please choose required log file with the following name template <b>eascompliance-YEAR-MONTH-DAY-UniqueID.log</b>
+                from dropdown in upper right corner and press "View" in the <a href="%s">Logs page</a>', 'eas-eu-compliance')
+            , admin_url('admin.php?tabs=logs&page=wc-status')
+        ) ?>
     </div>
 <?php }
 
@@ -9841,7 +9847,9 @@ function eascompliance_bulk_update_rest_route()
     register_rest_route('wc/eascompliance/v1', '/bulk-update', array(
         'methods' => 'POST',
         'callback' => 'eascompliance_bulk_update',
-		'permission_callback' => '__return_true',
+		'permission_callback' => function() {
+            return current_user_can( 'edit_shop_orders' );
+        },
     ));
 }
 

@@ -1,5 +1,8 @@
 <?php
 
+// prevent running without WordPress
+if ( !defined( 'ABSPATH') ) exit;
+
 function eascompliance_upgrade_init()
 {
 	global $wpdb;
