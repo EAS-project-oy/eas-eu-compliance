@@ -171,6 +171,11 @@ function eascompliance_logger()
         return $l;
     }
 
+    // WC_Log_Handler_File may not exist if WC is disabled
+    if (!class_exists('WC_Log_Handler_File')) {
+        return null;
+    }
+
     /**
      * EASLogHandler class
      */
@@ -286,8 +291,15 @@ function eascompliance_plugin_activation_hook() {
 
 register_uninstall_hook(__FILE__, 'eascompliance_plugin_uninstall_hook');
 function eascompliance_plugin_uninstall_hook() {
+
+    // don't use eascompliance_log due to this may fail if session table not exists or WC disabled
+    $logger = eascompliance_logger();
+
     try {
-        eascompliance_log('entry', 'function ' . __FUNCTION__ . '()');
+
+        if ($logger) {
+            eascompliance_log('entry', 'function ' . __FUNCTION__ . '()');
+        }
 
         set_error_handler('eascompliance_error_handler');
 
@@ -302,9 +314,9 @@ function eascompliance_plugin_uninstall_hook() {
         }
 
     } catch (Exception $ex) {
-        // don't use eascompliance_log here due to this may fail if session table not exists
-        $logger = eascompliance_logger();
-        $logger->error($ex->getMessage());
+        if ($logger) {
+            $logger->error($ex->getMessage());
+        }
         // don't throw error because we want uninstall to work anyways
         // throw $ex;
     } finally {
@@ -1197,6 +1209,9 @@ function eascompliance_log($level, $message, $vars = null, $callstack = false)
     }
 
     $logger = eascompliance_logger();
+    if (!$logger) {
+        return;
+    }
     $logger_func = 'debug';
     if ($level === 'info') {
         $logger_func = 'info';
