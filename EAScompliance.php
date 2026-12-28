@@ -32,9 +32,9 @@ define('EASCOMPLIANCE_PRODUCT_ATTRIBUTES', array('easproj_hs6p_received', 'easpr
 define('EASCOMPLIANCE_COUNTRIES_TAX_NAMES', array('AT' => 'MwSt', 'BE' => 'BTW', 'BG' => 'DDS', 'CY' => 'FPA', 'CZ' => 'DPH', 'DE' => 'MwSt', 'DK' => 'Moms', 'EE' => 'Km', 'ES' => 'IVA', 'FI' => 'ALV', 'FR' => 'TVA', 'GB' => 'VAT', 'GR' => 'FPA', 'HR' => 'PDV', 'HU' => 'AFA', 'IE' => 'VAT', 'IT' => 'IVA', 'LT' => 'PVM', 'LU' => 'TVA', 'LV' => 'PVN', 'MT' => 'VAT', 'NL' => 'BTW', 'PL' => 'PTU', 'PT' => 'IVA', 'RO' => 'TVA', 'SE' => 'Moms', 'SI' => 'DDV', 'SK' => 'DPH'));
 define('EASCOMPLIANCE_COMPARABLE_FIELDS', array('delivery_method'=>'delivery_method',  'recipient_first_name'=>'recipient_first_name',  'recipient_last_name'=>'recipient_last_name',  'recipient_company_name'=>'recipient_company_name',  'recipient_company_vat'=>'recipient_company_vat',  'delivery_address_line_1'=>'delivery_address_line_1',  'delivery_address_line_2'=>'delivery_address_line_2',  'delivery_city'=>'delivery_city',  'delivery_state_province'=>'delivery_state_province',  'delivery_postal_code'=>'delivery_postal_code',  'delivery_country'=>'delivery_country',  'delivery_phone'=>'delivery_phone',  'delivery_email'=>'delivery_email'));
 
-const EUROPEAN_COUNTRIES = array('AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE');
-const WORLD_COUNTRIES = array('AF' => 'Afghanistan', 'AX' => 'Aland Islands', 'AL' => 'Albania', 'DZ' => 'Algeria', 'AS' => 'American Samoa', 'AD' => 'Andorra', 'AO' => 'Angola', 'AI' => 'Anguilla', 'AQ' => 'Antarctica', 'AG' => 'Antigua and Barbuda', 'AR' => 'Argentina', 'AM' => 'Armenia', 'AW' => 'Aruba', 'AU' => 'Australia', 'AT' => 'Austria', 'AZ' => 'Azerbaijan', 'BS' => 'Bahamas', 'BH' => 'Bahrain', 'BD' => 'Bangladesh', 'BB' => 'Barbados', 'BY' => 'Belarus', 'PW' => 'Belau', 'BE' => 'Belgium', 'BZ' => 'Belize', 'BJ' => 'Benin', 'BM' => 'Bermuda', 'BT' => 'Bhutan', 'BO' => 'Bolivia', 'BQ' => 'Bonaire, Saint Eustatius and Saba', 'BA' => 'Bosnia and Herzegovina', 'BW' => 'Botswana', 'BV' => 'Bouvet Island', 'BR' => 'Brazil', 'IO' => 'British Indian Ocean Territory', 'BN' => 'Brunei', 'BG' => 'Bulgaria', 'BF' => 'Burkina Faso', 'BI' => 'Burundi', 'KH' => 'Cambodia', 'CM' => 'Cameroon', 'CA' => 'Canada', 'CV' => 'Cape Verde', 'KY' => 'Cayman Islands', 'CF' => 'Central African Republic', 'TD' => 'Chad', 'CL' => 'Chile', 'CN' => 'China', 'CX' => 'Christmas Island', 'CC' => 'Cocos (Keeling) Islands', 'CO' => 'Colombia', 'KM' => 'Comoros', 'CG' => 'Congo (Brazzaville)', 'CD' => 'Congo (Kinshasa)', 'CK' => 'Cook Islands', 'CR' => 'Costa Rica', 'HR' => 'Croatia', 'CU' => 'Cuba', 'CW' => 'Cura&ccedil;ao', 'CY' => 'Cyprus', 'CZ' => 'Czech Republic', 'DK' => 'Denmark', 'DJ' => 'Djibouti', 'DM' => 'Dominica', 'DO' => 'Dominican Republic', 'EC' => 'Ecuador', 'EG' => 'Egypt', 'SV' => 'El Salvador', 'GQ' => 'Equatorial Guinea', 'ER' => 'Eritrea', 'EE' => 'Estonia', 'ET' => 'Ethiopia', 'FK' => 'Falkland Islands', 'FO' => 'Faroe Islands', 'FJ' => 'Fiji', 'FI' => 'Finland', 'FR' => 'France', 'GF' => 'French Guiana', 'PF' => 'French Polynesia', 'TF' => 'French Southern Territories', 'GA' => 'Gabon', 'GM' => 'Gambia', 'GE' => 'Georgia', 'DE' => 'Germany', 'GH' => 'Ghana', 'GI' => 'Gibraltar', 'GR' => 'Greece', 'GL' => 'Greenland', 'GD' => 'Grenada', 'GP' => 'Guadeloupe', 'GU' => 'Guam', 'GT' => 'Guatemala', 'GG' => 'Guernsey', 'GN' => 'Guinea', 'GW' => 'Guinea-Bissau', 'GY' => 'Guyana', 'HT' => 'Haiti', 'HM' => 'Heard Island and McDonald Islands', 'HN' => 'Honduras', 'HK' => 'Hong Kong', 'HU' => 'Hungary', 'IS' => 'Iceland', 'IN' => 'India', 'ID' => 'Indonesia', 'IR' => 'Iran', 'IQ' => 'Iraq', 'IE' => 'Ireland', 'IM' => 'Isle of Man', 'IL' => 'Israel', 'IT' => 'Italy', 'CI' => 'Ivory Coast', 'JM' => 'Jamaica', 'JP' => 'Japan', 'JE' => 'Jersey', 'JO' => 'Jordan', 'KZ' => 'Kazakhstan', 'KE' => 'Kenya', 'KI' => 'Kiribati', 'KW' => 'Kuwait', 'KG' => 'Kyrgyzstan', 'LA' => 'Laos', 'LV' => 'Latvia', 'LB' => 'Lebanon', 'LS' => 'Lesotho', 'LR' => 'Liberia', 'LY' => 'Libya', 'LI' => 'Liechtenstein', 'LT' => 'Lithuania', 'LU' => 'Luxembourg', 'MO' => 'Macao', 'MG' => 'Madagascar', 'MW' => 'Malawi', 'MY' => 'Malaysia', 'MV' => 'Maldives', 'ML' => 'Mali', 'MT' => 'Malta', 'MH' => 'Marshall Islands', 'MQ' => 'Martinique', 'MR' => 'Mauritania', 'MU' => 'Mauritius', 'YT' => 'Mayotte', 'MX' => 'Mexico', 'FM' => 'Micronesia', 'MD' => 'Moldova', 'MC' => 'Monaco', 'MN' => 'Mongolia', 'ME' => 'Montenegro', 'MS' => 'Montserrat', 'MA' => 'Morocco', 'MZ' => 'Mozambique', 'MM' => 'Myanmar', 'NA' => 'Namibia', 'NR' => 'Nauru', 'NP' => 'Nepal', 'NL' => 'Netherlands', 'NC' => 'New Caledonia', 'NZ' => 'New Zealand', 'NI' => 'Nicaragua', 'NE' => 'Niger', 'NG' => 'Nigeria', 'NU' => 'Niue', 'NF' => 'Norfolk Island', 'KP' => 'North Korea', 'MK' => 'North Macedonia', 'MP' => 'Northern Mariana Islands', 'NO' => 'Norway', 'OM' => 'Oman', 'PK' => 'Pakistan', 'PS' => 'Palestinian Territory', 'PA' => 'Panama', 'PG' => 'Papua New Guinea', 'PY' => 'Paraguay', 'PE' => 'Peru', 'PH' => 'Philippines', 'PN' => 'Pitcairn', 'PL' => 'Poland', 'PT' => 'Portugal', 'PR' => 'Puerto Rico', 'QA' => 'Qatar', 'RE' => 'Reunion', 'RO' => 'Romania', 'RU' => 'Russia', 'RW' => 'Rwanda', 'ST' => 'S&atilde;o Tom&eacute; and Pr&iacute;ncipe', 'BL' => 'Saint Barth&eacute;lemy', 'SH' => 'Saint Helena', 'KN' => 'Saint Kitts and Nevis', 'LC' => 'Saint Lucia', 'SX' => 'Saint Martin (Dutch part)', 'MF' => 'Saint Martin (French part)', 'PM' => 'Saint Pierre and Miquelon', 'VC' => 'Saint Vincent and the Grenadines', 'WS' => 'Samoa', 'SM' => 'San Marino', 'SA' => 'Saudi Arabia', 'SN' => 'Senegal', 'RS' => 'Serbia', 'SC' => 'Seychelles', 'SL' => 'Sierra Leone', 'SG' => 'Singapore', 'SK' => 'Slovakia', 'SI' => 'Slovenia', 'SB' => 'Solomon Islands', 'SO' => 'Somalia', 'ZA' => 'South Africa', 'GS' => 'South Georgia/Sandwich Islands', 'KR' => 'South Korea', 'SS' => 'South Sudan', 'ES' => 'Spain', 'LK' => 'Sri Lanka', 'SD' => 'Sudan', 'SR' => 'Suriname', 'SJ' => 'Svalbard and Jan Mayen', 'SZ' => 'Swaziland', 'SE' => 'Sweden', 'CH' => 'Switzerland', 'SY' => 'Syria', 'TW' => 'Taiwan', 'TJ' => 'Tajikistan', 'TZ' => 'Tanzania', 'TH' => 'Thailand', 'TL' => 'Timor-Leste', 'TG' => 'Togo', 'TK' => 'Tokelau', 'TO' => 'Tonga', 'TT' => 'Trinidad and Tobago', 'TN' => 'Tunisia', 'TR' => 'Turkey', 'TM' => 'Turkmenistan', 'TC' => 'Turks and Caicos Islands', 'TV' => 'Tuvalu', 'UG' => 'Uganda', 'UA' => 'Ukraine', 'AE' => 'United Arab Emirates', 'GB' => 'United Kingdom (UK)', 'US' => 'United States (US)', 'UM' => 'United States (US) Minor Outlying Islands', 'UY' => 'Uruguay', 'UZ' => 'Uzbekistan', 'VU' => 'Vanuatu', 'VA' => 'Vatican', 'VE' => 'Venezuela', 'VN' => 'Vietnam', 'VG' => 'Virgin Islands (British)', 'VI' => 'Virgin Islands (US)', 'WF' => 'Wallis and Futuna', 'EH' => 'Western Sahara', 'YE' => 'Yemen', 'ZM' => 'Zambia', 'ZW' => 'Zimbabwe');
-const MIN_WC_VERSION = '4.4.0';
+const EASCOMPLIANCE_EUROPEAN_COUNTRIES = array('AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE');
+const EASCOMPLIANCE_WORLD_COUNTRIES = array('AF' => 'Afghanistan', 'AX' => 'Aland Islands', 'AL' => 'Albania', 'DZ' => 'Algeria', 'AS' => 'American Samoa', 'AD' => 'Andorra', 'AO' => 'Angola', 'AI' => 'Anguilla', 'AQ' => 'Antarctica', 'AG' => 'Antigua and Barbuda', 'AR' => 'Argentina', 'AM' => 'Armenia', 'AW' => 'Aruba', 'AU' => 'Australia', 'AT' => 'Austria', 'AZ' => 'Azerbaijan', 'BS' => 'Bahamas', 'BH' => 'Bahrain', 'BD' => 'Bangladesh', 'BB' => 'Barbados', 'BY' => 'Belarus', 'PW' => 'Belau', 'BE' => 'Belgium', 'BZ' => 'Belize', 'BJ' => 'Benin', 'BM' => 'Bermuda', 'BT' => 'Bhutan', 'BO' => 'Bolivia', 'BQ' => 'Bonaire, Saint Eustatius and Saba', 'BA' => 'Bosnia and Herzegovina', 'BW' => 'Botswana', 'BV' => 'Bouvet Island', 'BR' => 'Brazil', 'IO' => 'British Indian Ocean Territory', 'BN' => 'Brunei', 'BG' => 'Bulgaria', 'BF' => 'Burkina Faso', 'BI' => 'Burundi', 'KH' => 'Cambodia', 'CM' => 'Cameroon', 'CA' => 'Canada', 'CV' => 'Cape Verde', 'KY' => 'Cayman Islands', 'CF' => 'Central African Republic', 'TD' => 'Chad', 'CL' => 'Chile', 'CN' => 'China', 'CX' => 'Christmas Island', 'CC' => 'Cocos (Keeling) Islands', 'CO' => 'Colombia', 'KM' => 'Comoros', 'CG' => 'Congo (Brazzaville)', 'CD' => 'Congo (Kinshasa)', 'CK' => 'Cook Islands', 'CR' => 'Costa Rica', 'HR' => 'Croatia', 'CU' => 'Cuba', 'CW' => 'Cura&ccedil;ao', 'CY' => 'Cyprus', 'CZ' => 'Czech Republic', 'DK' => 'Denmark', 'DJ' => 'Djibouti', 'DM' => 'Dominica', 'DO' => 'Dominican Republic', 'EC' => 'Ecuador', 'EG' => 'Egypt', 'SV' => 'El Salvador', 'GQ' => 'Equatorial Guinea', 'ER' => 'Eritrea', 'EE' => 'Estonia', 'ET' => 'Ethiopia', 'FK' => 'Falkland Islands', 'FO' => 'Faroe Islands', 'FJ' => 'Fiji', 'FI' => 'Finland', 'FR' => 'France', 'GF' => 'French Guiana', 'PF' => 'French Polynesia', 'TF' => 'French Southern Territories', 'GA' => 'Gabon', 'GM' => 'Gambia', 'GE' => 'Georgia', 'DE' => 'Germany', 'GH' => 'Ghana', 'GI' => 'Gibraltar', 'GR' => 'Greece', 'GL' => 'Greenland', 'GD' => 'Grenada', 'GP' => 'Guadeloupe', 'GU' => 'Guam', 'GT' => 'Guatemala', 'GG' => 'Guernsey', 'GN' => 'Guinea', 'GW' => 'Guinea-Bissau', 'GY' => 'Guyana', 'HT' => 'Haiti', 'HM' => 'Heard Island and McDonald Islands', 'HN' => 'Honduras', 'HK' => 'Hong Kong', 'HU' => 'Hungary', 'IS' => 'Iceland', 'IN' => 'India', 'ID' => 'Indonesia', 'IR' => 'Iran', 'IQ' => 'Iraq', 'IE' => 'Ireland', 'IM' => 'Isle of Man', 'IL' => 'Israel', 'IT' => 'Italy', 'CI' => 'Ivory Coast', 'JM' => 'Jamaica', 'JP' => 'Japan', 'JE' => 'Jersey', 'JO' => 'Jordan', 'KZ' => 'Kazakhstan', 'KE' => 'Kenya', 'KI' => 'Kiribati', 'KW' => 'Kuwait', 'KG' => 'Kyrgyzstan', 'LA' => 'Laos', 'LV' => 'Latvia', 'LB' => 'Lebanon', 'LS' => 'Lesotho', 'LR' => 'Liberia', 'LY' => 'Libya', 'LI' => 'Liechtenstein', 'LT' => 'Lithuania', 'LU' => 'Luxembourg', 'MO' => 'Macao', 'MG' => 'Madagascar', 'MW' => 'Malawi', 'MY' => 'Malaysia', 'MV' => 'Maldives', 'ML' => 'Mali', 'MT' => 'Malta', 'MH' => 'Marshall Islands', 'MQ' => 'Martinique', 'MR' => 'Mauritania', 'MU' => 'Mauritius', 'YT' => 'Mayotte', 'MX' => 'Mexico', 'FM' => 'Micronesia', 'MD' => 'Moldova', 'MC' => 'Monaco', 'MN' => 'Mongolia', 'ME' => 'Montenegro', 'MS' => 'Montserrat', 'MA' => 'Morocco', 'MZ' => 'Mozambique', 'MM' => 'Myanmar', 'NA' => 'Namibia', 'NR' => 'Nauru', 'NP' => 'Nepal', 'NL' => 'Netherlands', 'NC' => 'New Caledonia', 'NZ' => 'New Zealand', 'NI' => 'Nicaragua', 'NE' => 'Niger', 'NG' => 'Nigeria', 'NU' => 'Niue', 'NF' => 'Norfolk Island', 'KP' => 'North Korea', 'MK' => 'North Macedonia', 'MP' => 'Northern Mariana Islands', 'NO' => 'Norway', 'OM' => 'Oman', 'PK' => 'Pakistan', 'PS' => 'Palestinian Territory', 'PA' => 'Panama', 'PG' => 'Papua New Guinea', 'PY' => 'Paraguay', 'PE' => 'Peru', 'PH' => 'Philippines', 'PN' => 'Pitcairn', 'PL' => 'Poland', 'PT' => 'Portugal', 'PR' => 'Puerto Rico', 'QA' => 'Qatar', 'RE' => 'Reunion', 'RO' => 'Romania', 'RU' => 'Russia', 'RW' => 'Rwanda', 'ST' => 'S&atilde;o Tom&eacute; and Pr&iacute;ncipe', 'BL' => 'Saint Barth&eacute;lemy', 'SH' => 'Saint Helena', 'KN' => 'Saint Kitts and Nevis', 'LC' => 'Saint Lucia', 'SX' => 'Saint Martin (Dutch part)', 'MF' => 'Saint Martin (French part)', 'PM' => 'Saint Pierre and Miquelon', 'VC' => 'Saint Vincent and the Grenadines', 'WS' => 'Samoa', 'SM' => 'San Marino', 'SA' => 'Saudi Arabia', 'SN' => 'Senegal', 'RS' => 'Serbia', 'SC' => 'Seychelles', 'SL' => 'Sierra Leone', 'SG' => 'Singapore', 'SK' => 'Slovakia', 'SI' => 'Slovenia', 'SB' => 'Solomon Islands', 'SO' => 'Somalia', 'ZA' => 'South Africa', 'GS' => 'South Georgia/Sandwich Islands', 'KR' => 'South Korea', 'SS' => 'South Sudan', 'ES' => 'Spain', 'LK' => 'Sri Lanka', 'SD' => 'Sudan', 'SR' => 'Suriname', 'SJ' => 'Svalbard and Jan Mayen', 'SZ' => 'Swaziland', 'SE' => 'Sweden', 'CH' => 'Switzerland', 'SY' => 'Syria', 'TW' => 'Taiwan', 'TJ' => 'Tajikistan', 'TZ' => 'Tanzania', 'TH' => 'Thailand', 'TL' => 'Timor-Leste', 'TG' => 'Togo', 'TK' => 'Tokelau', 'TO' => 'Tonga', 'TT' => 'Trinidad and Tobago', 'TN' => 'Tunisia', 'TR' => 'Turkey', 'TM' => 'Turkmenistan', 'TC' => 'Turks and Caicos Islands', 'TV' => 'Tuvalu', 'UG' => 'Uganda', 'UA' => 'Ukraine', 'AE' => 'United Arab Emirates', 'GB' => 'United Kingdom (UK)', 'US' => 'United States (US)', 'UM' => 'United States (US) Minor Outlying Islands', 'UY' => 'Uruguay', 'UZ' => 'Uzbekistan', 'VU' => 'Vanuatu', 'VA' => 'Vatican', 'VE' => 'Venezuela', 'VN' => 'Vietnam', 'VG' => 'Virgin Islands (British)', 'VI' => 'Virgin Islands (US)', 'WF' => 'Wallis and Futuna', 'EH' => 'Western Sahara', 'YE' => 'Yemen', 'ZM' => 'Zambia', 'ZW' => 'Zimbabwe');
+const EASCOMPLIANCE_MIN_WC_VERSION = '4.4.0';
 
 /**
  * Translation function
@@ -75,11 +75,11 @@ function eascompliance_loadtextdomain()
     }
 
 
-    $mo_file = dirname(__FILE__) . '/languages/' . $textdomain . '-' . $locale . '.mo';
+    $mo_file = plugin_dir_path( __FILE__ ) . '/languages/' . $textdomain . '-' . $locale . '.mo';
     if (!file_exists($mo_file)) {
 		eascompliance_log('lang', 'mo_file not found: $mo', array('mo'=>$mo_file));
 
-        $mo_file = dirname(__FILE__) . '/languages/eas-eu-compliance-en_US.mo';
+        $mo_file = plugin_dir_path( __FILE__ ) . '/languages/eas-eu-compliance-en_US.mo';
     }
     eascompliance_log('lang', 'plugin lang set to $pl, current locale is $loc loading mo_file $mo', array('pl'=>$plugin_lang,'mo'=>$mo_file, 'loc'=>eascompliance_get_locale()));
     return load_textdomain($textdomain, $mo_file);
@@ -141,24 +141,6 @@ function eascompliance_settings_link($links)
     return $links;
 }
 
-/**
- * Change error messages into ErrorException
- *
- * @param int $severity severity.
- * @param string $message message.
- * @param string $file file.
- * @param int $line line.
- * @throws ErrorException May throw exception.
- */
-function eascompliance_error_handler($severity, $message, $file, $line)
-{
-    if ($severity === E_ERROR) {
-		throw new ErrorException($message, 0, $severity, $file, $line);
-	}
-}
-
-set_error_handler('eascompliance_error_handler');
-
 
 /**
  * Custom logger for Settings->WooCommerce->Status->Logs->eascompliance-* log files
@@ -211,8 +193,7 @@ function eascompliance_plugin_status_change_notification($status)
 {
 
     try {
-        set_error_handler('eascompliance_error_handler');
-
+        
         if (!in_array($status, ['enabled', 'disabled', 'deleted', 'installed'])) {
             throw new Exception('Invalid status: ' . $status);
         }
@@ -266,8 +247,6 @@ function eascompliance_plugin_status_change_notification($status)
 
     } catch (Exception $ex) {
         eascompliance_log('error', $ex);
-    } finally {
-        restore_error_handler();
     }
 }
 
@@ -277,15 +256,12 @@ function eascompliance_plugin_activation_hook() {
     eascompliance_log('entry', 'function ' . __FUNCTION__ . '()');
 
     try {
-        set_error_handler('eascompliance_error_handler');
-
+        
         eascompliance_plugin_status_change_notification('installed');
 
     } catch (Exception $ex) {
         eascompliance_log('error', $ex);
         throw $ex;
-    } finally {
-        restore_error_handler();
     }
 }
 
@@ -301,8 +277,7 @@ function eascompliance_plugin_uninstall_hook() {
             eascompliance_log('entry', 'function ' . __FUNCTION__ . '()');
         }
 
-        set_error_handler('eascompliance_error_handler');
-
+        
         eascompliance_plugin_status_change_notification('deleted');
 
         global $wpdb;
@@ -319,8 +294,6 @@ function eascompliance_plugin_uninstall_hook() {
         }
         // don't throw error because we want uninstall to work anyways
         // throw $ex;
-    } finally {
-        restore_error_handler();
     }
 }
 
@@ -329,15 +302,12 @@ function eascompliance_plugin_deactivation_hook() {
     eascompliance_log('entry', 'function ' . __FUNCTION__ . '()');
 
     try {
-        set_error_handler('eascompliance_error_handler');
-
+        
         eascompliance_plugin_status_change_notification('disabled');
 
     } catch (Exception $ex) {
         eascompliance_log('error', $ex);
         throw $ex;
-    } finally {
-        restore_error_handler();
     }
 }
 
@@ -353,11 +323,10 @@ function eascompliance_woocommerce_init()
     eascompliance_log('entry', 'function ' . __FUNCTION__ . '()');
 
     try {
-        set_error_handler('eascompliance_error_handler');
-
+        
         eascompliance_loadtextdomain();
 
-        if ( version_compare(WC()->version, MIN_WC_VERSION ) === -1 ) {
+        if ( version_compare(WC()->version, EASCOMPLIANCE_MIN_WC_VERSION ) === -1 ) {
             add_action( 'admin_notices', 'eascompliance_plugins_loaded_with_error' );
             eascompliance_log('error', 'Incompatible WooCommerce version ' . WC()->version . '. Plugin deactivated');
         }
@@ -455,8 +424,6 @@ function eascompliance_woocommerce_init()
 
     } catch (Exception $ex) {
         eascompliance_log('error', $ex);
-    } finally {
-        restore_error_handler();
     }
 
 }
@@ -468,9 +435,9 @@ function eascompliance_plugins_loaded_with_error()
 
     deactivate_plugins(plugin_basename( __FILE__ ));
 
-    $message = sprintf(
-            __('Plugin \'%s\' deactivated. Sorry we don’t support your WooCommerce version %s. Please upgrade WooCommerce to latest version.', 'eas-eu-compliance')
-                , EASCOMPLIANCE_PLUGIN_NAME, WC_VERSION);
+    $message = sprintf(__('Plugin \'%s\' deactivated. Sorry we don’t support your WooCommerce version %s. Please upgrade WooCommerce to latest version.', 'eas-eu-compliance')
+            , EASCOMPLIANCE_PLUGIN_NAME
+            , WC_VERSION);
 
     printf( '<div class="%s"><p>%s</p></div>', esc_attr( 'notice notice-error' ), esc_html( $message ) );
 }
@@ -492,8 +459,7 @@ function eascompliance_plugin_upgrade()
 
     try {
 
-        set_error_handler('eascompliance_error_handler');
-
+        
 		$available_upgrades = array(
                 'init',
                 'wp135_location_delivery_countries',
@@ -530,8 +496,6 @@ function eascompliance_plugin_upgrade()
         if (is_admin() && function_exists('show_message')) {
 			show_message($ex->getMessage());
         }
-    } finally {
-        restore_error_handler();
     }
 }
 
@@ -596,8 +560,7 @@ function eascompliance_tax_rate_id()
 function eascompliance_vat_rates_update()
 {
 	try {
-		set_error_handler('eascompliance_error_handler');
-
+		
         $latest_update = date_create(get_option('easproj_latest_vat_rates_update', 'today -1 year'));
 
         // check once a month
@@ -643,8 +606,6 @@ function eascompliance_vat_rates_update()
 	} catch (Exception $ex) {
 		eascompliance_log('error', $ex);
 		throw $ex;
-	} finally {
-		restore_error_handler();
 	}
 }
 
@@ -658,8 +619,7 @@ function eascompliance_vat_rates_update()
  */
 function eascompliance_session_set(string $key, $value) {
 	try {
-		set_error_handler('eascompliance_error_handler');
-
+		
         if (is_null(WC()->session)) {
             throw new Exception('no session');
         }
@@ -708,8 +668,6 @@ function eascompliance_session_set(string $key, $value) {
 	} catch (Exception $ex) {
 		eascompliance_log('error', $ex);
 		throw $ex;
-	} finally {
-		restore_error_handler();
 	}
 }
 
@@ -722,8 +680,7 @@ function eascompliance_session_set(string $key, $value) {
  */
 function eascompliance_session_get(string $key) {
 	try {
-		set_error_handler('eascompliance_error_handler');
-
+		
         if (is_null(WC()->session)) {
             throw new Exception('no session');
         }
@@ -775,8 +732,6 @@ function eascompliance_session_get(string $key) {
         $logger = eascompliance_logger();
         $logger->error($ex->getMessage());
         throw $ex;
-	} finally {
-		restore_error_handler();
 	}
 }
 
@@ -793,8 +748,7 @@ function eascompliance_woocommerce_cart_tax_totals($tax_totals, $cart)
     eascompliance_log('entry', 'filter ' . __FUNCTION__ . '()');
 
     try {
-        set_error_handler('eascompliance_error_handler');
-
+        
 
 		if ( 'yes' === get_option('easproj_standard_mode') ) {
 			return $tax_totals;
@@ -813,8 +767,6 @@ function eascompliance_woocommerce_cart_tax_totals($tax_totals, $cart)
     } catch (Exception $ex) {
         eascompliance_log('error', $ex);
         throw $ex;
-    } finally {
-        restore_error_handler();
     }
 }
 
@@ -831,8 +783,7 @@ function eascompliance_woocommerce_available_payment_gateways($available_gateway
     eascompliance_log('entry', 'filter ' . __FUNCTION__ . '()');
 
     try {
-        set_error_handler('eascompliance_error_handler');
-
+        
         $show_payment_methods = false;
 
         if (is_null(WC()->session)) {
@@ -918,8 +869,6 @@ function eascompliance_woocommerce_available_payment_gateways($available_gateway
     catch (Exception $ex) {
         eascompliance_log('error', $ex);
         throw $ex;
-    } finally {
-        restore_error_handler();
     }
 }
 
@@ -934,17 +883,14 @@ function eascompliance_supported_countries()
 	eascompliance_log('entry', 'function ' . __FUNCTION__ . '()');
 
 	try {
-		set_error_handler('eascompliance_error_handler');
-
-		$supported_countries = array_merge(EUROPEAN_COUNTRIES, (array)get_option('easproj_supported_countries_outside_eu'));
+		
+		$supported_countries = array_merge(EASCOMPLIANCE_EUROPEAN_COUNTRIES, (array)get_option('easproj_supported_countries_outside_eu'));
 
 		return $supported_countries;
 
 	} catch (Exception $ex) {
 		eascompliance_log('error', $ex);
 		throw $ex;
-	} finally {
-		restore_error_handler();
 	}
 }
 
@@ -959,8 +905,7 @@ function eascompliance_supported_country($shipping_country, $shipping_postcode)
 	eascompliance_log('entry', 'function ' . __FUNCTION__ . '()');
 
 	try {
-		set_error_handler('eascompliance_error_handler');
-
+		
 		return in_array($shipping_country, eascompliance_supported_countries())
 		||
 		( // Northern Ireland support
@@ -972,8 +917,6 @@ function eascompliance_supported_country($shipping_country, $shipping_postcode)
 	} catch (Exception $ex) {
 		eascompliance_log('error', $ex);
 		throw $ex;
-	} finally {
-		restore_error_handler();
 	}
 }
 
@@ -987,8 +930,7 @@ function eascompliance_woocommerce_validate_postcode($is_valid, $postcode, $coun
 	eascompliance_log('entry', 'function ' . __FUNCTION__ . '()');
 
 	try {
-		set_error_handler('eascompliance_error_handler');
-
+		
         if ($country == 'GB' && get_option('easproj_handle_norther_ireland_as_ioss') === 'yes') {
             if (preg_match('/^BT\d{1,2}$/', $postcode)) {
                 $is_valid = true;
@@ -1000,8 +942,6 @@ function eascompliance_woocommerce_validate_postcode($is_valid, $postcode, $coun
 	} catch (Exception $ex) {
 		eascompliance_log('error', $ex);
 		throw $ex;
-	} finally {
-		restore_error_handler();
 	}
 }
 
@@ -1016,8 +956,7 @@ function eascompliance_woocommerce_format_postcode($postcode, $country)
 	eascompliance_log('entry', 'function ' . __FUNCTION__ . '()');
 
 	try {
-		set_error_handler('eascompliance_error_handler');
-
+		
         if ($country == 'GB' && get_option('easproj_handle_norther_ireland_as_ioss') === 'yes') {
 			$postcode = str_replace( ' ', '', $postcode );
         }
@@ -1027,8 +966,6 @@ function eascompliance_woocommerce_format_postcode($postcode, $country)
 	} catch (Exception $ex) {
 		eascompliance_log('error', $ex);
 		throw $ex;
-	} finally {
-		restore_error_handler();
 	}
 }
 
@@ -1043,16 +980,12 @@ function eascompliance_woocommerce_order_item_display_meta_key( $display_key, $m
 	eascompliance_log('entry', 'function ' . __FUNCTION__ . '()');
 
 	try {
-		set_error_handler('eascompliance_error_handler');
 
         return __($display_key, 'eas-eu-compliance');
-
 
 	} catch (Exception $ex) {
 		eascompliance_log('error', $ex);
 		throw $ex;
-	} finally {
-		restore_error_handler();
 	}
 }
 
@@ -1069,8 +1002,7 @@ function eascompliance_woocommerce_no_available_payment_methods_message($message
     eascompliance_log('entry', 'filter ' . __FUNCTION__ . '()');
 
     try {
-        set_error_handler('eascompliance_error_handler');
-
+        
 
 		if ( get_option('easproj_limit_ioss_sales') === 'yes' && eascompliance_is_set() ) {
 			$cart_item0 = eascompliance_cart_item0();
@@ -1086,8 +1018,6 @@ function eascompliance_woocommerce_no_available_payment_methods_message($message
     } catch (Exception $ex) {
         eascompliance_log('error', $ex);
         throw $ex;
-    } finally {
-        restore_error_handler();
     }
 }
 
@@ -1104,8 +1034,7 @@ function eascompliance_woocommerce_order_get_tax_totals($tax_totals, $order)
     eascompliance_log('entry', 'filter ' . __FUNCTION__ . '()');
 
     try {
-        set_error_handler('eascompliance_error_handler');
-
+        
 		if ( 'yes' === get_option('easproj_standard_mode') ) {
 			return $tax_totals;
 		}
@@ -1125,7 +1054,6 @@ function eascompliance_woocommerce_order_get_tax_totals($tax_totals, $order)
     } finally {
         // filter sometimes gets refund object which does not have get_order_number
         eascompliance_log('place_order', 'order $o tax totals is $t', ['t'=>$tax_totals, 'o'=>method_exists($order, 'get_order_number') ? $order->get_order_number() : $order->get_id()]);
-        restore_error_handler();
     }
 }
 
@@ -1313,7 +1241,7 @@ function eascompliance_log($level, $message, $vars = null, $callstack = false)
             }
             $trace .= eascompliance_format('$rn $file:$line $class$type$function($args)',[
                     'rn'=>"\n#" . str_pad($rn, 2, '0', STR_PAD_LEFT),
-                    'file'=>isset($frame['file']) ? (str_starts_with($frame['file'], ABSPATH) ? substr($frame['file'], strlen(ABSPATH)): $frame['file']) : '[internal function]',
+                    'file'=>isset($frame['file']) ? (substr($frame['file'], 0, strlen(ABSPATH)) === ABSPATH ? substr($frame['file'], strlen(ABSPATH)): $frame['file']) : '[internal function]',
                     'line'=>isset($frame['line']) ? $frame['line'] : '',
                     'class'=>isset($frame['class']) ? $frame['class'] : '',
                     'type'=>isset($frame['type']) ? $frame['type'] : '',
@@ -1647,8 +1575,7 @@ function eascompliance_woocommerce_billing_fields($address_fields, $country)
     eascompliance_log('entry', 'filter ' . __FUNCTION__ . '()');
 
     try {
-        set_error_handler('eascompliance_error_handler');
-
+        
         if (!in_array($country, eascompliance_supported_countries())) {
             return $address_fields;
         }
@@ -1699,8 +1626,6 @@ function eascompliance_woocommerce_billing_fields($address_fields, $country)
     } catch (Exception $ex) {
         eascompliance_log('error', $ex);
         throw $ex;
-    } finally {
-        restore_error_handler();
     }
 }
 
@@ -1716,8 +1641,7 @@ function eascompliance_woocommerce_shipping_fields($address_fields, $country)
     eascompliance_log('entry', 'filter ' . __FUNCTION__ . '()');
 
     try {
-        set_error_handler('eascompliance_error_handler');
-
+        
         if (!in_array($country, eascompliance_supported_countries())) {
             return $address_fields;
         }
@@ -1759,8 +1683,6 @@ function eascompliance_woocommerce_shipping_fields($address_fields, $country)
     } catch (Exception $ex) {
         eascompliance_log('error', $ex);
         throw $ex;
-    } finally {
-        restore_error_handler();
     }
 }
 
@@ -2091,13 +2013,11 @@ function eascompliance_debug() {
 
 		$debug_input = stripslashes(eascompliance_array_get($_POST, 'debug_input', ''));
 
-		set_error_handler('eascompliance_error_handler');
-		$jres = print_r(eval($debug_input), true);
+				$jres = print_r(eval($debug_input), true);
 	} catch (Exception $ex) {
 		eascompliance_log('eval', $ex);
 		$jres = 'Error: ' . $ex->getMessage();
 	} finally {
-		restore_error_handler();
 		wp_send_json(array('debug_input' => $debug_input, 'eval_result'=>$jres));
 	}
 }
@@ -2123,8 +2043,7 @@ function eascompliance_get_oauth_token()
     eascompliance_log('entry', 'function ' . __FUNCTION__ . '()');
 
     try {
-        set_error_handler('eascompliance_error_handler');
-
+        
         $jdebug = array();
 
         $jdebug['step'] = 'parse json request';
@@ -2186,8 +2105,6 @@ function eascompliance_get_oauth_token()
         eascompliance_log('error', $ex);
         eascompliance_log('oauth', $jdebug);
         throw $ex;
-    } finally {
-        restore_error_handler();
     }
 }
 
@@ -2395,7 +2312,7 @@ function eascompliance_make_eas_api_request_json()
     $calc_jreq['delivery_email'] = eascompliance_array_get($checkout, 'billing_email', '') ?? '';
 
     $jdebug['step'] = 'fill json request with cart data';
-    $countries = array_flip(WORLD_COUNTRIES);
+    $countries = array_flip(EASCOMPLIANCE_WORLD_COUNTRIES);
 
     $order_breakdown_items = array();
     foreach (WC()->cart->cart_contents as $k => $cart_item) {
@@ -2532,8 +2449,7 @@ function eascompliance_make_eas_api_request_json()
 function eascompliance_company_vat_check($company_vat, $country)
 {
 	try {
-		set_error_handler('eascompliance_error_handler');
-
+		
         $res = -1;
         $vat = $company_vat;
 
@@ -2639,9 +2555,7 @@ function eascompliance_company_vat_check($company_vat, $country)
 		eascompliance_log('error', $ex);
         $res = -7;
 	}
-    finally {
-		restore_error_handler();
-	}
+   
 
     eascompliance_log('calculate', 'vat validation of $v in $c returns code $r', ['r'=>$res, 'v'=>$vat, 'c'=>$country]);
     return $res;
@@ -2659,8 +2573,7 @@ function eascompliance_company_vat_check($company_vat, $country)
 function eascompliance_product_attribute_or_meta($product, $settings_key)
 {
     try {
-        set_error_handler('eascompliance_error_handler');
-
+        
         $key_name = eascompliance_woocommerce_settings_get_option_sql($settings_key);
 
         // take attributes and meta_ from parent product when available
@@ -2687,8 +2600,6 @@ function eascompliance_product_attribute_or_meta($product, $settings_key)
     } catch (Exception $ex) {
         eascompliance_log('error', $ex);
         throw $ex;
-    } finally {
-        restore_error_handler();
     }
 }
 
@@ -2806,7 +2717,7 @@ function eascompliance_make_eas_api_request_json_from_order($order_id)
 	}
     $calc_jreq['delivery_phone'] = $order->get_billing_phone();
     $calc_jreq['delivery_email'] = $order->get_billing_email();
-    $countries = array_flip(WORLD_COUNTRIES);
+    $countries = array_flip(EASCOMPLIANCE_WORLD_COUNTRIES);
     $order_breakdown_items = array();
 
     // check for required fields in taxes calculation
@@ -3080,7 +2991,7 @@ function eascompliance_make_eas_api_request_json_from_order2($order_id)
 
     $calc_jreq['delivery_phone'] = $order->get_billing_phone();
     $calc_jreq['delivery_email'] = $order->get_billing_email();
-    $countries = array_flip(WORLD_COUNTRIES);
+    $countries = array_flip(EASCOMPLIANCE_WORLD_COUNTRIES);
     $order_breakdown_items = array();
 
     // check for required fields in taxes calculation
@@ -3246,8 +3157,7 @@ function eascompliance_ajaxhandler()
     eascompliance_log('entry', 'action ' . __FUNCTION__ . '()');
 
     try {
-        set_error_handler('eascompliance_error_handler');
-
+        
         eascompliance_unset('calculate call');
 
         $auth_token = eascompliance_get_oauth_token();
@@ -3426,7 +3336,7 @@ function eascompliance_ajaxhandler()
         $calc_response = trim(json_decode($response['http_response']->get_data()));
 
         // save checkout token
-        $parts = parse_url($calc_response);
+        $parts = wp_parse_url($calc_response);
         parse_str($parts['query'], $query);
         $eas_checkout_token = $query['eas_checkout_token'];
 
@@ -3444,7 +3354,7 @@ function eascompliance_ajaxhandler()
             eascompliance_log('calculate', 'automate VAT confirmation process');
 
             // obtain token from calc response
-			$parts = parse_url($calc_response);
+			$parts = wp_parse_url($calc_response);
 			parse_str($parts['query'], $query);
 			$token = $query['token'];
 
@@ -3509,7 +3419,7 @@ function eascompliance_ajaxhandler()
             // extract eas_checkout_token from confirmation response body
 			$body =  $req['http_response']->get_data();
 			$url = json_decode($body, true)['paymentURL'];
-			$parts = parse_url($url);
+			$parts = wp_parse_url($url);
 			parse_str($parts['query'], $query);
 			$eas_checkout_token = $query['eas_checkout_token'];
 
@@ -3519,7 +3429,7 @@ function eascompliance_ajaxhandler()
 
         // call redirect_confirm immediately if hostname of redirect_uri matches store hostname
         $hostname = strval(eascompliance_array_get($_POST, 'hostname', ''));
-        if (parse_url($redirect_uri, PHP_URL_HOST) === $hostname) {
+        if (wp_parse_url($redirect_uri, PHP_URL_HOST) === $hostname) {
             eascompliance_log('calculate','redirect confirm immediately, eas_checkout_token is $t', ['t'=>empty($eas_checkout_token) ? 'not present' : 'present']);
             eascompliance_redirect_confirm($eas_checkout_token);
             $calc_response = 'REDIRECT_CONFIRMED';
@@ -3542,8 +3452,6 @@ function eascompliance_ajaxhandler()
         $jres['status'] = 'error';
         $jres['message'] = $ex->getMessage();
         eascompliance_log('error', $ex);
-    } finally {
-        restore_error_handler();
     }
 
     wp_send_json($jres);
@@ -3561,8 +3469,7 @@ function eascompliance_company_vat_validate_ajax()
 	$jres = array();
 
     try {
-        set_error_handler('eascompliance_error_handler');
-
+        
         $company_vat =  eascompliance_array_get($_POST, 'shipping_company_vat', '');
 		$jres['company_vat'] = $company_vat;
 
@@ -3607,8 +3514,6 @@ function eascompliance_company_vat_validate_ajax()
         $jres['status'] = 'error';
         $jres['message'] = $ex->getMessage();
         eascompliance_log('error', $ex);
-    } finally {
-        restore_error_handler();
     }
 
     wp_send_json($jres);
@@ -3626,8 +3531,7 @@ function eascompliance_checkout_token_payload($eas_checkout_token) {
 	eascompliance_log('entry', 'function ' . __FUNCTION__ . '()');
 
 	try {
-		set_error_handler('eascompliance_error_handler');
-
+		
 		// request validation key
 		$jwt_key_url = eascompliance_api_url() . '/auth/keys';
 		$options = array(
@@ -3666,8 +3570,6 @@ function eascompliance_checkout_token_payload($eas_checkout_token) {
 	} catch (Exception $ex) {
 		eascompliance_log('error', $ex);
 		throw $ex;
-	} finally {
-		restore_error_handler();
 	}
 }
 
@@ -3690,8 +3592,7 @@ function eascompliance_redirect_confirm($eas_checkout_token=null)
     eascompliance_log('entry', 'action ' . __FUNCTION__ . '()');
 
     try {
-        set_error_handler('eascompliance_error_handler');
-
+        
         $cart = WC()->cart;
 
         $redirect = false;
@@ -3928,7 +3829,7 @@ function eascompliance_redirect_confirm($eas_checkout_token=null)
             && empty($payload_j['FID'])
             && $payload_j['merchandise_vat'] == 0
 			&& $payload_j['merchandise_cost_vat_excl'] > 0
-			&& in_array($payload_j['delivery_country'], EUROPEAN_COUNTRIES)
+			&& in_array($payload_j['delivery_country'], EASCOMPLIANCE_EUROPEAN_COUNTRIES)
             // allow purchase when all goods are TBE/gift cards;
             && $has_goods_in_cart
             && $calc_req['recipient_company_name'] == 'No company'
@@ -3953,8 +3854,6 @@ function eascompliance_redirect_confirm($eas_checkout_token=null)
     } catch (Exception $ex) {
         eascompliance_log('error', $ex);
         wc_add_notice($ex->getMessage(), 'error');
-    } finally {
-        restore_error_handler();
     }
 
     if ($redirect) {
@@ -3994,8 +3893,7 @@ function eascompliance_is_set()
     eascompliance_log('entry', 'function ' . __FUNCTION__ . '()');
 
     try {
-        set_error_handler('eascompliance_error_handler');
-
+        
         // with Braintree plugin cart total is accessed before wp_loaded
         if ( !did_action('wp_loaded') ) {
             return false;
@@ -4032,8 +3930,6 @@ function eascompliance_is_set()
     } catch (Exception $ex) {
         eascompliance_log('error', $ex);
         throw $ex;
-    } finally {
-        restore_error_handler();
     }
 }
 
@@ -4165,16 +4061,13 @@ function eascompliance_unset($reason)
 function eascompliance_is_standard_checkout()
 {
     try {
-        set_error_handler('eascompliance_error_handler');
-
+        
         $cart_item0 = &eascompliance_cart_item0();
         return eascompliance_array_get($cart_item0, 'EAScompliance STANDARD_CHECKOUT', false) === true;
 
     } catch (Exception $ex) {
         eascompliance_log('error', $ex);
         throw $ex;
-    } finally {
-        restore_error_handler();
     }
 }
 
@@ -4186,8 +4079,7 @@ function eascompliance_is_standard_checkout()
 function eascompliance_is_wcml_enabled()
 {
     try {
-        set_error_handler('eascompliance_error_handler');
-
+        
         $wcml_enabled = false;
         if (function_exists('wcml_is_multi_currency_on')) {
             if (wcml_is_multi_currency_on()) {
@@ -4203,8 +4095,6 @@ function eascompliance_is_wcml_enabled()
     } catch (Exception $ex) {
         eascompliance_log('error', $ex);
         throw $ex;
-    } finally {
-        restore_error_handler();
     }
 }
 
@@ -4217,8 +4107,7 @@ function eascompliance_is_wpml_enabled()
 {
     try {
          $wpml_enabled = false;
-        set_error_handler('eascompliance_error_handler');
-           if (function_exists('wpml_mlo_init')) {
+                   if (function_exists('wpml_mlo_init')) {
                 $wpml_enabled = true;
             }
 
@@ -4227,8 +4116,6 @@ function eascompliance_is_wpml_enabled()
     catch (Exception $ex) {
         eascompliance_log('error', $ex);
         throw $ex;
-    } finally {
-          restore_error_handler();
     }
 }
 
@@ -4240,8 +4127,7 @@ function eascompliance_is_wpml_enabled()
 function eascompliance_is_deduct_vat_outside_eu()
 {
     try {
-        set_error_handler('eascompliance_error_handler');
-
+        
         $deduct_vat_outside_eu = get_option('easproj_deduct_vat_outside_eu', '');
         if ($deduct_vat_outside_eu === '') {
             return false;
@@ -4260,8 +4146,6 @@ function eascompliance_is_deduct_vat_outside_eu()
     } catch (Exception $ex) {
         eascompliance_log('error', $ex);
         throw $ex;
-    } finally {
-        restore_error_handler();
     }
 }
 
@@ -4274,8 +4158,7 @@ function eascompliance_is_deduct_vat_outside_eu()
 function eascompliance_status()
 {
     try {
-        set_error_handler('eascompliance_error_handler');
-
+        
 		$status = eascompliance_is_set() ? 'present' : 'not present';
 
 		$cart_item0 = &eascompliance_cart_item0();
@@ -4303,8 +4186,6 @@ function eascompliance_status()
     } catch (Exception $ex) {
         eascompliance_log('error', $ex);
         throw $ex;
-    } finally {
-        restore_error_handler();
     }
 }
 
@@ -4318,8 +4199,7 @@ function eascompliance_status()
 function eascompliance_price_inclusive()
 {
     try {
-        set_error_handler('eascompliance_error_handler');
-
+        
 		$price_inclusive = false;
 		if ( version_compare(WC_VERSION, '4.4', '>=' ) ){
             // WC setting 'Display prices during cart and checkout' and applied filter woocommerce_cart_display_prices_including_tax
@@ -4337,8 +4217,6 @@ function eascompliance_price_inclusive()
     } catch (Exception $ex) {
         eascompliance_log('error', $ex);
         throw $ex;
-    } finally {
-        restore_error_handler();
     }
 }
 
@@ -4351,8 +4229,7 @@ function eascompliance_price_inclusive()
 function eascompliance_order_status($order)
 {
     try {
-        set_error_handler('eascompliance_error_handler');
-
+        
         if (!$order) {
             return;
         }
@@ -4372,8 +4249,6 @@ function eascompliance_order_status($order)
     } catch (Exception $ex) {
         eascompliance_log('error', $ex);
         throw $ex;
-    } finally {
-        restore_error_handler();
     }
 }
 
@@ -4388,8 +4263,7 @@ function eascompliance_status_ajax()
     eascompliance_log('entry', 'action ' . __FUNCTION__ . '()');
 
     try {
-        set_error_handler('eascompliance_error_handler');
-
+        
 		$status = eascompliance_status();
 
         $shipping_country = eascompliance_array_get($_POST, 'shipping_country', '');
@@ -4401,8 +4275,6 @@ function eascompliance_status_ajax()
     } catch (Exception $ex) {
         eascompliance_log('error', $ex);
         throw $ex;
-    } finally {
-        restore_error_handler();
     }
 }
 
@@ -4652,8 +4524,7 @@ function eascompliance_woocommerce_after_order_object_save($order)
     eascompliance_log('entry', 'action ' . __FUNCTION__ . '()');
 
     try {
-        set_error_handler('eascompliance_error_handler');
-
+        
 
         if (eascompliance_woocommerce_settings_get_option_sql('easproj_process_imported_orders') !== 'yes') {
             throw new EAScomplianceBreakException('1');
@@ -4704,8 +4575,6 @@ function eascompliance_woocommerce_after_order_object_save($order)
     catch (Exception $ex) {
         eascompliance_log('error', $ex);
         $order->add_order_note($ex->getMessage());
-    } finally {
-        restore_error_handler();
     }
 }
 
@@ -4721,8 +4590,7 @@ function eascompliance_woocommerce_after_order_object_save2($order)
     eascompliance_log('entry', 'action ' . __FUNCTION__ . '()');
 
     try {
-        set_error_handler('eascompliance_error_handler');
-
+        
         $tracking_numbers = array();
 
 		$tracking_numbers[] = $order->get_meta('_asendia_tracking_number');
@@ -4802,8 +4670,6 @@ function eascompliance_woocommerce_after_order_object_save2($order)
         //$order->add_order_note($ex->getMessage());
         //$order->save();
 
-    } finally {
-        restore_error_handler();
     }
 }
 
@@ -4818,8 +4684,7 @@ function eascompliance_recalculate_ajax()
 	eascompliance_log('entry', 'action ' . __FUNCTION__ . '()');
 
 	try {
-		set_error_handler('eascompliance_error_handler');
-
+		
 		if (!current_user_can('edit_shop_orders')) {
 			wp_send_json(array('status' => 'error', 'message' => 'no permission'));
 		}
@@ -4851,8 +4716,6 @@ function eascompliance_recalculate_ajax()
 	} catch (Exception $ex) {
 		eascompliance_log('error', $ex);
 		wp_send_json(array('status' => 'error', 'message' => $ex->getMessage()));;
-	} finally {
-		restore_error_handler();
 	}
 }
 
@@ -4867,8 +4730,7 @@ function eascompliance_reexport_order()
 	eascompliance_log('entry', 'action ' . __FUNCTION__ . '()');
 
 	try {
-		set_error_handler('eascompliance_error_handler');
-
+		
 		if (!current_user_can('edit_shop_orders')) {
 			wp_send_json(array('status' => 'error', 'message' => 'no permission'));
 		}
@@ -4898,8 +4760,6 @@ function eascompliance_reexport_order()
 	} catch (Exception $ex) {
 		eascompliance_log('error', $ex);
 		wp_send_json(array('status' => 'error', 'message' => $ex->getMessage()));;
-	} finally {
-		restore_error_handler();
 	}
 }
 
@@ -4914,8 +4774,7 @@ function eascompliance_logorderdata_ajax()
     eascompliance_log('entry', 'action ' . __FUNCTION__ . '()');
 
     try {
-        set_error_handler('eascompliance_error_handler');
-
+        
         if (!current_user_can('edit_shop_orders')) {
             wp_send_json(array('status' => 'error', 'message' => 'no permission'));
         }
@@ -4956,8 +4815,6 @@ function eascompliance_logorderdata_ajax()
     } catch (Exception $ex) {
         eascompliance_log('error', $ex);
         wp_send_json(array('status' => 'error', 'message' => $ex->getMessage()));;
-    } finally {
-        restore_error_handler();
     }
 }
 
@@ -4973,8 +4830,7 @@ function eascompliance_woocommerce_cart_get_cart_contents_taxes($taxes)
     eascompliance_log('entry', 'filter ' . __FUNCTION__ . '()');
 
     try {
-        set_error_handler('eascompliance_error_handler');
-
+        
         $tax_rate_id0 = eascompliance_tax_rate_id();
 
         //Skip adding EAS tax when it should not present
@@ -4994,8 +4850,6 @@ function eascompliance_woocommerce_cart_get_cart_contents_taxes($taxes)
     } catch (Exception $ex) {
         eascompliance_log('error', $ex);
         throw $ex;
-    } finally {
-        restore_error_handler();
     }
 }
 
@@ -5024,8 +4878,7 @@ function eascompliance_woocommerce_cart_remove_taxes_zero_rate_id($zero_rated)
 	eascompliance_log('entry', 'filter ' . __FUNCTION__ . '()');
 
 	try {
-		set_error_handler('eascompliance_error_handler');
-
+		
 		if (!eascompliance_is_set()) {
 			return eascompliance_tax_rate_id();
 		}
@@ -5033,8 +4886,6 @@ function eascompliance_woocommerce_cart_remove_taxes_zero_rate_id($zero_rated)
 	} catch (Exception $ex) {
 		eascompliance_log('error', $ex);
 		throw $ex;
-	} finally {
-		restore_error_handler();
 	}
 }
 
@@ -5085,7 +4936,7 @@ function eascompliance_cart_total($current_total = null)
         // exclude tax at standard_mode with IOSS threshold setting enabled and shipping country in EU:
         if ( 'yes' === get_option('easproj_standard_mode')
             && 'yes' === get_option('easproj_standard_mode_ioss_threshold')
-            && in_array(WC()->customer->get_shipping_country(), EUROPEAN_COUNTRIES)) {
+            && in_array(WC()->customer->get_shipping_country(), EASCOMPLIANCE_EUROPEAN_COUNTRIES)) {
 
             // EID-901 WC Subscriptions clone cart and call get_total multiple times to construct recurring subscription, see calculate_subscription_totals().
             // Because of that recurring total is incorrect when IOSS threshold in Standard mode is enabled.
@@ -5273,8 +5124,7 @@ function eascompliance_woocommerce_cart_get_total($cart_total)
     eascompliance_log('entry', 'filter ' . __FUNCTION__ . '()');
 
     try {
-        set_error_handler('eascompliance_error_handler');
-
+        
         // EID-665 try to prevent interfering with WCML in admin pages
         if (is_admin()) {
             return $cart_total;
@@ -5286,8 +5136,6 @@ function eascompliance_woocommerce_cart_get_total($cart_total)
     } catch (Exception $ex) {
         eascompliance_log('error', $ex);
         throw $ex;
-    } finally {
-        restore_error_handler();
     }
 }
 
@@ -5300,7 +5148,7 @@ function eascompliance_is_standard_mode_above_ioss_threshold($cart_contents_cost
     // remove items tax if cost of items is greater than threshold and shipping country is in EU
     if ('yes' === get_option('easproj_standard_mode')
         && 'yes' === get_option('easproj_standard_mode_ioss_threshold')
-        && in_array($shipping_country, EUROPEAN_COUNTRIES)) {
+        && in_array($shipping_country, EASCOMPLIANCE_EUROPEAN_COUNTRIES)) {
         $tax_threshold = 150.00; // EUR
         $exchange_rate = 1.0;
 
@@ -5351,8 +5199,7 @@ function eascompliance_woocommerce_cart_get_taxes($cart_taxes, $cart)
     eascompliance_log('entry', 'filter ' . __FUNCTION__ . '()');
 
     try {
-        set_error_handler('eascompliance_error_handler');
-
+        
         $cart_tax_log = '';
 
         if ( 'yes' === get_option('easproj_standard_mode') ) {
@@ -5403,8 +5250,6 @@ function eascompliance_woocommerce_cart_get_taxes($cart_taxes, $cart)
         eascompliance_log('error', $ex);
         throw $ex;
     } finally {
-        restore_error_handler();
-
         static $cart_tax_log_saved;
         if ($cart_tax_log_saved != $cart_tax_log) {
             eascompliance_log('cart_total', 'cart total tax is $t, cart_tax_log was $tl', array('t' => array_sum($cart_taxes), 'tl'=>$cart_tax_log));
@@ -5483,8 +5328,7 @@ function eascompliance_woocommerce_cart_display_prices_including_tax($display_pr
 
     try {
 
-        set_error_handler('eascompliance_error_handler');
-
+        
         if (eascompliance_is_blocks_checkout()) {
             return $display_prices_including_tax;
         }
@@ -5499,8 +5343,6 @@ function eascompliance_woocommerce_cart_display_prices_including_tax($display_pr
     } catch (Exception $ex) {
         eascompliance_log('error', $ex);
         throw $ex;
-    } finally {
-        restore_error_handler();
     }
 }
 
@@ -5521,8 +5363,7 @@ function eascompliance_woocommerce_cart_item_subtotal($price_html, $cart_item, $
 	$cart_item_total_log = eascompliance_format('set from price_html $ph;',['ph'=>$price_html]);
 
     try {
-        set_error_handler('eascompliance_error_handler');
-
+        
         if (eascompliance_is_deduct_vat_outside_eu()) {
             $deduct_vat_outside_eu = (float)get_option('easproj_deduct_vat_outside_eu');
 
@@ -5564,7 +5405,6 @@ function eascompliance_woocommerce_cart_item_subtotal($price_html, $cart_item, $
 			eascompliance_log('cart_total', 'cart_item_total is $cit, cart_item_total_log value was $tl', ['cit'=>$cart_item_total, 'tl'=>$cart_item_total_log]);
 			$cart_item_total_saved = $cart_item_total;
 		}
-        restore_error_handler();
     }
 }
 
@@ -5578,8 +5418,7 @@ function eascompliance_wcml_update_coupon_percent_discount()
     eascompliance_log('entry', 'action ' . __FUNCTION__ . '()');
 
     try {
-        set_error_handler('eascompliance_error_handler');
-
+        
         if (eascompliance_is_wcml_enabled() && !eascompliance_is_set()) {
             $cart = WC()->cart;
             foreach ($cart->get_coupons() as $coupon) {
@@ -5593,8 +5432,6 @@ function eascompliance_wcml_update_coupon_percent_discount()
     } catch (Exception $ex) {
         eascompliance_log('error', $ex);
         throw $ex;
-    } finally {
-        restore_error_handler();
     }
 }
 
@@ -5664,8 +5501,7 @@ function eascompliance_woocommerce_cart_subtotal($cart_subtotal, $compound, $car
     eascompliance_log('entry', 'filter ' . __FUNCTION__ . '()');
 
     try {
-        set_error_handler('eascompliance_error_handler');
-
+        
         if (eascompliance_is_deduct_vat_outside_eu()) {
             $deduct_vat_outside_eu = (float)get_option('easproj_deduct_vat_outside_eu');
             $cart_subtotal = 0;
@@ -5719,8 +5555,6 @@ function eascompliance_woocommerce_cart_subtotal($cart_subtotal, $compound, $car
     } catch (Exception $ex) {
         eascompliance_log('error', $ex);
         throw $ex;
-    } finally {
-        restore_error_handler();
     }
 }
 
@@ -5736,8 +5570,7 @@ function eascompliance_woocommerce_cart_totals_order_total_html2($value)
     eascompliance_log('entry', 'filter ' . __FUNCTION__ . '()');
 
     try {
-        set_error_handler('eascompliance_error_handler');
-
+        
 		if ( 'yes' === get_option('easproj_standard_mode') ) {
 			return $value;
 		}
@@ -5768,8 +5601,6 @@ function eascompliance_woocommerce_cart_totals_order_total_html2($value)
     } catch (Exception $ex) {
         eascompliance_log('error', $ex);
         throw $ex;
-    } finally {
-        restore_error_handler();
     }
 }
 
@@ -5787,8 +5618,7 @@ function eascompliance_woocommerce_checkout_create_order_line_item($order_item_p
     eascompliance_log('entry', 'filter ' . __FUNCTION__ . '()');
 
     try {
-        set_error_handler('eascompliance_error_handler');
-
+        
         if (eascompliance_is_deduct_vat_outside_eu()) {
             $cart_item = WC()->cart->cart_contents[$cart_item_key];
             $deduct_vat_outside_eu = (float)get_option('easproj_deduct_vat_outside_eu');
@@ -5815,8 +5645,6 @@ function eascompliance_woocommerce_checkout_create_order_line_item($order_item_p
     } catch (Exception $ex) {
         eascompliance_log('error', $ex);
         throw $ex;
-    } finally {
-        restore_error_handler();
     }
 }
 
@@ -5828,8 +5656,7 @@ function eascompliance_ppcp_create_order_request_body_data($data, $payment_metho
     eascompliance_log('entry', 'filter ' . __FUNCTION__ . '()');
 
     try {
-        set_error_handler('eascompliance_error_handler');
-
+        
         if (!eascompliance_is_set()) {
             return $data;
         }
@@ -5874,8 +5701,6 @@ function eascompliance_ppcp_create_order_request_body_data($data, $payment_metho
     } catch (Exception $ex) {
         eascompliance_log('error', $ex);
         throw $ex;
-    } finally {
-        restore_error_handler();
     }
 }
 
@@ -5892,8 +5717,7 @@ function eascompliance_klarna_settings_fix($kp_settings)
     eascompliance_log('entry', 'filter ' . __FUNCTION__ . '()');
 
     try {
-        set_error_handler('eascompliance_error_handler');
-
+        
         $customer = WC()->customer;
         if (!$customer) {
             return $kp_settings;
@@ -5910,8 +5734,6 @@ function eascompliance_klarna_settings_fix($kp_settings)
     } catch (Exception $ex) {
         eascompliance_log('error', $ex);
         throw $ex;
-    } finally {
-        restore_error_handler();
     }
 
 }
@@ -5932,8 +5754,7 @@ function eascompliance_woocommerce_cart_totals_get_item_tax_rates($item_tax_rate
     eascompliance_log('entry', 'filter ' . __FUNCTION__ . '()');
 
     try {
-        set_error_handler('eascompliance_error_handler');
-
+        
 		if ( 'yes' === get_option('easproj_standard_mode') ) {
 			return $item_tax_rates;
 		}
@@ -5961,8 +5782,6 @@ function eascompliance_woocommerce_cart_totals_get_item_tax_rates($item_tax_rate
     } catch (Exception $ex) {
         eascompliance_log('error', $ex);
         throw $ex;
-    } finally {
-        restore_error_handler();
     }
 }
 
@@ -5979,8 +5798,7 @@ function eascompliance_kp_wc_api_order_lines($klarna_order_lines, $order_id)
     eascompliance_log('entry', 'filter ' . __FUNCTION__ . '()');
 
     try {
-        set_error_handler('eascompliance_error_handler');
-
+        
         if (!eascompliance_is_set()) {
             return $klarna_order_lines;
         }
@@ -6041,8 +5859,6 @@ function eascompliance_kp_wc_api_order_lines($klarna_order_lines, $order_id)
     } catch (Exception $ex) {
         eascompliance_log('error', $ex);
         throw $ex;
-    } finally {
-        restore_error_handler();
     }
 }
 
@@ -6059,8 +5875,7 @@ function eascompliance_woocommerce_order_item_after_calculate_taxes($order_item,
     eascompliance_log('entry', 'filter ' . __FUNCTION__ . '()');
 
     try {
-        set_error_handler('eascompliance_error_handler');
-
+        
 		if ( 'yes' === get_option('easproj_standard_mode') ) {
 			return $order_item;
 		}
@@ -6098,8 +5913,6 @@ function eascompliance_woocommerce_order_item_after_calculate_taxes($order_item,
     } catch (Exception $ex) {
         eascompliance_log('error', $ex);
         throw $ex;
-    } finally {
-        restore_error_handler();
     }
 }
 
@@ -6113,8 +5926,7 @@ function eascompliance_woocommerce_shipping_method_chosen( $chosen_method ) {
 	eascompliance_log('entry', 'filter ' . __FUNCTION__ . '()');
 
 	try {
-		set_error_handler('eascompliance_error_handler');
-
+		
         if (eascompliance_is_set() && !empty(WC()->session->get('EAS chosen_shipping_methods'))) {
 			WC()->session->set( 'chosen_shipping_methods', WC()->session->get('EAS chosen_shipping_methods') );
         } else {
@@ -6124,8 +5936,6 @@ function eascompliance_woocommerce_shipping_method_chosen( $chosen_method ) {
 	} catch (Exception $ex) {
 		eascompliance_log('error', $ex);
 		throw $ex;
-	} finally {
-		restore_error_handler();
 	}
 }
 
@@ -6141,8 +5951,7 @@ function eascompliance_woocommerce_shipping_packages($packages)
     eascompliance_log('entry', 'filter ' . __FUNCTION__ . '()');
 
     try {
-        set_error_handler('eascompliance_error_handler');
-
+        
 		if ( 'yes' === get_option('easproj_standard_mode') ) {
 			return $packages;
 		}
@@ -6239,8 +6048,6 @@ function eascompliance_woocommerce_shipping_packages($packages)
     } catch (Exception $ex) {
         eascompliance_log('error', $ex);
         throw $ex;
-    } finally {
-        restore_error_handler();
     }
 }
 
@@ -6256,8 +6063,7 @@ function eascompliance_woocommerce_checkout_create_order($order, $args = array()
     eascompliance_log('entry', 'action ' . __FUNCTION__ . '()');
 
     try {
-        set_error_handler('eascompliance_error_handler');
-
+        
         if (!wp_verify_nonce(strval(eascompliance_array_get($_POST, 'eascompliance_nonce_calc', '')), 'eascompliance_nonce_calc')) {
             eascompliance_log('warning', 'Security check');
         };
@@ -6275,7 +6081,7 @@ function eascompliance_woocommerce_checkout_create_order($order, $args = array()
         if ( 'yes' === get_option('easproj_standard_mode') ) {
             // Standard mode with IOSS Threshold, order above threshold must not have any taxes in EU
             if ('yes' === get_option('easproj_standard_mode_ioss_threshold')
-                && in_array($shipping_country, EUROPEAN_COUNTRIES) ) {
+                && in_array($shipping_country, EASCOMPLIANCE_EUROPEAN_COUNTRIES) ) {
                 $cart_total_tax = array_sum($cart->get_taxes());
                 if ($cart_total_tax == 0) {
                     foreach(array_values($order->get_items()) as $order_item) {
@@ -6474,10 +6280,10 @@ function eascompliance_woocommerce_checkout_create_order($order, $args = array()
         // OSS - store country in EU, payload FID present
         // IOSS - store country not in EU, payload FID present
         $eas_scheme = '';
-        if (in_array($store_country, EUROPEAN_COUNTRIES) && !empty($payload['FID'])) {
+        if (in_array($store_country, EASCOMPLIANCE_EUROPEAN_COUNTRIES) && !empty($payload['FID'])) {
             $eas_scheme = 'OSS';
         }
-        if (!in_array($store_country, EUROPEAN_COUNTRIES) && !empty($payload['FID'])) {
+        if (!in_array($store_country, EASCOMPLIANCE_EUROPEAN_COUNTRIES) && !empty($payload['FID'])) {
             $eas_scheme = 'IOSS';
         }
         $order->add_meta_data('_easproj_scheme', $eas_scheme, true);
@@ -6765,8 +6571,6 @@ function eascompliance_woocommerce_checkout_create_order($order, $args = array()
     } catch (Exception $ex) {
         eascompliance_log('error', $ex);
         throw $ex;
-    } finally {
-        restore_error_handler();
     }
 }
 
@@ -6795,8 +6599,7 @@ function eascompliance_woocommerce_checkout_order_created($order)
     }
 
     try {
-        set_error_handler('eascompliance_error_handler');
-
+        
         $auth_token = eascompliance_get_oauth_token();
         $confirmation_token = $order->get_meta('_easproj_token');
         // JWT token is not present during STANDARD_CHECKOUT //.
@@ -6839,8 +6642,6 @@ function eascompliance_woocommerce_checkout_order_created($order)
     } catch (Exception $ex) {
         eascompliance_log('error', $ex);
         $order->add_order_note(sprintf(__('Notify Order number %s failed: ', 'eas-eu-compliance'), $order_id) . $ex->getMessage());
-    } finally {
-        restore_error_handler();
     }
 }
 /**
@@ -6855,8 +6656,7 @@ function eascompliance_order_status_paid($status_to) {
 	eascompliance_log('entry', 'action ' . __FUNCTION__ . '()');
 
 	try {
-		set_error_handler('eascompliance_error_handler');
-
+		
 		$paid_statuses = (array)get_option('easproj_paid_statuses');
 
 		//need to support default WC statuses, even if user deleted it from settings
@@ -6867,8 +6667,6 @@ function eascompliance_order_status_paid($status_to) {
 	} catch (Exception $ex) {
 		eascompliance_log('error', $ex);
         throw $ex;
-	} finally {
-		restore_error_handler();
 	}
 }
 
@@ -6887,8 +6685,7 @@ function eascompliance_woocommerce_order_status_changed($order_id, $status_from,
     eascompliance_log('entry', 'action ' . __FUNCTION__ . '()');
 
     try {
-        set_error_handler('eascompliance_error_handler');
-
+        
         // log order status change
         eascompliance_log('info', 'Order $order changes status from $from to $to',
             ['order' => $order->get_order_number(),
@@ -6982,7 +6779,6 @@ function eascompliance_woocommerce_order_status_changed($order_id, $status_from,
     } finally {
         $order->add_meta_data('_easproj_payment_processing', 'no', true);
         $order->save_meta_data();
-        restore_error_handler();
     }
 
 }
@@ -7002,8 +6798,7 @@ function eascompliance_woocommerce_order_status_changed2($order_id, $status_from
     eascompliance_log('entry', 'action ' . __FUNCTION__ . '()');
 
     try {
-        set_error_handler('eascompliance_error_handler');
-
+        
 		if ( !eascompliance_order_status_paid($status_to) ) {
 			return;
 		}
@@ -7068,8 +6863,6 @@ function eascompliance_woocommerce_order_status_changed2($order_id, $status_from
     } catch (Exception $ex) {
         eascompliance_log('error', $ex);
         $order->add_order_note(sprintf(__('Order %s payment notification failed: ', 'eas-eu-compliance'), $order->get_order_number()). $ex->getMessage());
-    } finally {
-        restore_error_handler();
     }
 
 }
@@ -7089,8 +6882,7 @@ function eascompliance_woocommerce_order_status_changed3($order_id, $status_from
     eascompliance_log('entry', 'action ' . __FUNCTION__ . '()');
 
     try {
-        set_error_handler('eascompliance_error_handler');
-
+        
         if (!('cancelled' === $status_to)) {
             return;
         }
@@ -7147,8 +6939,6 @@ function eascompliance_woocommerce_order_status_changed3($order_id, $status_from
         eascompliance_log('info', eascompliance_format("Order $order_id Cancelled notification successful", array('$order_id' => $order->get_order_number())));
     } catch (Exception $ex) {
         eascompliance_log('error', $ex);
-    } finally {
-        restore_error_handler();
     }
 
 }
@@ -7167,8 +6957,7 @@ function eascompliance_woocommerce_order_status_changed4($order_id, $status_from
 	eascompliance_log('entry', 'action ' . __FUNCTION__ . '()');
 
 	try {
-		set_error_handler('eascompliance_error_handler');
-
+		
         // block function execution for same order in this or parallel processes via advisory lock on temporary file
         $lock_fn = get_temp_dir() . 'eascompliance_woocommerce_order_status_changed4_' . $order_id . '.lock';
         $lock_fp = fopen($lock_fn, 'c');
@@ -7333,13 +7122,10 @@ function eascompliance_woocommerce_order_status_changed4($order_id, $status_from
 
         return -1;
 	} finally {
-
         // releasing lock and removing lock file
         if (! (flock($lock_fp, LOCK_UN) && fclose($lock_fp) && unlink($lock_fn)) ) {
             eascompliance_log('error', 'failed to remove lock file $l' , ['l'=>$lock_fn] );
         }
-
-		restore_error_handler();
 	}
 
 }
@@ -7357,8 +7143,7 @@ function eascompliance_get_post_sale_without_lc_job_status($order_id, $job_id, $
 	eascompliance_log('entry', 'action ' . __FUNCTION__ . '()');
 
 	try {
-		set_error_handler('eascompliance_error_handler');
-
+		
         $order = wc_get_order($order_id);
         $order_num = $order->get_order_number();
 		$order_sent_json = $order->get_meta('_easproj_create_post_sale_without_lc_orders_json');
@@ -7499,8 +7284,6 @@ function eascompliance_get_post_sale_without_lc_job_status($order_id, $job_id, $
 	} catch (Exception $ex) {
 		eascompliance_log('error', $ex);
 		eascompliance_log('error', 'Order $order_id job $job_id payment processing by EAS solution failed due to above exception', array('$job_id' =>$job_id, '$order_id'=>$order->get_order_number()));
-	} finally {
-		restore_error_handler();
 	}
 }
 
@@ -7520,8 +7303,7 @@ function eascompliance_woocommerce_create_refund($refund, $args)
     $order = wc_get_order($order_id);
 
     try {
-        set_error_handler('eascompliance_error_handler');
-
+        
         // Ignore orders without EAS token (STANDARD_CHECKOUT or orders nor related to EAS) //.
         $confirmation_token = $order->get_meta('_easproj_token');
         if ('' === $confirmation_token) {
@@ -7795,8 +7577,6 @@ function eascompliance_woocommerce_create_refund($refund, $args)
     } catch (Throwable $ex) {
         eascompliance_log('error', $ex);
         $order->add_order_note(__('Refund create failed: ', 'eas-eu-compliance') . $ex->getMessage());
-    } finally {
-        restore_error_handler();
     }
 
 }
@@ -7818,8 +7598,7 @@ function eascompliance_woocommerce_order_refunded($order_id, $refund_id)
     $refund = wc_get_order($refund_id);
 
     try {
-        set_error_handler('eascompliance_error_handler');
-
+        
         // Ignore orders without EAS token
         $confirmation_token = $order->get_meta('_easproj_token');
         if ('' === $confirmation_token) {
@@ -7909,8 +7688,6 @@ function eascompliance_woocommerce_order_refunded($order_id, $refund_id)
     } catch (Exception $ex) {
         eascompliance_log('error', $ex);
         $order->add_order_note(__('Refund confirm failed: ', 'eas-eu-compliance') . $ex->getMessage());
-    } finally {
-        restore_error_handler();
     }
 
 }
@@ -7929,7 +7706,7 @@ function eascompliance_woocommerce_order_item_add_action_buttons($order)
     // button to log EAS order information
     ?>
     <button type="button"
-            class="button button-primary eascompliance-orderdata"><?php esc_html_e('Log EAS order data', 'woocommerce'); ?></button>
+            class="button button-primary eascompliance-orderdata"><?php esc_html_e('Log EAS order data', 'eas-eu-compliance'); ?></button>
     <?php
 
     // show Calculate button for supported countries only
@@ -7942,7 +7719,7 @@ function eascompliance_woocommerce_order_item_add_action_buttons($order)
     ) {
         ?>
         <button type="button"
-                class="button button-primary eascompliance-recalculate"><?php esc_html_e('Calculate Taxes & Duties EAS', 'woocommerce'); ?></button>
+                class="button button-primary eascompliance-recalculate"><?php esc_html_e('Calculate Taxes & Duties EAS', 'eas-eu-compliance'); ?></button>
         <?php
     }
 
@@ -7950,7 +7727,7 @@ function eascompliance_woocommerce_order_item_add_action_buttons($order)
     if (eascompliance_order_status_paid($order->get_status()) && get_option('easproj_standard_mode') === 'yes' && eascompliance_supported_country($shipping_country, $shipping_postcode)) {
         ?>
         <button type="button"
-                class="button button-primary eascompliance-reexport-order"><?php esc_html_e('Re-Export to EAS', 'woocommerce'); ?></button>
+                class="button button-primary eascompliance-reexport-order"><?php esc_html_e('Re-Export to EAS', 'eas-eu-compliance'); ?></button>
         <?php
     }
 }
@@ -8014,8 +7791,7 @@ function eascompliance_woocommerce_tax_rate_deleted($tax_rate_id)
     eascompliance_log('entry', 'action ' . __FUNCTION__ . '()');
 
     try {
-		set_error_handler('eascompliance_error_handler');
-
+		
         // same conditions apply for inserting tax rate when saving settings
 		if (get_option('easproj_standard_mode') === 'yes') {
 			if (get_option('easproj_process_imported_orders') === 'yes') {
@@ -8028,8 +7804,6 @@ function eascompliance_woocommerce_tax_rate_deleted($tax_rate_id)
 
 	} catch (Exception $ex) {
 		eascompliance_log('error', $ex);
-	} finally {
-		restore_error_handler();
 	}
 }
 
@@ -8045,8 +7819,7 @@ function eascompliance_tax_rate_insert()
     eascompliance_log('entry', 'action ' . __FUNCTION__ . '()');
 
     try {
-		set_error_handler('eascompliance_error_handler');
-
+		
         global $wpdb;
 
 		$tax_rates = $wpdb->get_results($wpdb->prepare("SELECT tax_rate_id FROM {$wpdb->prefix}woocommerce_tax_rates WHERE tax_rate_name = %s", EASCOMPLIANCE_TAX_RATE_NAME), ARRAY_A);
@@ -8072,8 +7845,6 @@ function eascompliance_tax_rate_insert()
 	} catch (Exception $ex) {
 		eascompliance_log('error', $ex);
         throw $ex;
-	} finally {
-		restore_error_handler();
 	}
 }
 
@@ -8296,7 +8067,7 @@ function eascompliance_settings()
 
 
 
-    $countries_outside_eu = array_diff_key(WORLD_COUNTRIES, EUROPEAN_COUNTRIES);
+    $countries_outside_eu = array_diff_key(EASCOMPLIANCE_WORLD_COUNTRIES, EASCOMPLIANCE_EUROPEAN_COUNTRIES);
 
     return array(
         'section_general' => array(
@@ -8719,8 +8490,7 @@ function eascompliance_woocommerce_settings_start()
     eascompliance_log('entry', 'filter ' . __FUNCTION__ . '()');
 
     try {
-        set_error_handler('eascompliance_error_handler');
-
+        
         // if new shipping method found, display admin notification to update settings //.
         $shipping_methods_latest = array_keys(WC_Shipping::instance()->get_shipping_methods());
         $shipping_methods_saved = woocommerce_settings_get_option('easproj_shipping_methods_latest');
@@ -8746,8 +8516,6 @@ function eascompliance_woocommerce_settings_start()
     } catch (Exception $ex) {
         eascompliance_log('error', $ex);
         throw $ex;
-    } finally {
-        restore_error_handler();
     }
 }
 
@@ -8764,8 +8532,7 @@ function eascompliance_woocommerce_settings_tabs_array($settings_tabs)
     eascompliance_log('entry', 'filter ' . __FUNCTION__ . '()');
 
     try {
-        set_error_handler('eascompliance_error_handler');
-
+        
         global $current_tab;
         if ($current_tab === 'settings_tab_compliance' || $current_tab === 'settings_tab_merchant' || $current_tab === 'settings_tab_logs' || $current_tab == 'settings_tab_connection_status') {
             return array('settings_tab_compliance' => EASCOMPLIANCE_PLUGIN_NAME, 'settings_tab_merchant' => __('EAS MPM', 'eas-eu-compliance'), 'settings_tab_logs' => __('EAS Logs', 'eas-eu-compliance'), 'settings_tab_connection_status' => __('Connection status', 'eas-eu-compliance'));
@@ -8783,8 +8550,6 @@ function eascompliance_woocommerce_settings_tabs_array($settings_tabs)
     } catch (Exception $ex) {
         eascompliance_log('error', $ex);
         throw $ex;
-    } finally {
-        restore_error_handler();
     }
 }
 
@@ -8802,8 +8567,7 @@ function eascompliance_woocommerce_settings_tabs_settings_tab_compliance()
     eascompliance_log('entry', 'action ' . __FUNCTION__ . '()');
 
     try {
-        set_error_handler('eascompliance_error_handler');
-
+        
 		$version = get_plugin_data(__FILE__, false, false)['Version'];
 
         ?>
@@ -8822,8 +8586,6 @@ function eascompliance_woocommerce_settings_tabs_settings_tab_compliance()
     } catch (Exception $ex) {
         eascompliance_log('error', $ex);
         throw $ex;
-    } finally {
-        restore_error_handler();
     }
 }
 
@@ -8858,8 +8620,7 @@ function eascompliance_woocommerce_settings_tabs_settings_tab_merchant()
     $status_message = 'MPM connection';
 
     try {
-        set_error_handler('eascompliance_error_handler');
-
+        
         global $wpdb;
 
         $key_descr = 'EAS MPM Key';
@@ -8982,8 +8743,6 @@ function eascompliance_woocommerce_settings_tabs_settings_tab_merchant()
     } catch (Exception $ex) {
         eascompliance_log('error', $ex);
         $status_message = $ex->getMessage();
-    } finally {
-        restore_error_handler();
     }
 
     $conn_id = get_option('eascompliance_merchant_module_connection_id', '');
@@ -9000,8 +8759,8 @@ function eascompliance_woocommerce_settings_tabs_settings_tab_merchant()
         ?>
         <div>
             <?php echo empty($conn_id) ?
-                'MPM connection id not present' :
-                "Please use connection id $conn_id at <a href='https://mpm.easproject.com/'>MPM</a> to establish connection" ;
+                __('MPM connection id not present', 'eas-eu-compliance') :
+                sprintf(__("Please use connection id %s at <a href='https://mpm.easproject.com/'>MPM</a> to establish connection", 'eas-eu-compliance'), $conn_id) ;
             ?>
         </div>
         <div><?php echo htmlspecialchars($status_message); ?></div>
@@ -9021,13 +8780,10 @@ function eascompliance_woocommerce_settings_tabs_settings_tab_logs()
     eascompliance_log('entry', 'action ' . __FUNCTION__ . '()');
 
     try {
-        set_error_handler('eascompliance_error_handler');
-        eascompliance_settings_logs_tab();
+                eascompliance_settings_logs_tab();
     } catch (Exception $ex) {
         eascompliance_log('error', $ex);
         throw $ex;
-    } finally {
-        restore_error_handler();
     }
 }
 
@@ -9040,8 +8796,7 @@ function eascompliance_woocommerce_settings_tab_settings_tab_connection_status()
     eascompliance_log('entry', 'action ' . __FUNCTION__ . '()');
 
     try {
-        set_error_handler('eascompliance_error_handler');
-
+        
         $auth_token = eascompliance_get_oauth_token();
 
         $options = array(
@@ -9104,10 +8859,8 @@ function eascompliance_woocommerce_settings_tab_settings_tab_connection_status()
         eascompliance_log('error', $ex);
         printf('<h2>%s</h2><div id="error">%s</div>'
                 , __('Connection status', 'eas-eu-compliance')
-                , esc_html__($ex->getMessage(), 'eas-eu-compliance')
+                , esc_html($ex->getMessage())
         );
-    } finally {
-        restore_error_handler();
     }
 }
 
@@ -9123,8 +8876,7 @@ function eascompliance_woocommerce_update_options_settings_tab_compliance()
     eascompliance_log('entry', 'action ' . __FUNCTION__ . '()');
 
     try {
-        set_error_handler('eascompliance_error_handler');
-
+        
         woocommerce_update_options(eascompliance_settings());
         // taxes must be enabled to see taxes at order //.
         update_option('woocommerce_calc_taxes', 'yes');
@@ -9240,7 +8992,7 @@ function eascompliance_woocommerce_update_options_settings_tab_compliance()
                     )
                 )
             );
-            $countries = WORLD_COUNTRIES;
+            $countries = EASCOMPLIANCE_WORLD_COUNTRIES;
             foreach ($countries as $country_code => $country) {
                 $taxonomy = wc_attribute_taxonomy_name($slug);
                 wp_insert_term(
@@ -9286,7 +9038,7 @@ function eascompliance_woocommerce_update_options_settings_tab_compliance()
                     )
                 )
             );
-            $countries = WORLD_COUNTRIES;
+            $countries = EASCOMPLIANCE_WORLD_COUNTRIES;
             foreach ($countries as $country_code => $country) {
                 $taxonomy = wc_attribute_taxonomy_name($slug);
                 wp_insert_term(
@@ -9332,7 +9084,7 @@ function eascompliance_woocommerce_update_options_settings_tab_compliance()
                     )
                 )
             );
-            $countries = WORLD_COUNTRIES;
+            $countries = EASCOMPLIANCE_WORLD_COUNTRIES;
             foreach ($countries as $country_code => $country) {
                 $taxonomy = wc_attribute_taxonomy_name($slug);
                 wp_insert_term(
@@ -9514,8 +9266,6 @@ function eascompliance_woocommerce_update_options_settings_tab_compliance()
     } catch (Exception $ex) {
         eascompliance_log('error', $ex);
         WC_Admin_Settings::add_error($ex->getMessage());
-    } finally {
-        restore_error_handler();
     }
 }
 
@@ -9529,8 +9279,7 @@ function eascompliance_woocommerce_sections_settings_tab_compliance() {
     eascompliance_log('entry', 'action ' . __FUNCTION__ . '()');
 
     try {
-        set_error_handler('eascompliance_error_handler');
-
+        
         // If store currency not present in EU CB exchange rates then disable IOSS threshold setting and warn admin
         if ('yes' === get_option('easproj_standard_mode') && 'yes' === get_option('easproj_standard_mode_ioss_threshold')) {
             $currency = get_woocommerce_currency();
@@ -9548,8 +9297,6 @@ function eascompliance_woocommerce_sections_settings_tab_compliance() {
     } catch (Exception $ex) {
         eascompliance_log('error', $ex);
         WC_Admin_Settings::add_error($ex->getMessage());
-    } finally {
-        restore_error_handler();
     }
 }
 
@@ -9843,7 +9590,7 @@ function eascompliance_woocommerce_register_shop_order_post_statuses($order_stat
         'show_in_admin_all_list'    => false,
         'show_in_admin_status_list' => true,
         /* translators: %s: number of orders */
-        'label_count'               => _n_noop( 'VAT Scheme <span class="count">(%s)</span>', 'VAT Scheme <span class="count">(%s)</span>', 'woocommerce' ),
+        'label_count'               => _n_noop( 'VAT Scheme <span class="count">(%s)</span>', 'VAT Scheme <span class="count">(%s)</span>', 'eas-eu-compliance' ),
     );
 
     return $order_statuses;
@@ -9875,8 +9622,7 @@ function eascompliance_bulk_update($request)
 	global $wpdb;
 
 	try {
-		set_error_handler('eascompliance_error_handler');
-
+		
         //Get HTTP request headers
          foreach($_SERVER as $key=>$value) {
                 if (substr($key,0,5)=="HTTP_") {
@@ -10023,8 +9769,6 @@ function eascompliance_bulk_update($request)
 	} catch (Exception $ex) {
 		eascompliance_log('error', $ex);
 		return new WP_Error('error', $ex->getMessage());
-	} finally {
-		restore_error_handler();
 	}
 }
 
@@ -10044,8 +9788,7 @@ function eascompliance_woocommerce_get_B2B_info($order)
     }
 
     try {
-        set_error_handler('eascompliance_error_handler');
-
+        
         $auth_token = eascompliance_get_oauth_token();
         $confirmation_token = $order->get_meta('_easproj_token');
         // JWT token is not present during STANDARD_CHECKOUT //.
@@ -10096,8 +9839,6 @@ function eascompliance_woocommerce_get_B2B_info($order)
     } catch (Exception $ex) {
         eascompliance_log('error', $ex);
         $order->add_order_note(__('Order status change notification failed: ', 'eas-eu-compliance') . $ex->getMessage());
-    } finally {
-        restore_error_handler();
     }
 }
 
@@ -10176,6 +9917,4 @@ function eascompliance_woocommerce_get_company_info($post)
         'vat_validated' => $vatValidated,
     ];
 }
-
-restore_error_handler();
 

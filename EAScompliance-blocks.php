@@ -22,8 +22,7 @@ class EascomplianceCheckoutIntegration implements IntegrationInterface
     public function initialize()
     {
         try {
-            set_error_handler('eascompliance_error_handler');
-
+            
             if (!wp_register_script(
                 'eascompliance-blocks',
                 plugins_url('/assets/js/EAScompliance-blocks.js', __FILE__),
@@ -78,8 +77,6 @@ class EascomplianceCheckoutIntegration implements IntegrationInterface
         } catch (Exception $ex) {
             eascompliance_log('error', $ex);
             throw $ex;
-        } finally {
-            restore_error_handler();
         }
     }
 
@@ -123,8 +120,7 @@ class EascomplianceCartIntegration implements IntegrationInterface
     public function initialize()
     {
         try {
-            set_error_handler('eascompliance_error_handler');
-
+            
             if (!wp_register_script(
                 'eascompliance-calculate-taxes-cart',
                 plugins_url("/assets/blocks/eascompliance-calculate-taxes/cart.js", __FILE__),
@@ -138,8 +134,6 @@ class EascomplianceCartIntegration implements IntegrationInterface
         } catch (Exception $ex) {
             eascompliance_log('error', $ex);
             throw $ex;
-        } finally {
-            restore_error_handler();
         }
     }
 
@@ -183,8 +177,7 @@ class EascomplianceMiniCartIntegration implements IntegrationInterface
     public function initialize()
     {
         try {
-            set_error_handler('eascompliance_error_handler');
-
+            
             if(!wp_register_script(
                 'eascompliance-calculate-taxes-minicart',
                 plugins_url("/assets/blocks/eascompliance-calculate-taxes/minicart.js", __FILE__),
@@ -198,8 +191,6 @@ class EascomplianceMiniCartIntegration implements IntegrationInterface
         } catch (Exception $ex) {
             eascompliance_log('error', $ex);
             throw $ex;
-        } finally {
-            restore_error_handler();
         }
     }
 
@@ -277,8 +268,7 @@ function eascompliance_woocommerce_store_api_checkout_update_order_from_request(
     eascompliance_log('entry', 'filter ' . __FUNCTION__ . '()');
 
     try {
-        set_error_handler('eascompliance_error_handler');
-
+        
         // mock checkout data for use in eascompliance_make_eas_api_request_json()
         $_POST['shipping_country'] = $request['shipping_address']['country'];
         $_POST['shipping_state'] = '';
@@ -317,8 +307,6 @@ function eascompliance_woocommerce_store_api_checkout_update_order_from_request(
     } catch (Exception $ex) {
         eascompliance_log('error', $ex);
         throw $ex;
-    } finally {
-        restore_error_handler();
     }
 }
 
@@ -438,8 +426,7 @@ function eascompliance_blocks_woocommerce_cart_tax_totals($tax_totals, $cart) {
     eascompliance_log('entry', 'filter ' . __FUNCTION__ . '()');
 
     try {
-        set_error_handler('eascompliance_error_handler');
-
+        
         if (!eascompliance_is_blocks_checkout()) {
             return $tax_totals;
         }
@@ -472,8 +459,6 @@ function eascompliance_blocks_woocommerce_cart_tax_totals($tax_totals, $cart) {
     } catch (Exception $ex) {
         eascompliance_log('error', $ex);
         throw $ex;
-    } finally {
-        restore_error_handler();
     }
 }
 
@@ -484,8 +469,7 @@ function eascompliance_blocks_woocommerce_cart_contents_changed($cart_contents)
     eascompliance_log('entry', 'filter ' . __FUNCTION__ . '()');
 
     try {
-        set_error_handler('eascompliance_error_handler');
-
+        
         if (empty($cart_contents)) {
             return $cart_contents;
         }
@@ -560,8 +544,6 @@ function eascompliance_blocks_woocommerce_cart_contents_changed($cart_contents)
     } catch (Exception $ex) {
         eascompliance_log('error', $ex);
         throw $ex;
-    } finally {
-        restore_error_handler();
     }
 }
 
@@ -576,8 +558,7 @@ woocommerce_store_api_register_update_callback(
 function eascompliance_woocommerce_store_api_register_update_callback($data) {
     eascompliance_log('entry', 'action ' . __FUNCTION__ . '()');
     try {
-        set_error_handler('eascompliance_error_handler');
-
+        
 //        $cart = WC()->cart;
 //        foreach ( $cart->get_cart() as $cart_item_key => $cart_item ) {
 //            $cart_item['data']->set_price( $cart_item['data']->get_price() * 0.5);
@@ -597,7 +578,5 @@ function eascompliance_woocommerce_store_api_register_update_callback($data) {
     } catch (Throwable $ex) {
         eascompliance_log('error', $ex);
         throw $ex;
-    } finally {
-        restore_error_handler();
     }
 }
