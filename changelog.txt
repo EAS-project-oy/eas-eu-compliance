@@ -1,5 +1,11 @@
 == Changelog ==
 
+29-12-2026  - version 1.8.27
+
+* Plugin installation: Added dependencies and fixed issue with activation flow.
+* Translations updated.
+* Fixed WordPress Plugins Team findings.
+
 17-12-2026 - version 1.8.25
 
 * Coupons Support: Enhanced compatibility and handling for WooCommerce coupons.

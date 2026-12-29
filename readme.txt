@@ -160,6 +160,12 @@ EAS project providing service for assistance installation.
 3. No worries about OSS or IOSS reporting to authorities, everything is done by us. 
 
 == Changelog ==
+= 1.8.27 =
+
+* Plugin installation: Added dependencies and fixed issue with activation flow.
+* Translations updated.
+* Fixed WordPress Plugins Team findings. 
+
 = 1.8.25 =
 * Coupons Support: Enhanced compatibility and handling for WooCommerce coupons.
 * Admin Order Controls: Improved calculation accuracy by ensuring VAT applied by the WooCommerce tax engine are properly feflected in the final calculation.
