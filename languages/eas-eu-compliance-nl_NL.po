@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: eascompliance\n"
 "POT-Creation-Date: 2026-12-28 20:52+0200\n"
-"PO-Revision-Date: \n"
+"PO-Revision-Date: 2026-12-29 10:14+0200\n"
 "Last-Translator: \n"
 "Language-Team: info@easproject.com\n"
 "Language: nl_NL\n"
@@ -12,9 +12,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-KeywordsList: "
-"__;_e;_ex:1,2c;_n:1,2;_n_noop:1,2;_nx:1,2,4c;_nx_noop:1,2,3c;_x:1,2c;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;EAS_TR\n"
+"__;_e;_ex:1,2c;_n:1,2;n_noop:1,2;nx:1,2,4c;nx_noop:1,2,3c;x:1,2c;esc_attr;esc_attr_e;esc_attr_x:1,2c;esc_html;esc_html_e;esc_html_x:1,2c;EAS_TR\n"
 "X-Poedit-SourceCharset: UTF-8\n"
-"X-Generator: Poedit 3.10\n"
+"X-Generator: Poedit 3.9\n"
 "X-Poedit-SearchPath-0: ./EAScompliance.php\n"
 
 #: EAScompliance.php:136
@@ -30,6 +30,8 @@ msgid ""
 "Sorry, we don't support sales over 150€. Please remove some items from the "
 "cart to place the order."
 msgstr ""
+"Sorry, we ondersteunen geen verkopen boven de € 150. Verwijder enkele "
+"artikelen uit de winkelwagen om de bestelling te plaatsen."
 
 #: EAScompliance.php:460
 #, php-format
@@ -37,6 +39,8 @@ msgid ""
 "Plugin '%s' deactivated. Sorry we don’t support your WooCommerce version %s. "
 "Please upgrade WooCommerce to latest version."
 msgstr ""
+"Plug-in '%s' gedeactiveerd. Sorry, we ondersteunen uw WooCommerce-versie %s "
+"niet. Werk WooCommerce bij naar de nieuwste versie."
 
 #: EAScompliance.php:1072 EAScompliance.php:1548
 msgid "Please calculate taxes and duties to proceed with order payment"
@@ -50,37 +54,36 @@ msgstr "Belasting & Invoerrechten"
 
 #: EAScompliance.php:1523 EAScompliance.php:2021 EAScompliance.php:8635
 msgid "Calculate Taxes and Duties"
-msgstr "Bereken Belasting en Invoerrechten"
+msgstr "Bereken belasting en invoerrechten"
 
 #: EAScompliance.php:1529
 msgid ""
 "Please check for required billing details. All fields marked as required "
 "should be filled."
 msgstr ""
-"Controleer de vereiste factuurgegevens Alle velden die als verplicht zijn "
-"gemarkeerd moeten worden ingevuld."
+"Controleer de vereiste factuurgegevens. Alle velden die als verplicht zijn "
+"gemarkeerd, moeten worden ingevuld."
 
 #: EAScompliance.php:1530
 msgid ""
 "Please check for required shipping details. All fields marked as required "
 "should be filled."
 msgstr ""
-"Controleer de vereiste verzendingsdetails. Alle velden die als verplicht "
-"zijn gemarkeerd moeten worden ingevuld."
+"Controleer de vereiste verzendgegevens. Alle velden die als verplicht zijn "
+"gemarkeerd, moeten worden ingevuld."
 
 #: EAScompliance.php:1531
 msgid "Calculating taxes and duties ..."
-msgstr "Berekening van belasting en invoerrechten."
+msgstr "Belasting en invoerrechten worden berekend..."
 
 #: EAScompliance.php:1532
 msgid "Customs taxes and duties added..."
-msgstr "Invoerrechten en invoerheffingen zijn toegevoegd."
+msgstr "Invoerrechten en invoerheffingen zijn toegevoegd..."
 
 #: EAScompliance.php:1533
 msgid "Waiting for Customs Duties Calculation and confirmation details"
 msgstr ""
-"Wachtend op de berekening van de Invoerrechten en de bevestiging van de "
-"details"
+"Wachten op de berekening van de invoerrechten en de bevestigingsgegevens"
 
 #: EAScompliance.php:1534
 msgid "confirmation"
@@ -88,15 +91,15 @@ msgstr "bevestiging"
 
 #: EAScompliance.php:1535
 msgid "Sorry, didn't work, please try again"
-msgstr "Sorry, het lukte niet, probeer het nog eens"
+msgstr "Sorry, dat lukte niet, probeer het opnieuw"
 
 #: EAScompliance.php:1536
 msgid "Recalculate Taxes and Duties"
-msgstr "Bereken Belasting en Invoerrechten opnieuw"
+msgstr "Belasting en invoerrechten opnieuw berekenen"
 
 #: EAScompliance.php:1537
 msgid "Standard Checkout"
-msgstr "Standaard Checkout"
+msgstr "Standaard afrekenen"
 
 #: EAScompliance.php:1538
 msgid "reload"
@@ -104,138 +107,130 @@ msgstr "herlaad"
 
 #: EAScompliance.php:1539
 msgid "Security check, please reload page. "
-msgstr "Beveiligingscontrole, herlaad pagina. "
+msgstr "Beveiligingscontrole, herlaad de pagina. "
 
 #: EAScompliance.php:1541
 msgid "VAT validation successful"
-msgstr ""
+msgstr "Btw-validatie geslaagd"
 
 #: EAScompliance.php:1542
-msgid "VAT validation failed for $vat in $country"
-msgstr ""
+msgid "VAT validation failed for $vat in$country"
+msgstr "Btw-validatie mislukt voor $vat in$country"
 
 #: EAScompliance.php:1543
 msgid "Validating VAT..."
-msgstr ""
+msgstr "Btw wordt gevalideerd..."
 
 #: EAScompliance.php:1544
 msgid "Company VAT number for EU customers only (optional)"
-msgstr ""
+msgstr "Btw-nummer bedrijf alleen voor EU-klanten (optioneel)"
 
 #: EAScompliance.php:1545
 msgid "Validate"
-msgstr ""
+msgstr "Valideren"
 
 #: EAScompliance.php:1547
-#, fuzzy
-#| msgid "Please calculate taxes and duties to proceed with order payment"
 msgid "Please calculate taxes before placing order"
-msgstr ""
-"Bereken de belastingen en heffingen om door te gaan met de betaling van de "
-"bestelling"
+msgstr "Bereken de belastingen voordat u de bestelling plaatst"
 
 #: EAScompliance.php:1618
-msgid ""
-"This attribute is required for EAScompliance plugin. Please don't delete"
+msgid "This attribute is required for EAScompliance plugin. Please don't delete"
 msgstr ""
+"Dit attribuut is vereist voor de EAScompliance-plug-in. Verwijder dit niet"
 
 #: EAScompliance.php:1671 EAScompliance.php:1731
 msgid "Company VAT number for EU customers only"
-msgstr ""
+msgstr "Btw-nummer bedrijf alleen voor EU-klanten"
 
 #: EAScompliance.php:1679 EAScompliance.php:1739
 msgid "Unable to set required fields"
-msgstr "Kan vereist veld niet instellen"
+msgstr "Kan vereiste velden niet instellen"
 
 #: EAScompliance.php:1841
 msgid ""
 "System was not able to check entered VAT number. You can proceed with order. "
 "You will be contacted for VAT number check."
 msgstr ""
+"Het systeem kon het ingevoerde btw-nummer niet controleren. U kunt doorgaan "
+"met de bestelling. Er wordt contact met u opgenomen voor de controle van het "
+"btw-nummer."
 
 #: EAScompliance.php:2145 EAScompliance.php:2160
 msgid ""
 "EU tax calculation service temporary unavailable. Please try to place an "
 "order later."
 msgstr ""
-"De berekening van EU belasting is tijdelijk onbeschikbaar. Probeer later een "
-"bestelling te plaatsen."
+"De berekening van EU-belasting is tijdelijk niet beschikbaar. Probeer later "
+"een bestelling te plaatsen."
 
 #: EAScompliance.php:2152
 msgid ""
 "Invalid Credentials provided. Please check EAS client ID and EAS client "
 "secret."
 msgstr ""
-"Ongeldige Inloggegevens verstrekt. Controleer EAS klant-ID en EAS client "
+"Ongeldige inloggegevens verstrekt. Controleer de EAS client-ID en EAS client "
 "secret."
 
 #: EAScompliance.php:2157
-#, fuzzy
-#| msgid ""
-#| "Invalid Credentials provided. Please check EAS client ID and EAS client "
-#| "secret."
 msgid ""
 "Invalid Client credentials provided. Please check EAS client ID and EAS "
 "client secret."
 msgstr ""
-"Ongeldige Inloggegevens verstrekt. Controleer EAS klant-ID en EAS client "
-"secret."
+"Ongeldige client-inloggegevens verstrekt. Controleer de EAS client-ID en EAS "
+"client secret."
 
 #: EAScompliance.php:2347
-#, fuzzy, php-format
-#| msgid ""
-#| "We can’t proceed landed cost calculation because required delivery "
-#| "address field '$field_name' is disabled. Please contact support to fix "
-#| "the issue."
+#, php-format
 msgid ""
 "We can’t proceed landed cost calculation because required delivery address "
 "field '%s' is disabled. Please contact support to fix the issue."
 msgstr ""
-"We kunnen de berekening van de logistieke kosten niet voortzetten omdat het "
-"verplichte veld '$field_name' voor het afleveradres is uitgeschakeld. Neem "
-"contact op met de ondersteuning om het probleem op te lossen."
+"We kunnen de berekening van de landed cost niet voortzetten omdat het "
+"verplichte afleveradresveld '%s' is uitgeschakeld. Neem contact op met de "
+"ondersteuning om het probleem op te lossen."
 
 #: EAScompliance.php:2350
-#, fuzzy, php-format
-#| msgid ""
-#| "We can’t proceed landed cost calculation because required delivery "
-#| "address field '$field_name' is empty."
+#, php-format
 msgid ""
 "We can’t proceed landed cost calculation because required delivery address "
 "field '%s' is empty."
 msgstr ""
-"We kunnen de berekening van de logistieke kosten niet voortzetten omdat het "
-"veld '$field_name' voor het vereiste afleveradres leeg is."
+"We kunnen de berekening van de landed cost niet voortzetten omdat het "
+"verplichte afleveradresveld '%s' leeg is."
 
 #: EAScompliance.php:2809 EAScompliance.php:3083
-#, fuzzy, php-format
-#| msgid "Field $fields is required, please enter $fields and try again."
+#, php-format
 msgid "Field %s is required, please enter %s and try again."
-msgstr "Veld $fields is verplicht, voer $fields in en probeer het opnieuw."
+msgstr "Veld %s is verplicht, voer %s in en probeer het opnieuw."
 
 #: EAScompliance.php:2811 EAScompliance.php:3085
-#, fuzzy, php-format
-#| msgid ""
-#| "Fields [$fields] are required, please enter [$fields], and try again."
+#, php-format
 msgid "Fields [%s] are required, please enter [%s], and try again."
-msgstr ""
-"Velden [$fields] zijn verplicht, voer [$fields] in en probeer het opnieuw."
+msgstr "Velden [%s] zijn verplicht, voer [%s] in en probeer het opnieuw."
 
 #: EAScompliance.php:3265
 msgid ""
-"Please provide company VAT number. If your company is not registered for "
-"VAT, please enter any number and press \"...try again\" 3 times.  Do not "
-"leave the VAT field empty for B2B sales. Note that VAT validation field may "
-"be visible in the \"Shipping address\" section."
+"Please provide company VAT number. If your company is not registered for VAT, "
+"please enter any number and press \"...try again\" 3 times.  Do not leave the "
+"VAT field empty for B2B sales. Note that VAT validation field may be visible "
+"in the \"Shipping address\" section."
 msgstr ""
+"Geef het btw-nummer van het bedrijf op. Als uw bedrijf niet btw-geregistreerd "
+"is, voer dan een willekeurig nummer in en druk 3 keer op \"...try again\". "
+"Laat het btw-veld niet leeg voor B2B-verkopen. Houd er rekening mee dat het "
+"btw-validatieveld zichtbaar kan zijn in de sectie \"Verzendadres\"."
 
 #: EAScompliance.php:3268
 msgid ""
-"Please provide company VAT number. If your company is not registered for "
-"VAT, please remove Company field above. Do not leave the VAT field empty for "
-"B2B sales. Note that VAT validation field may be visible in the \"Shipping "
+"Please provide company VAT number. If your company is not registered for VAT, "
+"please remove Company field above. Do not leave the VAT field empty for B2B "
+"sales. Note that VAT validation field may be visible in the \"Shipping "
 "address\" section."
 msgstr ""
+"Geef het btw-nummer van het bedrijf op. Als uw bedrijf niet btw-geregistreerd "
+"is, verwijder dan het veld Bedrijf hierboven. Laat het btw-veld niet leeg "
+"voor B2B-verkopen. Houd er rekening mee dat het btw-validatieveld zichtbaar "
+"kan zijn in de sectie \"Verzendadres\"."
 
 #: EAScompliance.php:3294
 msgid ""
@@ -243,6 +238,9 @@ msgid ""
 "registered in the country the order is being delivered to. If this isn`t a "
 "business order, please clear the Company field above to continue."
 msgstr ""
+"Het ingevoerde btw-nummer is niet geldig in het land van bestemming. Het moet "
+"geregistreerd zijn in het land waar de bestelling wordt bezorgd. Als dit geen "
+"zakelijke bestelling is, wis dan het veld Bedrijf hierboven om door te gaan."
 
 #: EAScompliance.php:3302
 msgid ""
@@ -250,62 +248,62 @@ msgid ""
 "registered in the country the order is being delivered to. If this isn`t a "
 "business order, please clear the Company field above to continue."
 msgstr ""
+"Het opgegeven btw-nummer is niet geldig in het land van bestemming. Het moet "
+"geregistreerd zijn in het land waar de bestelling wordt bezorgd. Als dit geen "
+"zakelijke bestelling is, wis dan het veld Bedrijf hierboven om door te gaan."
 
 #: EAScompliance.php:3388
 msgid "Sorry, duplicate item Ids found for these items: "
-msgstr ""
+msgstr "Sorry, dubbele artikel-ID's gevonden voor deze artikelen: "
 
 #: EAScompliance.php:3389
-msgid ""
-"Please correct the item Ids to be unique within the order and try again."
+msgid "Please correct the item Ids to be unique within the order and try again."
 msgstr ""
+"Corrigeer de artikel-ID's zodat ze uniek zijn binnen de bestelling en probeer "
+"het opnieuw."
 
 #: EAScompliance.php:4488
 msgid ""
 "Landed cost calculation can’t be processed until Delivery Name and address "
 "provided"
 msgstr ""
-"De berekening van de invoerkosten kunnen niet verwerkt worden totdat de "
-"Naam- en adres voor de Verzending niet zijn opgegeven"
+"De berekening van de invoerkosten kan niet worden verwerkt totdat de naam en "
+"het adres voor de bezorging zijn opgegeven"
 
 #: EAScompliance.php:4492
 msgid "Order shipping country must be in EU"
-msgstr ""
-"De verzending van het product naar het land van bestemming moet binnen de EU "
-"zijn"
+msgstr "Het verzendland van de bestelling moet binnen de EU liggen"
 
 #: EAScompliance.php:4572
 #, php-format
 msgid "no payload item found for order item %s"
-msgstr ""
+msgstr "geen payload-item gevonden voor bestelitem %s"
 
 #: EAScompliance.php:4622
 msgid "createpostsaleorder failed"
-msgstr "createpostsaleorder failed"
+msgstr "createpostsaleorder mislukt"
 
 #: EAScompliance.php:4775
 #, php-format
 msgid "Tracking number %s notify successful for order %s"
-msgstr ""
+msgstr "Melding trackingnummer %s geslaagd voor bestelling %s"
 
 #: EAScompliance.php:4781
 #, php-format
 msgid "Tracking number notify failed for order %s"
-msgstr ""
+msgstr "Melding trackingnummer mislukt voor bestelling %s"
 
 #: EAScompliance.php:5611
-#, fuzzy
-#| msgid "Taxes & Duties"
 msgid " & duties"
-msgstr "Belasting & Invoerrechten"
+msgstr " & heffingen"
 
 #: EAScompliance.php:5700
 msgid "incl."
-msgstr ""
+msgstr "incl."
 
 #: EAScompliance.php:5740
 msgid "Incl."
-msgstr ""
+msgstr "Incl."
 
 #: EAScompliance.php:5744
 msgid "Prices are VAT exclusive, you might be obligated to pay VAT on delivery"
@@ -316,8 +314,10 @@ msgstr ""
 #: EAScompliance.php:6311
 msgid ""
 "Customs Duties Missing. We found error in your cart. Please reload page. <a "
-"href=\"./\">reload</a>"
-msgstr "INVOERRECHTEN ONTBREKEN Please reload page <a href=\"./\">reload</a>"
+"href=\"./\">reload"
+msgstr ""
+"Invoerrechten ontbreken. We hebben een fout gevonden in uw winkelwagen. "
+"Herlaad de pagina. <a href=\"./\">herladen"
 
 #: EAScompliance.php:6323 EAScompliance.php:6359 EAScompliance.php:6426
 msgid "PLEASE RE-CALCULATE CUSTOMS DUTIES"
@@ -328,86 +328,91 @@ msgid ""
 "Customer information/delivery address changed. This might influence on the "
 "taxes in your order. Please press button \"Recalculate taxes and duties\""
 msgstr ""
+"Klantgegevens/afleveradres gewijzigd. Dit kan invloed hebben op de "
+"belastingen in uw bestelling. Druk op de knop \"Belasting en invoerrechten "
+"opnieuw berekenen\""
 
 #: EAScompliance.php:6432
 msgid ""
 "Cart contend changed. Taxes should be recalculated. Please press button "
 "\"Recalculate taxes and duties\""
 msgstr ""
+"Inhoud van de winkelwagen gewijzigd. Belastingen moeten opnieuw worden "
+"berekend. Druk op de knop \"Belasting en invoerrechten opnieuw berekenen\""
 
 #: EAScompliance.php:6445
 msgid ""
-"Total order amount unexpectedly changed. Taxes should be recalculated. "
-"Please press button \"Recalculate taxes and duties\""
+"Total order amount unexpectedly changed. Taxes should be recalculated. Please "
+"press button \"Recalculate taxes and duties\""
 msgstr ""
+"Het totale bestelbedrag is onverwacht gewijzigd. Belastingen moeten opnieuw "
+"worden berekend. Druk op de knop \"Belasting en invoerrechten opnieuw "
+"berekenen\""
 
 #: EAScompliance.php:6522
 msgid "number of order_items does not match number of items in cart"
 msgstr "aantal order_items komt niet overeen met aantal items in winkelwagen"
 
 #: EAScompliance.php:6815
-#, fuzzy, php-format
-#| msgid "Notify Order number $order_id successful"
+#, php-format
 msgid "Notify Order number %s successful"
-msgstr "Notificatie Bestellnummer met succes doorgegeven$order_id successful"
+msgstr "Melding bestelnummer %s geslaagd"
 
 #: EAScompliance.php:6826
-#, fuzzy, php-format
-#| msgid "Notify Order number $order_id failed: "
+#, php-format
 msgid "Notify Order number %s failed: "
-msgstr "Notificatie  Bestellnummer mislukt $order_id failed: "
+msgstr "Melding bestelnummer %s mislukt: "
 
 #: EAScompliance.php:6947
 msgid ""
-"Order status changed from $status_from to $status_to .  EAS API payment "
+"Order status changed from $status_from to$status_to .  EAS API payment "
 "notified"
 msgstr ""
-"Status van bestelling verandert van $status_to naar  $status_naar "
-"Notificatie EAS API betaling"
+"Status van bestelling gewijzigd van $status_from naar$status_to. EAS API-"
+"betaling gemeld"
 
 #: EAScompliance.php:6966 EAScompliance.php:10083
 msgid "Order status change notification failed: "
 msgstr "Notificatie verandering status bestelling mislukt: "
 
 #: EAScompliance.php:7037
-#, fuzzy, php-format
-#| msgid "Order $order_id payment notified to EAS"
+#, php-format
 msgid "Order %s payment notified to EAS"
-msgstr "Order $order_id betaling gemeld aan EAS"
+msgstr "Betaling van bestelling %s gemeld aan EAS"
 
 #: EAScompliance.php:7045
 msgid ""
 "EAS EU compliance: Order created. Cannot make shipments as S10 is not "
 "provided. Login to dashboard to create shipments"
 msgstr ""
-"EAS EU-conformiteit: Bestelling aangemaakt. Kan geen verzendingen doen omdat "
-"S10 niet wordt geleverd. Log in op dashboard om zendingen aan te maken"
+"EAS EU-conformiteit: bestelling aangemaakt. Kan geen verzendingen aanmaken "
+"omdat S10 niet is opgegeven. Log in op het dashboard om verzendingen aan te "
+"maken"
 
 #: EAScompliance.php:7055 EAScompliance.php:7317
-#, fuzzy, php-format
-#| msgid "Order status change notification failed: "
+#, php-format
 msgid "Order %s payment notification failed: "
-msgstr "Notificatie verandering status bestelling mislukt: "
+msgstr "Melding van betaling voor bestelling %s mislukt: "
 
 #: EAScompliance.php:7125
 msgid "Order status changed to Canceled. EAS API notified."
-msgstr ""
-"Status van bestelling verandert van $status_to naar  $status_naar "
-"Notificatie EAS API betaling,"
+msgstr "Bestelstatus gewijzigd naar Geannuleerd. EAS API op de hoogte gebracht."
 
 #: EAScompliance.php:7221
 msgid ""
-"Order was processed by EAS solution, but returns should be handled in the "
-"EAS dashboard https:///dashaboard.easproject.com "
+"Order was processed by EAS solution, but returns should be handled in the EAS "
+"dashboard https:///dashaboard.easproject.com "
 msgstr ""
+"Bestelling is verwerkt door de EAS-oplossing, maar retourzendingen moeten "
+"worden afgehandeld in het EAS-dashboard https://dashboard.easproject.com "
 
 #: EAScompliance.php:7767
 msgid ""
 "Refund is cancelled. This order was created by different EM from that is "
 "configured in EAS EU compliance plugin."
 msgstr ""
-"Restitutie is geannuleerd. Deze volgorde is gemaakt door een andere EM dan "
-"die is geconfigureerd in EAS EU compliance plugin."
+"Terugbetaling is geannuleerd. Deze bestelling is aangemaakt door een andere "
+"EM dan die is geconfigureerd in de EAS EU compliance-plug-in."
 
 #: EAScompliance.php:7782
 msgid "Refund create failed: "
@@ -416,39 +421,52 @@ msgstr "Aanmaak terugbetaling mislukt: "
 #: EAScompliance.php:7820
 msgid ""
 "EAS solution reported \"insufficient remaining quantity\". Please create "
-"refund in <a href=\"https://dashboard.easproject.com\">EAS dashboard</a> "
-"manually."
+"refund in <a href=\"https://dashboard.easproject.com\">EAS dashboard manually."
 msgstr ""
+"EAS-oplossing meldde \"onvoldoende resterende hoeveelheid\". Maak de "
+"terugbetaling handmatig aan in het <a href=\"https://"
+"dashboard.easproject.com\">EAS-dashboard."
 
 #: EAScompliance.php:7826
 msgid "EAS solution does not support gift card refunds. No actions required."
 msgstr ""
+"EAS-oplossing ondersteunt geen terugbetalingen voor cadeaukaarten. Geen actie "
+"vereist."
 
 #: EAScompliance.php:7832 EAScompliance.php:7850
 msgid ""
 "EAS solution was not able to process refund. Please create refund in <a "
-"href=\"https://dashboard.easproject.com\">EAS dashboard</a> manually."
+"href=\"https://dashboard.easproject.com\">EAS dashboard manually."
 msgstr ""
+"EAS-oplossing kon de terugbetaling niet verwerken. Maak de terugbetaling "
+"handmatig aan in het <a href=\"https://dashboard.easproject.com\">EAS-"
+"dashboard."
 
 #: EAScompliance.php:7838
 #, php-format
 msgid ""
-"EAS does not support zero quantity refunds. Refund %s was not captured by "
-"EAS solution. Please create refund/discount in <a href=\"https://"
-"dashboard.easproject.com\">EAS dashboard</a> manually."
+"EAS does not support zero quantity refunds. Refund %s was not captured by EAS "
+"solution. Please create refund/discount in <a href=\"https://"
+"dashboard.easproject.com\">EAS dashboard manually."
 msgstr ""
+"EAS ondersteunt geen terugbetalingen met hoeveelheid nul. Terugbetaling %s is "
+"niet vastgelegd door de EAS-oplossing. Maak handmatig een terugbetaling/"
+"korting aan in het <a href=\"https://dashboard.easproject.com\">EAS-dashboard."
 
 #: EAScompliance.php:7844
 msgid ""
 "EAS solution reported \"Refund total cannot be more than order total\". "
 "Please create refund in <a href=\"https://dashboard.easproject.com\">EAS "
-"dashboard</a> manually."
+"dashboard manually."
 msgstr ""
+"EAS-oplossing meldde \"Totaal van terugbetaling mag niet hoger zijn dan "
+"totaal van bestelling\". Maak de terugbetaling handmatig aan in het <a "
+"href=\"https://dashboard.easproject.com\">EAS-dashboard."
 
 #: EAScompliance.php:7888
 #, php-format
 msgid "EAS refund confirm failed with status %s body %s"
-msgstr ""
+msgstr "Bevestiging EAS-terugbetaling mislukt met status %s body %s"
 
 #: EAScompliance.php:7891
 msgid "Refund confirmed to EAS"
@@ -456,19 +474,19 @@ msgstr "Terugbetaling bevestigd aan EAS"
 
 #: EAScompliance.php:7896
 msgid "Refund confirm failed: "
-msgstr "Terugbetaling bevestigen is mislukt: "
+msgstr "Terugbetaling bevestigen mislukt: "
 
 #: EAScompliance.php:7917
 msgid "Log EAS order data"
-msgstr "Log EAS bestellingsgegevens in"
+msgstr "EAS-bestelgegevens loggen"
 
 #: EAScompliance.php:7930
 msgid "Calculate Taxes & Duties EAS"
-msgstr "Bereken EAS Belasting & Invoerechten"
+msgstr "Bereken EAS belasting & invoerrechten"
 
 #: EAScompliance.php:7938
 msgid "Re-Export to EAS"
-msgstr ""
+msgstr "Opnieuw exporteren naar EAS"
 
 #: EAScompliance.php:8254
 msgid "Info"
@@ -476,15 +494,15 @@ msgstr "Info"
 
 #: EAScompliance.php:8255
 msgid "Error"
-msgstr "Error"
+msgstr "Fout"
 
 #: EAScompliance.php:8288
 msgid "General"
-msgstr ""
+msgstr "Algemeen"
 
 #: EAScompliance.php:8292
 msgid "Enable/Disable"
-msgstr "Activeren/deactiveren"
+msgstr "Inschakelen/Uitschakelen"
 
 #: EAScompliance.php:8299
 msgid "Language"
@@ -492,7 +510,7 @@ msgstr "Taal"
 
 #: EAScompliance.php:8301
 msgid "Choose language for user interface of plugin"
-msgstr "Kies de taal voor de user interface of plugin"
+msgstr "Kies de taal voor de gebruikersinterface van de plug-in"
 
 #: EAScompliance.php:8303
 msgid "Default"
@@ -500,7 +518,7 @@ msgstr "Standaard"
 
 #: EAScompliance.php:8305
 msgid "Store Default"
-msgstr "Winkel standaard"
+msgstr "Winkelstandaard"
 
 #: EAScompliance.php:8306
 msgid "English"
@@ -524,59 +542,51 @@ msgstr "Italiano"
 
 #: EAScompliance.php:8311
 msgid "Netherlands"
-msgstr "Dutch"
+msgstr "Nederlands"
 
 #: EAScompliance.php:8312
 msgid "Swedish"
-msgstr "Svensk"
+msgstr "Svenska"
 
 #: EAScompliance.php:8313
 msgid "Czech"
-msgstr "Češka"
+msgstr "Čeština"
 
 #: EAScompliance.php:8319
 msgid "Enable test mode"
-msgstr ""
+msgstr "Testmodus inschakelen"
 
 #: EAScompliance.php:8321
 msgid "Check this option, if you are using test credentials"
-msgstr ""
+msgstr "Vink deze optie aan als u testinloggegevens gebruikt"
 
 #: EAScompliance.php:8327
 msgid "EAS client ID"
-msgstr "EAS klant- ID"
+msgstr "EAS client-ID"
 
 #: EAScompliance.php:8329
-#, fuzzy
-#| msgid "Use the client ID you received from EAS Project"
 msgid ""
 "Use the client ID you received from EAS Project Dashboard <a "
-"class=\"easproj_dashboard_url\"></a>"
+"class=\"easproj_dashboard_url\">"
 msgstr ""
-"Gebruik de klant- ID die u van het EAS Project Dashboard <a href=\"https://"
-"dashboard.easproject.com\">https://dashboard.easproject.com</a> heeft "
-"ontvangen"
+"Gebruik de client-ID die u hebt ontvangen van het EAS Project Dashboard <a "
+"class=\"easproj_dashboard_url\">"
 
 #: EAScompliance.php:8335
 msgid "EAS client secret"
 msgstr "EAS client secret"
 
 #: EAScompliance.php:8337
-#, fuzzy
-#| msgid "Use the client ID you received from EAS Project"
 msgid ""
 "Use the client secret you received from EAS Project Dashboard <a "
-"class=\"easproj_dashboard_url\"></a>"
+"class=\"easproj_dashboard_url\">"
 msgstr ""
-"Gebruik de klant- ID die u van het EAS Project Dashboard <a href=\"https://"
-"dashboard.easproject.com\">https://dashboard.easproject.com</a> heeft "
-"ontvangen"
+"Gebruik de client secret die u hebt ontvangen van het EAS Project Dashboard "
+"<a class=\"easproj_dashboard_url\">"
 
 #: EAScompliance.php:8344
-#, fuzzy
-#| msgid "Standard Checkout"
 msgid "Standard mode"
-msgstr "Standaard Checkout"
+msgstr "Standaardmodus"
 
 #: EAScompliance.php:8346
 msgid ""
@@ -585,155 +595,162 @@ msgid ""
 "you supply goods from within EU territory. VAT will be calculated by "
 "WooCommerce or any third party plugins."
 msgstr ""
+"Dit integratietype is voornamelijk bedoeld voor niet-EU webwinkels die alleen "
+"de speciale IOSS-btw-regeling gebruiken. Gebruik deze optie niet als u "
+"goederen levert vanuit EU-grondgebied. Btw wordt berekend door WooCommerce of "
+"plug-ins van derden."
 
 #: EAScompliance.php:8351
 msgid "IOSS threshold in Standard mode"
-msgstr ""
+msgstr "IOSS-drempel in standaardmodus"
 
 #: EAScompliance.php:8353
 msgid ""
 "Apply 150 EUR IOSS threshold in EAS standard mode. Option is available only "
 "when EAS plugin is in standard mode."
 msgstr ""
+"Pas de IOSS-drempel van 150 EUR toe in de EAS-standaardmodus. Optie is alleen "
+"beschikbaar wanneer de EAS-plug-in in de standaardmodus staat."
 
 #: EAScompliance.php:8359
 msgid "Process imported orders"
-msgstr "Verwerk geimporteerde bestellingen"
+msgstr "Geïmporteerde bestellingen verwerken"
 
 #: EAScompliance.php:8367
 msgid "Prohibit non IOSS sales to EU countries"
-msgstr ""
+msgstr "Niet-IOSS-verkopen naar EU-landen verbieden"
 
 #: EAScompliance.php:8369
 msgid ""
 "This option will prohibit sales for orders over 150€ (intrinsic value - the "
 "cost of merchandise only without VAT and shipping rate)"
 msgstr ""
+"Deze optie verbiedt verkopen voor bestellingen boven € 150 (intrinsieke "
+"waarde - alleen de kosten van de goederen zonder btw en verzendkosten)"
 
 #: EAScompliance.php:8374
 msgid "B2B VAT validation"
-msgstr ""
+msgstr "B2B btw-validatie"
 
 #: EAScompliance.php:8376
 msgid "Add company VAT number validation on the checkout page"
-msgstr ""
+msgstr "Voeg validatie van het btw-nummer toe op de afrekenpagina"
 
 #: EAScompliance.php:8381
 msgid "B2B skip VAT number validation with warning"
-msgstr ""
+msgstr "B2B btw-nummervalidatie overslaan met waarschuwing"
 
 #: EAScompliance.php:8383
 msgid ""
 "The option allows for B2B customer to finalise order even after three "
 "unsuccessful attempts of their VAT number validation."
 msgstr ""
+"Met deze optie kan een B2B-klant de bestelling afronden, zelfs na drie "
+"mislukte pogingen om het btw-nummer te valideren."
 
 #: EAScompliance.php:8388
 msgid "Notification text for the customer will be displayed. "
-msgstr ""
+msgstr "De meldingstekst voor de klant wordt weergegeven. "
 
 #: EAScompliance.php:8390
 msgid ""
 "You can change the text. Notice, text will be saved for default store "
 "language only."
 msgstr ""
+"U kunt de tekst wijzigen. Let op: tekst wordt alleen opgeslagen voor de "
+"standaard winkeltaal."
 
 #: EAScompliance.php:8394
 msgid "Show payment methods"
-msgstr ""
+msgstr "Betaalmethoden weergeven"
 
 #: EAScompliance.php:8396
 msgid "Load payment methods from server before taxes are calculated"
-msgstr ""
+msgstr "Laad betaalmethoden van de server voordat belastingen worden berekend"
 
 #: EAScompliance.php:8401
 msgid "Log levels"
-msgstr "Debug"
+msgstr "Logniveaus"
 
 #: EAScompliance.php:8404
 msgid "Debug messages levels"
-msgstr ""
+msgstr "Niveaus voor foutopsporingsberichten"
 
 #: EAScompliance.php:8411
 msgid "Dump blackbox"
-msgstr ""
+msgstr "Blackbox dumpen"
 
 #: EAScompliance.php:8423
-#, fuzzy
-#| msgid "Tax options"
 msgid "Taxation"
-msgstr "Fiscale mogelijkheden"
+msgstr "Belasting"
 
 #: EAScompliance.php:8426
 msgid ""
 "Deduct home VAT for deliveries to countries where tax calculations are  not "
 "supported"
 msgstr ""
-"Trek thuis-btw af voor leveringen naar landen waar belastingberekeningen "
-"niet worden ondersteund"
+"Trek thuis-btw af voor leveringen naar landen waar belastingberekeningen niet "
+"worden ondersteund"
 
 #: EAScompliance.php:8434
 msgid "Handle Northern Ireland as IOSS"
-msgstr ""
+msgstr "Noord-Ierland behandelen als IOSS"
 
 #: EAScompliance.php:8441
 msgid "Non-EU Countries support"
-msgstr ""
+msgstr "Ondersteuning voor niet-EU-landen"
 
 #: EAScompliance.php:8444
 msgid "Supported countries outside EU"
-msgstr ""
+msgstr "Ondersteunde landen buiten de EU"
 
 #: EAScompliance.php:8450
 msgid "Shipping methods by post"
-msgstr "Verzendmethodes via post"
+msgstr "Verzendmethoden per post"
 
 #: EAScompliance.php:8453
 msgid "Select shipping methods for delivery by post"
-msgstr "Kies verzendmethoden voor de levering via post"
+msgstr "Selecteer verzendmethoden voor levering per post"
 
 #: EAScompliance.php:8458 EAScompliance.php:8460
-#, fuzzy
-#| msgid "Giftcard product types"
 msgid "Default product type"
-msgstr "Cadeaukaart product soorten"
+msgstr "Standaard producttype"
 
 #: EAScompliance.php:8463
 msgid "Physical goods"
-msgstr ""
+msgstr "Fysieke goederen"
 
 #: EAScompliance.php:8466
 msgid "Paid order statuses"
-msgstr ""
+msgstr "Statussen voor betaalde bestellingen"
 
 #: EAScompliance.php:8469
 msgid "Status(es) denoting orders which have been paid for"
-msgstr ""
+msgstr "Status(sen) die aangeven dat bestellingen zijn betaald"
 
 #: EAScompliance.php:8475
 msgid "Giftcard product types"
-msgstr "Cadeaukaart product soorten"
+msgstr "Cadeaukaart producttypes"
 
 #: EAScompliance.php:8478
 msgid "Product type(s) used for Gift cards management"
-msgstr ""
-"Product soort (en) gebruikt voor het beheer van Gift cards (cadeaukaarten)"
+msgstr "Producttype(s) gebruikt voor het beheer van cadeaukaarten"
 
 #: EAScompliance.php:8492
 msgid "Freeze prices for all countries"
-msgstr ""
+msgstr "Prijzen bevriezen voor alle landen"
 
 #: EAScompliance.php:8499
 msgid "Multi-currency convert cart prices"
-msgstr ""
+msgstr "Winkelwagenprijzen omrekenen in meerdere valuta"
 
 #: EAScompliance.php:8509
 msgid "Product Attributes"
-msgstr ""
+msgstr "Productattributen"
 
 #: EAScompliance.php:8512
 msgid "Additional products attributes settings"
-msgstr ""
+msgstr "Instellingen voor extra productattributen"
 
 #: EAScompliance.php:8519
 msgid "HSCODE"
@@ -742,54 +759,54 @@ msgstr "HSCODE"
 #: EAScompliance.php:8522
 msgid "HSCode attribute slug. Attribute will be created if does not exist."
 msgstr ""
-"HSCode  attribute slug Attribuut zal worden aangemaakt als het niet bestaat."
+"Slug van HSCode-attribuut. Attribuut wordt aangemaakt als het niet bestaat."
 
 #: EAScompliance.php:8528
 msgid "Warehouse country"
-msgstr ""
+msgstr "Land van magazijn"
 
 #: EAScompliance.php:8531
 msgid ""
 "Location warehouse country attribute slug. Attribute will be created if does "
 "not exist."
 msgstr ""
-"Attribute slug locatie land van opslag Attribuut zal worden aangemaakt als "
-"het niet bestaat."
+"Slug van attribuut voor land van magazijn. Attribuut wordt aangemaakt als het "
+"niet bestaat."
 
 #: EAScompliance.php:8537
 msgid "Reduced VAT for TBE"
-msgstr "Verlaagde BTW voor TBE"
+msgstr "Verlaagde btw voor TBE"
 
 #: EAScompliance.php:8540
 msgid ""
 "Reduced VAT for TBE attribute attribute slug. Attribute will be created if "
 "does not exist."
 msgstr ""
-"Verlaagde BTW voor TBE attribuut attribute slug. Attribuut zal worden "
-"aangemaakt als deze niet bestaat."
+"Slug van attribuut voor verlaagde btw voor TBE. Attribuut wordt aangemaakt "
+"als het niet bestaat."
 
 #: EAScompliance.php:8546
 msgid "Act as Disclosed Agent"
-msgstr "Optreden als tussenpersoon"
+msgstr "Optreden als bekendgemaakte tussenpersoon"
 
 #: EAScompliance.php:8549
 msgid ""
 "Act as Disclosed Agent attribute slug. Attribute will be created if does not "
 "exist."
 msgstr ""
-"Optreden als Tussenpersoon attribute slug. Attribuut zal worden aangemaakt "
-"als het niet bestaat."
+"Slug van attribuut voor optreden als bekendgemaakte tussenpersoon. Attribuut "
+"wordt aangemaakt als het niet bestaat."
 
 #: EAScompliance.php:8555
 msgid "Seller registration country"
-msgstr "Land van registratie verkoopgegevens"
+msgstr "Land van registratie van verkoper"
 
 #: EAScompliance.php:8558
 msgid ""
-"Seller registration country attribute slug. Attribute will be created if "
-"does not exist."
+"Seller registration country attribute slug. Attribute will be created if does "
+"not exist."
 msgstr ""
-"Registratie verkoopgegevens land attribute slug. Attribuut zal worden "
+"Slug van attribuut voor land van registratie van verkoper. Attribuut wordt "
 "aangemaakt als het niet bestaat."
 
 #: EAScompliance.php:8564
@@ -801,119 +818,127 @@ msgid ""
 "Originating Country attribute slug. Attribute will be created if does not "
 "exist."
 msgstr ""
-"Land van herkomst attribute slug. Attribuut zal worden aangemaakt als het "
+"Slug van attribuut voor land van herkomst. Attribuut wordt aangemaakt als het "
 "niet bestaat."
 
 #: EAScompliance.php:8577 EAScompliance.php:8580
 msgid "Design"
-msgstr ""
+msgstr "Ontwerp"
 
 #: EAScompliance.php:8584
 msgid ""
-"If empty values are left, default colors and font size will be applied to "
-"the button."
+"If empty values are left, default colors and font size will be applied to the "
+"button."
 msgstr ""
+"Als waarden leeg worden gelaten, worden de standaardkleuren en lettergrootte "
+"toegepast op de knop."
 
 #: EAScompliance.php:8588
 msgid "Button text"
-msgstr ""
+msgstr "Knoptekst"
 
 #: EAScompliance.php:8594
 msgid "Button font size"
-msgstr ""
+msgstr "Lettergrootte knop"
 
 #: EAScompliance.php:8597
 msgid "Please select font size (without px , only number)"
-msgstr ""
+msgstr "Selecteer de lettergrootte (zonder px, alleen getal)"
 
 #: EAScompliance.php:8601
 msgid "Button text color"
-msgstr ""
+msgstr "Tekstkleur knop"
 
 #: EAScompliance.php:8604
 msgid "Please select color for text on button"
-msgstr ""
+msgstr "Selecteer de kleur voor de tekst op de knop"
 
 #: EAScompliance.php:8608
 msgid "Button background color"
-msgstr ""
+msgstr "Achtergrondkleur knop"
 
 #: EAScompliance.php:8611
 msgid "Please select background color"
-msgstr ""
+msgstr "Selecteer de achtergrondkleur"
 
 #: EAScompliance.php:8615
 msgid "Button background color on mouse over"
-msgstr ""
+msgstr "Achtergrondkleur knop bij aanwijzen met muis"
 
 #: EAScompliance.php:8618
 msgid "Please select background color on mouse over"
-msgstr ""
+msgstr "Selecteer de achtergrondkleur bij aanwijzen met muis"
 
 #: EAScompliance.php:8622
 msgid "Font color on mouse over"
-msgstr ""
+msgstr "Tekstkleur bij aanwijzen met muis"
 
 #: EAScompliance.php:8625
 msgid "Please select mouse over color for text on button"
-msgstr ""
+msgstr "Selecteer de kleur voor de knoptekst bij aanwijzen met muis"
 
 #: EAScompliance.php:8630
 msgid "Button Example"
-msgstr ""
+msgstr "Voorbeeld van knop"
 
 #: EAScompliance.php:8639
 msgid "Reload Checkout Page"
-msgstr ""
+msgstr "Afrekenpagina opnieuw laden"
 
 #: EAScompliance.php:8643
 msgid ""
 "Please use this option only if payment step in the store’s theme can’t be "
 "reached, until checkout page is reloaded"
 msgstr ""
+"Gebruik deze optie alleen als de betaalstap in het thema van de winkel niet "
+"kan worden bereikt totdat de afrekenpagina opnieuw is geladen"
 
 #: EAScompliance.php:8652
 msgid "Advanced"
-msgstr ""
+msgstr "Geavanceerd"
 
 #: EAScompliance.php:8656
 msgid "Exclude from change tracking"
-msgstr ""
+msgstr "Uitsluiten van wijzigingsregistratie"
 
 #: EAScompliance.php:8659
 msgid ""
 "Do not check equality for listed fields saved during calculation and when "
 "order is being created"
 msgstr ""
+"Controleer de gelijkheid niet voor de vermelde velden die tijdens de "
+"berekening en bij het aanmaken van de bestelling zijn opgeslagen"
 
 #: EAScompliance.php:8666
 msgid "Linnworks IOSS Number"
-msgstr ""
+msgstr "Linnworks IOSS-nummer"
 
 #: EAScompliance.php:8668
 msgid "Save IOSS number in the order meta"
-msgstr ""
+msgstr "Sla het IOSS-nummer op in de ordermeta"
 
 #: EAScompliance.php:8673
-#, fuzzy
-#| msgid "Default"
 msgid "Default HS Code"
-msgstr "Standaard"
+msgstr "Standaard HS-code"
 
 #: EAScompliance.php:8675
 msgid ""
 "The default HS code will be applied to products without a configured HS code."
 msgstr ""
+"De standaard HS-code wordt toegepast op producten zonder geconfigureerde HS-"
+"code."
 
 #: EAScompliance.php:8681
 msgid "Checkout blocks"
-msgstr ""
+msgstr "Afrekenblokken"
 
 #: EAScompliance.php:8685
 msgid ""
 "Enable plugin for checkout blocks. Warning: this feature is being developed "
 "and may have limited functionality."
 msgstr ""
+"Plug-in inschakelen voor afrekenblokken. Waarschuwing: deze functie wordt "
+"momenteel ontwikkeld en kan beperkte functionaliteit hebben."
 
 #: EAScompliance.php:8724
 msgid ""
@@ -921,9 +946,9 @@ msgid ""
 "selling Gift cards please enter Product type(s) in relevant configuration "
 "settings"
 msgstr ""
-"Opgelet! EAS plugin heeft soort (en) Cadeaukaarten gevonden, als je "
-"Cadeaukaarten verkoopt, voer dan de Product soort (en) in bij de "
-"desbetreffende configuratie-instellingen"
+"Let op! De EAS-plug-in heeft producttype(s) voor cadeaukaarten gedetecteerd. "
+"Als u cadeaukaarten verkoopt, voer dan het/de producttype(s) in bij de "
+"relevante configuratie-instellingen"
 
 #: EAScompliance.php:8728
 msgid ""
@@ -932,70 +957,68 @@ msgid ""
 "Customize page. Select \"WooCommerce\" then \"Checkout\" and change settings "
 "for the Phone field settings to Optional or Required."
 msgstr ""
+"Berekening van landed cost wordt uitgeschakeld voor de EU bij het afrekenen "
+"omdat het verplichte telefoonveld voor bezorging is uitgeschakeld. Ga naar "
+"Weergave > Customizer. Selecteer \"WooCommerce\" en vervolgens \"Afrekenen\" "
+"en wijzig de instelling voor het telefoonveld naar Optioneel of Verplicht."
 
 #: EAScompliance.php:8756 EAScompliance.php:8763
 msgid "EAS MPM"
-msgstr ""
+msgstr "EAS MPM"
 
 #: EAScompliance.php:8756 EAScompliance.php:8765 EAScompliance.php:8821
 msgid "EAS Logs"
-msgstr ""
+msgstr "EAS-logboeken"
 
 #: EAScompliance.php:8756 EAScompliance.php:8764 EAScompliance.php:9051
 #: EAScompliance.php:9091
 msgid "Connection status"
-msgstr ""
+msgstr "Verbindingsstatus"
 
 #: EAScompliance.php:8824
 #, php-format
-msgid ""
-"EAS EU compliance plugin stores logs to the WooCommerce default logging "
-"folder.<br><br>\n"
-"                To see logs, please choose required log file with the "
-"following name template <b>eascompliance-YEAR-MONTH-DAY-UniqueID.log</b>\n"
-"                from dropdown in upper right corner and press \"View\" in "
-"the <a href=\"%s\">Logs page</a>"
-msgstr ""
+msgid "EAS EU compliance plugin stores logs to the WooCommerce default logging "
+msgstr "De EAS EU compliance-plug-in slaat logboeken op in de standaard "
 
 #: EAScompliance.php:8977
 msgid "EAS Merchandise module"
-msgstr ""
+msgstr "EAS Merchandise-module"
 
 #: EAScompliance.php:9055
 msgid "Your EAS Identifier:"
-msgstr ""
+msgstr "Uw EAS-identificatie:"
 
 #: EAScompliance.php:9058
 msgid "EM legal status:"
-msgstr ""
+msgstr "Juridische status EM:"
 
 #: EAScompliance.php:9061
 msgid "In EAS EM  registered as:"
-msgstr ""
+msgstr "In EAS is EM geregistreerd als:"
 
 #: EAScompliance.php:9064
 msgid "Electronic Interface"
-msgstr ""
+msgstr "Elektronische interface"
 
 #: EAScompliance.php:9067
 msgid "Not electronic Interface"
-msgstr ""
+msgstr "Geen elektronische interface"
 
 #: EAScompliance.php:9071
 msgid "OSS Registered:"
-msgstr ""
+msgstr "OSS-geregistreerd:"
 
 #: EAScompliance.php:9074
 msgid "YES"
-msgstr ""
+msgstr "JA"
 
 #: EAScompliance.php:9076
 msgid "NO"
-msgstr ""
+msgstr "NEE"
 
 #: EAScompliance.php:9080
 msgid "Product Description language:"
-msgstr ""
+msgstr "Taal van productbeschrijving:"
 
 #: EAScompliance.php:9403
 msgid ""
@@ -1004,18 +1027,22 @@ msgid ""
 "support at support@easproject.com to check that EAS solution is properly "
 "configured."
 msgstr ""
+"Btw-tarieven voor Europese landen gedetecteerd in de WooCommerce-"
+"belastinginstellingen. De EAS-oplossing beschouwt alle prijzen als inclusief "
+"btw. Neem contact op met EAS-ondersteuning via support@easproject.com om te "
+"controleren of de EAS-oplossing correct is geconfigureerd."
 
 #: EAScompliance.php:9416
 msgid ""
-"Authorisation failed, wrong credentials provided. Please check your Client "
-"ID and Client secret."
+"Authorisation failed, wrong credentials provided. Please check your Client ID "
+"and Client secret."
 msgstr ""
-"Autorisatie geweigerd, verkeerde inloggegevens ingevoerd. Controleer je "
-"Client-ID en Client secret."
+"Autorisatie mislukt, verkeerde inloggegevens opgegeven. Controleer uw Client-"
+"ID en Client secret."
 
 #: EAScompliance.php:9441
 msgid "Sorry, your WooCommerce version \""
-msgstr ""
+msgstr "Sorry, uw WooCommerce-versie \""
 
 #: EAScompliance.php:9527
 msgid ""
@@ -1023,207 +1050,49 @@ msgid ""
 "is not supported by EU Central Bank and it is not possible to calculate IOSS "
 "threshold. Please change store currency before enabling the option. How to "
 "change currency <a href=\"https://woocommerce.com/document/shop-currency/"
-"\">https://woocommerce.com/document/shop-currency/</a>"
+"\">https://woocommerce.com/document/shop-currency/"
 msgstr ""
+"Optie \"IOSS-drempel in standaardmodus\" uitgeschakeld. De standaard "
+"winkelvaluta wordt niet ondersteund door de Europese Centrale Bank en het is "
+"niet mogelijk om de IOSS-drempel te berekenen. Wijzig de winkelvaluta voordat "
+"u de optie inschakelt. Valuta wijzigen: <a href=\"https://woocommerce.com/"
+"document/shop-currency/\">https://woocommerce.com/document/shop-currency/"
 
 #: EAScompliance.php:9625
 msgid "EAS processed"
-msgstr ""
+msgstr "Verwerkt door EAS"
 
 #: EAScompliance.php:9626 EAScompliance.php:9787 EAScompliance.php:9825
 msgid "VAT Scheme"
-msgstr ""
+msgstr "Btw-regeling"
 
 #: EAScompliance.php:9831
 #, php-format
-msgid "VAT Scheme <span class=\"count\">(%s)</span>"
-msgid_plural "VAT Scheme <span class=\"count\">(%s)</span>"
-msgstr[0] ""
-msgstr[1] ""
+msgid "VAT Scheme <span class=\"count\">(%s)"
+msgid_plural "VAT Scheme <span class=\"count\">(%s)"
+msgstr[0] "Btw-regeling <span class=\"count\">(%s)"
+msgstr[1] "Btw-regelingen <span class=\"count\">(%s)"
 
 #: EAScompliance.php:10097
 msgid "B2B Sale"
-msgstr ""
+msgstr "B2B-verkoop"
 
 #: EAScompliance.php:10109
 msgid "Company name"
-msgstr ""
+msgstr "Bedrijfsnaam"
 
 #: EAScompliance.php:10114
 msgid "Company VAT Number"
-msgstr ""
+msgstr "Btw-nummer bedrijf"
 
 #: EAScompliance.php:10119
 msgid "Valid VAT Number"
-msgstr ""
+msgstr "Geldig btw-nummer"
 
 #: EAScompliance.php:10123
 msgid "VAT number can be validated manually at"
-msgstr ""
+msgstr "Btw-nummer kan handmatig worden gevalideerd op"
 
 #: EAScompliance.php:10124
 msgid "European Commission VIES"
-msgstr ""
-
-#, fuzzy
-#~| msgid "Taxes & Duties"
-#~ msgid "Customs duties"
-#~ msgstr "Belasting & Invoerrechten"
-
-#~ msgid "EAS API Base URL"
-#~ msgstr "EAS API Base URL"
-
-#~ msgid "API URL"
-#~ msgstr "API URL"
-
-#~ msgid "Use the secret you received from EAS Project"
-#~ msgstr ""
-#~ "Gebruik the secret die je van het EAS Project Dashboard <a href=\"https://"
-#~ "dashboard.easproject.com\">https://dashboard.easproject.com</a> hebt "
-#~ "ontvangen"
-
-#, fuzzy
-#~| msgid "confirmation"
-#~ msgid "B2B VAT confirmation url"
-#~ msgstr "bevestiging"
-
-#~ msgid ""
-#~ "Afterwards, the mapping process is initiated, a new window is opened. Map "
-#~ "fields according to the\n"
-#~ "                detailed instructions available in WC manual (Section "
-#~ "3.7). Please find the manual in our Help desk: <a\n"
-#~ "                        href=\"https://easproject.zendesk.com/hc/en-us/"
-#~ "articles/6152957985053-WooCommerce-full-manual\"\n"
-#~ "                        target=\"_blank\">https://easproject.zendesk.com/"
-#~ "hc/en-us/articles/6152957985053-WooCommerce-full-manual"
-#~ msgstr ""
-#~ "Afterwards, the mapping process is initiated, a new window is opened. Map "
-#~ "fields according to the\n"
-#~ "                detailed instructions available in manual. Please find "
-#~ "the manual in our Help desk: <a\n"
-#~ "                        href=\"https://help.easproject.com/hc/en-us/"
-#~ "articles/11829479851549e\"\n"
-#~ "                        target=\"_blank\">EAS Merchandise module, "
-#~ "connecting and configuration"
-
-#~ msgid ""
-#~ "Refund $refund_id cancelled and removed due to insufficient remaining "
-#~ "quantity. "
-#~ msgstr ""
-#~ "Terugbetaling $refund_id is geannuleerd wegens onvoldoende resterende "
-#~ "hoeveelheid. "
-
-#~ msgid "Refund $refund_id cancelled and removed due containing Giftcard. "
-#~ msgstr ""
-#~ "Terugbetaling $refund_id is geannuleerd en verwijderd vanwege "
-#~ "Cadeaukaart. "
-
-#~ msgid ""
-#~ "Refund $refund_id cancelled and removed due EAS return management service "
-#~ "temporary unavailable. Please try to create Refund later "
-#~ msgstr ""
-#~ "Terugbetaling  $refund_id is geannuleerd en verwijderd omdat het EAS "
-#~ "terugbetalings service center tijdelijk buiten dienst is. Probeer later "
-#~ "om een Terugbetaling aan te maken "
-
-#~ msgid ""
-#~ "Refund $refund_id cancelled and removed. Please enter quantity greater "
-#~ "then 0 for items to be returned and try again. "
-#~ msgstr ""
-#~ "Terugbetaling $refund_id geannuleerd en verwijderd. Voer een hoeveelheid "
-#~ "in die groter is dan 0 voor de te retourneren artikelen en probeer het "
-#~ "opnieuw. "
-
-#~ msgid ""
-#~ "Refund $refund_id cancelled and removed. Refund total cannot be more than "
-#~ "order total."
-#~ msgstr ""
-#~ "Terugbetaling $refund_id geannuleerd en verwijderd. Het totaal van de "
-#~ "terugbetaling kan niet meer zijn dan het totaal van de bestelling."
-
-#, fuzzy
-#~| msgid ""
-#~| "Refund $refund_id cancelled and removed. Refund total cannot be more "
-#~| "than order total."
-#~ msgid ""
-#~ "Refund $refund_id cancelled and removed. Refund response status is not OK."
-#~ msgstr ""
-#~ "Terugbetaling $refund_id geannuleerd en verwijderd. Het totaal van de "
-#~ "terugbetaling kan niet meer zijn dan het totaal van de bestelling."
-
-#~ msgid "No tax rate found, please check plugin settings"
-#~ msgstr "Heb je geen tarief gevonden, controleer de plugin instellingen"
-
-#~ msgid "Multiple coupons not supported, please contact support"
-#~ msgstr ""
-#~ "Meerdere kortingsbonnen worden niet ondersteund, neem contact op met de "
-#~ "ondersteuning"
-
-#~ msgid "Selected coupon type is not supported, please contact support"
-#~ msgstr ""
-#~ "Het geselecteerde coupontype wordt niet ondersteund, neem contact op met "
-#~ "de ondersteuning"
-
-#~ msgid "Incl. Taxes & Duties: "
-#~ msgstr "Belasting & Invoerrechten."
-
-#~ msgid ""
-#~ "EAS EU compliance plugin automates your EU & UK VAT and Customs "
-#~ "compliance. EAS EU compliance  is a comprehensive fully automated "
-#~ "solution of EU VAT and Customs for new special EU VAT schemes and UK VAT "
-#~ "and Customs compiance.  With EAS selling to all EU countries and UK is "
-#~ "just as easy as your domestic sales, oreven easier! EAS removes all the "
-#~ "tax and customs compliance barriers preventing your sales throughout the "
-#~ "whole EU and UK!"
-#~ msgstr ""
-#~ "EAS EU-compliance-plug-in automatiseert uw btw- en douane-compliance in "
-#~ "de EU en het VK. EAS EU-naleving is een uitgebreide, volledig "
-#~ "geautomatiseerde oplossing van EU-btw en douane voor nieuwe speciale EU-"
-#~ "btw-regelingen en Britse btw- en douanenaleving. Met EAS is verkopen aan "
-#~ "alle EU-landen en het VK net zo eenvoudig als uw binnenlandse verkoop, of "
-#~ "zelfs gemakkelijker! EAS verwijdert alle belemmeringen voor belasting- en "
-#~ "douanenaleving die uw verkoop in de hele EU en het VK verhinderen!"
-
-#~ msgid ""
-#~ "Due to correct display of Duties and Taxes for the client EAS compliance "
-#~ "plugin changed setting $setting in the $tax_section"
-#~ msgstr ""
-#~ "Als gevolg van de juiste weergave van Invoerrechten en Belasting voor de "
-#~ "klant, heeft de EAS compliance plugin de instelling $setting in the "
-#~ "$tax_section veranderd"
-
-#~ msgid "Display prices during cart and checkout"
-#~ msgstr ""
-#~ "De prijzen worden in de winkelwagen en checkout (afhandeling en betaling) "
-#~ "aangegeven"
-
-#~ msgid "Tax options"
-#~ msgstr "Fiscale mogelijkheden"
-
-#~ msgid "Sales order received, updating order $order_id"
-#~ msgstr "Verkooporder ontvangen, updating order $order_id"
-
-#, fuzzy
-#~| msgid ""
-#~| "We can’t proceed landed cost calculation because required delivery "
-#~| "address field '$field_name' is disabled. Please contact support to fix "
-#~| "the issue."
-#~ msgid ""
-#~ "We can’t proceed landed cost calculation because required delivery Phone "
-#~ "field is disabled. Please contact support to fix the issue."
-#~ msgstr ""
-#~ "We kunnen de berekening van de logistieke kosten niet voortzetten omdat "
-#~ "het verplichte veld '$field_name' voor het afleveradres is uitgeschakeld. "
-#~ "Neem contact op met de ondersteuning om het probleem op te lossen."
-
-#~ msgid "Security check"
-#~ msgstr "Veiligheidscontrole"
-
-#~ msgid "$payload_total_order_amount $a not equal order total $b"
-#~ msgstr "$payload_total_order_amount $a not equal order total $b"
-
-#~ msgid "Debug"
-#~ msgstr "Debug"
-
-#~ msgid "CUSTOMS DUTIES MISSING"
-#~ msgstr "CUSTOMS DUTIES MISSING"
+msgstr "VIES van de Europese Commissie"

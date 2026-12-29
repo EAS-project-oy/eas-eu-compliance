@@ -14,7 +14,7 @@ msgstr ""
 "X-Poedit-KeywordsList: "
 "__;_e;_ex:1,2c;_n:1,2;_n_noop:1,2;_nx:1,2,4c;_nx_noop:1,2,3c;_x:1,2c;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;EAS_TR\n"
 "X-Poedit-SourceCharset: UTF-8\n"
-"X-Generator: Poedit 3.10\n"
+"X-Generator: Poedit 3.9\n"
 "X-Poedit-SearchPath-0: EAScompliance.php\n"
 
 #: EAScompliance.php:136
@@ -102,8 +102,9 @@ msgid "Security check, please reload page. "
 msgstr "Turvatarkastus: lataa sivu uudelleen. "
 
 #: EAScompliance.php:1541
+#, fuzzy
 msgid "VAT validation successful"
-msgstr ""
+msgstr "Tilausnumero %s onnistui"
 
 #: EAScompliance.php:1542
 msgid "VAT validation failed for $vat in $country"
@@ -169,43 +170,31 @@ msgid ""
 msgstr "Tarkista EAS Client ID ja EAS client secret."
 
 #: EAScompliance.php:2347
-#, fuzzy, php-format
-#| msgid ""
-#| "We can’t proceed landed cost calculation because required delivery "
-#| "address field '$field_name' is disabled. Please contact support to fix "
-#| "the issue."
+#, php-format
 msgid ""
 "We can’t proceed landed cost calculation because required delivery address "
 "field '%s' is disabled. Please contact support to fix the issue."
 msgstr ""
-"Kokonaiskulua ei voi laskea koska toimitusosoite kenttä '$field_name' "
-"puuttuu kaupasta. Ota yhteyttä myyjään."
+"Kokonaiskulua ei voi laskea koska toimitusosoite kenttä '%s' puuttuu "
+"kaupasta. Ota yhteyttä myyjään."
 
 #: EAScompliance.php:2350
-#, fuzzy, php-format
-#| msgid ""
-#| "We can’t proceed landed cost calculation because required delivery "
-#| "address field '$field_name' is empty."
+#, php-format
 msgid ""
 "We can’t proceed landed cost calculation because required delivery address "
 "field '%s' is empty."
 msgstr ""
-"Kokonaiskulua ei voi laskea koska toimitusosoite kenttä  '$field_name'  on "
-"tyhjä."
+"Kokonaiskulua ei voi laskea koska toimitusosoite kenttä  '%s'  on tyhjä."
 
 #: EAScompliance.php:2809 EAScompliance.php:3083
-#, fuzzy, php-format
-#| msgid "Field $fields is required, please enter $fields and try again."
+#, php-format
 msgid "Field %s is required, please enter %s and try again."
-msgstr "Kenttä $fields on pakollinen, täytä kenttä $fields ja yritä uudelleen."
+msgstr "Kenttä %s on pakollinen, täytä kenttä %s ja yritä uudelleen."
 
 #: EAScompliance.php:2811 EAScompliance.php:3085
-#, fuzzy, php-format
-#| msgid ""
-#| "Fields [$fields] are required, please enter [$fields], and try again."
+#, php-format
 msgid "Fields [%s] are required, please enter [%s], and try again."
-msgstr ""
-"Kenttä [$fields] on pakollinen, täytä kenttä [$fields] ja yritä uudelleen."
+msgstr "Kenttä [%s] on pakollinen, täytä kenttä [%s] ja yritä uudelleen."
 
 #: EAScompliance.php:3265
 msgid ""
@@ -268,14 +257,14 @@ msgid "createpostsaleorder failed"
 msgstr "createpostsaleorder epäonnistui"
 
 #: EAScompliance.php:4775
-#, php-format
+#, fuzzy, php-format
 msgid "Tracking number %s notify successful for order %s"
-msgstr ""
+msgstr "Tilausnumero %s onnistui"
 
 #: EAScompliance.php:4781
-#, php-format
+#, fuzzy, php-format
 msgid "Tracking number notify failed for order %s"
-msgstr ""
+msgstr "Tilanusnumero %s epäonnistui: "
 
 #: EAScompliance.php:5611
 #, fuzzy
@@ -347,16 +336,14 @@ msgid "number of order_items does not match number of items in cart"
 msgstr "tilattujen tuotteiden määrä ei vastaa ostoskärryn tuotemäärää"
 
 #: EAScompliance.php:6815
-#, fuzzy, php-format
-#| msgid "Notify Order number $order_id successful"
+#, php-format
 msgid "Notify Order number %s successful"
-msgstr "Tilausnumero $order_id onnistui"
+msgstr "Tilausnumero %s onnistui"
 
 #: EAScompliance.php:6826
-#, fuzzy, php-format
-#| msgid "Notify Order number $order_id failed: "
+#, php-format
 msgid "Notify Order number %s failed: "
-msgstr "Tilanusnumero $order_id epäonnistui: "
+msgstr "Tilanusnumero %s epäonnistui: "
 
 #: EAScompliance.php:6947
 msgid ""
@@ -371,10 +358,9 @@ msgid "Order status change notification failed: "
 msgstr "Tilauksen muutosilmoitus epäonnistui: "
 
 #: EAScompliance.php:7037
-#, fuzzy, php-format
-#| msgid "Order $order_id payment notified to EAS"
+#, php-format
 msgid "Order %s payment notified to EAS"
-msgstr "Tilauksen $order_id maksu ilmoitettu EAS:lle"
+msgstr "Tilauksen %s  maksu ilmoitettu EAS:lle"
 
 #: EAScompliance.php:7045
 msgid ""
@@ -385,20 +371,15 @@ msgstr ""
 "koska S10 puuttuu. Login EAS Dashboardiin muodostaaksesi lähetyksen"
 
 #: EAScompliance.php:7055 EAScompliance.php:7317
-#, fuzzy, php-format
-#| msgid "Order status change notification failed: "
+#, php-format
 msgid "Order %s payment notification failed: "
-msgstr "Tilauksen muutosilmoitus epäonnistui: "
+msgstr "Tilauksen %s muutosilmoitus epäonnistui: "
 
 #: EAScompliance.php:7125
-#, fuzzy
-#| msgid ""
-#| "Order status changed from $status_from to $status_to .  EAS API payment "
-#| "notified"
 msgid "Order status changed to Canceled. EAS API notified."
 msgstr ""
 "Tilauksen tila muutettu tilasta $status_from tilaan $status_to . EAS API "
-"payment ilmoitettu"
+"payment ilmoitettu."
 
 #: EAScompliance.php:7221
 msgid ""
@@ -552,28 +533,24 @@ msgid "EAS client ID"
 msgstr "EAS client ID"
 
 #: EAScompliance.php:8329
-#, fuzzy
-#| msgid "Use the client ID you received from EAS Project"
 msgid ""
 "Use the client ID you received from EAS Project Dashboard <a "
 "class=\"easproj_dashboard_url\"></a>"
 msgstr ""
-"Rekisteröidy tästä saadaksesi tunnukset: <a href=\"https://"
-"dashboard.easpoject.com\">https://dashboard.easpoject.com</a>"
+"Rekisteröidy tästä saadaksesi tunnukset: <a "
+"href=\"easproj_dashboard_url\">https://dashboard.easpoject.com</a>"
 
 #: EAScompliance.php:8335
 msgid "EAS client secret"
 msgstr "EAS client secret"
 
 #: EAScompliance.php:8337
-#, fuzzy
-#| msgid "Use the client ID you received from EAS Project"
 msgid ""
 "Use the client secret you received from EAS Project Dashboard <a "
 "class=\"easproj_dashboard_url\"></a>"
 msgstr ""
-"Rekisteröidy tästä saadaksesi tunnukset: <a href=\"https://"
-"dashboard.easpoject.com\">https://dashboard.easpoject.com</a>"
+"Rekisteröidy tästä saadaksesi tunnukset: <a "
+"href=\"easproj_dashboard_url\">https://dashboard.easpoject.com</a>"
 
 #: EAScompliance.php:8344
 #, fuzzy
@@ -632,8 +609,9 @@ msgid ""
 msgstr ""
 
 #: EAScompliance.php:8388
+#, fuzzy
 msgid "Notification text for the customer will be displayed. "
-msgstr ""
+msgstr "Tilauksen %s muutosilmoitus epäonnistui: "
 
 #: EAScompliance.php:8390
 msgid ""
@@ -642,8 +620,9 @@ msgid ""
 msgstr ""
 
 #: EAScompliance.php:8394
+#, fuzzy
 msgid "Show payment methods"
-msgstr ""
+msgstr "Tilauksen %s  maksu ilmoitettu EAS:lle"
 
 #: EAScompliance.php:8396
 msgid "Load payment methods from server before taxes are calculated"
@@ -807,7 +786,7 @@ msgid ""
 "the button."
 msgstr ""
 "Jos arvot jätetään tyhjiksi, painikkeessa käytetään oletusvärejä ja "
-"fonttikokoa"
+"fonttikokoa."
 
 #: EAScompliance.php:8588
 msgid "Button text"
@@ -882,12 +861,14 @@ msgid ""
 msgstr ""
 
 #: EAScompliance.php:8666
+#, fuzzy
 msgid "Linnworks IOSS Number"
-msgstr ""
+msgstr "Tilanusnumero %s epäonnistui: "
 
 #: EAScompliance.php:8668
+#, fuzzy
 msgid "Save IOSS number in the order meta"
-msgstr ""
+msgstr "Tilanusnumero %s epäonnistui: "
 
 #: EAScompliance.php:8673
 #, fuzzy
@@ -951,14 +932,7 @@ msgid "Connection status"
 msgstr "Yhteyden tila"
 
 #: EAScompliance.php:8824
-#, fuzzy, php-format
-#| msgid ""
-#| "EAS EU compliance plugin stores logs to the WooCommerce default logging "
-#| "folder.<br><br> To see logs, please choose required log file with the "
-#| "following name template <b>eascomplience-YEAR-MONTH-DAY-UniqueID.log</b> "
-#| "from dropdown in upper right corner and press \"View\" in the\n"
-#| "            <a href=\"/wp-admin/admin.php?page=wc-status&tab=logs\n"
-#| "\">Logs page</a>"
+#, php-format
 msgid ""
 "EAS EU compliance plugin stores logs to the WooCommerce default logging "
 "folder.<br><br>\n"
@@ -970,8 +944,8 @@ msgstr ""
 "EAS EU compliance laajennus tallentaa lokit WooCommercen oletuslokikansioon."
 "<br><br> Nähdäksesi lokit, valitse tarvittava lokitiedosto seuraavalla "
 "nimimallilla <b>eascomplience-YEAR-MONTH-DAY-UniqueID.log</b> avattavasta "
-"valikosta oikeasta yläkulmasta ja paina \"Näytä\" <a href=\"/wp-admin/"
-"admin.php?page=wc-status&tab=logs\">Lokit-sivulla</a>"
+"valikosta oikeasta yläkulmasta ja paina \"Näytä\" <a href=\"%s\">Lokit-"
+"sivulla</a>"
 
 #: EAScompliance.php:8977
 msgid "EAS Merchandise module"
@@ -1064,8 +1038,9 @@ msgid "Company name"
 msgstr ""
 
 #: EAScompliance.php:10114
+#, fuzzy
 msgid "Company VAT Number"
-msgstr ""
+msgstr "Tilanusnumero %s epäonnistui: "
 
 #: EAScompliance.php:10119
 msgid "Valid VAT Number"

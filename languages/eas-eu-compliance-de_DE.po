@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: eascompliance\n"
 "POT-Creation-Date: 2026-12-28 20:52+0200\n"
-"PO-Revision-Date: \n"
+"PO-Revision-Date: 2026-12-29 10:23+0200\n"
 "Last-Translator: \n"
 "Language-Team: info@easproject.com\n"
 "Language: de_DE\n"
@@ -12,9 +12,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-KeywordsList: "
-"__;_e;_ex:1,2c;_n:1,2;_n_noop:1,2;_nx:1,2,4c;_nx_noop:1,2,3c;_x:1,2c;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;EAS_TR\n"
+"__;_e;_ex:1,2c;_n:1,2;n_noop:1,2;nx:1,2,4c;nx_noop:1,2,3c;x:1,2c;esc_attr;esc_attr_e;esc_attr_x:1,2c;esc_html;esc_html_e;esc_html_x:1,2c;EAS_TR\n"
 "X-Poedit-SourceCharset: UTF-8\n"
-"X-Generator: Poedit 3.10\n"
+"X-Generator: Poedit 3.9\n"
 "X-Poedit-SearchPath-0: ./EAScompliance.php\n"
 
 #: EAScompliance.php:136
@@ -30,6 +30,8 @@ msgid ""
 "Sorry, we don't support sales over 150€. Please remove some items from the "
 "cart to place the order."
 msgstr ""
+"Entschuldigung, wir unterstützen keine Verkäufe über 150 €. Bitte entfernen "
+"Sie einige Artikel aus dem Warenkorb, um die Bestellung aufzugeben."
 
 #: EAScompliance.php:460
 #, php-format
@@ -37,6 +39,8 @@ msgid ""
 "Plugin '%s' deactivated. Sorry we don’t support your WooCommerce version %s. "
 "Please upgrade WooCommerce to latest version."
 msgstr ""
+"Plugin '%s' deaktiviert. Entschuldigung, wir unterstützen Ihre WooCommerce-"
+"Version %s nicht. Bitte aktualisieren Sie WooCommerce auf die neueste Version."
 
 #: EAScompliance.php:1072 EAScompliance.php:1548
 msgid "Please calculate taxes and duties to proceed with order payment"
@@ -57,7 +61,7 @@ msgid ""
 "Please check for required billing details. All fields marked as required "
 "should be filled."
 msgstr ""
-"Überprüfen Sie bitte die erforderlichen Rechnungsdetails.  Alle als "
+"Überprüfen Sie bitte die erforderlichen Rechnungsdetails. Alle als "
 "Pflichtfelder gekennzeichneten Felder sind auszufüllen."
 
 #: EAScompliance.php:1530
@@ -65,12 +69,12 @@ msgid ""
 "Please check for required shipping details. All fields marked as required "
 "should be filled."
 msgstr ""
-"Überprüfen Sie bitte die erforderlichen Versandinformationen.  Alle als "
+"Überprüfen Sie bitte die erforderlichen Versandinformationen. Alle als "
 "Pflichtfelder gekennzeichneten Felder sind auszufüllen."
 
 #: EAScompliance.php:1531
 msgid "Calculating taxes and duties ..."
-msgstr "Steuern und Abgaben berechnen ..."
+msgstr "Steuern und Abgaben werden berechnet ..."
 
 #: EAScompliance.php:1532
 msgid "Customs taxes and duties added..."
@@ -86,8 +90,7 @@ msgstr "Bestätigung"
 
 #: EAScompliance.php:1535
 msgid "Sorry, didn't work, please try again"
-msgstr ""
-"Entschuldigung, es hat nicht funktioniert, bitte versuchen Sie es erneut"
+msgstr "Entschuldigung, es hat nicht funktioniert, bitte versuchen Sie es erneut"
 
 #: EAScompliance.php:1536
 msgid "Recalculate Taxes and Duties"
@@ -99,48 +102,45 @@ msgstr "Standard-Kaufabwicklung"
 
 #: EAScompliance.php:1538
 msgid "reload"
-msgstr "neuladen"
+msgstr "neu laden"
 
 #: EAScompliance.php:1539
 msgid "Security check, please reload page. "
-msgstr "Sicherheitsprüfung, bitte Seite neuladen. "
+msgstr "Sicherheitsprüfung, bitte Seite neu laden. "
 
 #: EAScompliance.php:1541
 msgid "VAT validation successful"
-msgstr ""
+msgstr "USt-IdNr.-Validierung erfolgreich"
 
 #: EAScompliance.php:1542
-msgid "VAT validation failed for $vat in $country"
-msgstr ""
+msgid "VAT validation failed for $vat in$country"
+msgstr "USt-IdNr.-Validierung fehlgeschlagen für $vat in$country"
 
 #: EAScompliance.php:1543
 msgid "Validating VAT..."
-msgstr ""
+msgstr "USt-IdNr. wird überprüft..."
 
 #: EAScompliance.php:1544
 msgid "Company VAT number for EU customers only (optional)"
-msgstr ""
+msgstr "USt-IdNr. des Unternehmens nur für EU-Kunden (optional)"
 
 #: EAScompliance.php:1545
 msgid "Validate"
-msgstr ""
+msgstr "Validieren"
 
 #: EAScompliance.php:1547
-#, fuzzy
-#| msgid "Please calculate taxes and duties to proceed with order payment"
 msgid "Please calculate taxes before placing order"
-msgstr ""
-"Bitte berechnen Sie Steuern und Abgaben, um mit der Zahlung der Bestellung "
-"fortzufahren"
+msgstr "Bitte berechnen Sie die Steuern, bevor Sie die Bestellung aufgeben"
 
 #: EAScompliance.php:1618
-msgid ""
-"This attribute is required for EAScompliance plugin. Please don't delete"
+msgid "This attribute is required for EAScompliance plugin. Please don't delete"
 msgstr ""
+"Dieses Attribut ist für das EAScompliance-Plugin erforderlich. Bitte nicht "
+"löschen"
 
 #: EAScompliance.php:1671 EAScompliance.php:1731
 msgid "Company VAT number for EU customers only"
-msgstr ""
+msgstr "USt-IdNr. des Unternehmens nur für EU-Kunden"
 
 #: EAScompliance.php:1679 EAScompliance.php:1739
 msgid "Unable to set required fields"
@@ -151,92 +151,90 @@ msgid ""
 "System was not able to check entered VAT number. You can proceed with order. "
 "You will be contacted for VAT number check."
 msgstr ""
+"Das System konnte die eingegebene USt-IdNr. nicht überprüfen. Sie können mit "
+"der Bestellung fortfahren. Sie werden zur Überprüfung der USt-IdNr. "
+"kontaktiert."
 
 #: EAScompliance.php:2145 EAScompliance.php:2160
 msgid ""
-"EU tax calculation service temporary unavailable. Please try to place an "
-"order later."
+"EU tax calculation service temporary unavailable. Please try to place an order "
+"later."
 msgstr ""
-"EU-Steuerberechnungsdienst vorübergehend nicht verfügbar.  Bitte versuchen "
-"Sie später, eine Bestellung aufzugeben."
+"EU-Steuerberechnungsdienst vorübergehend nicht verfügbar. Bitte versuchen Sie "
+"später, eine Bestellung aufzugeben."
 
 #: EAScompliance.php:2152
 msgid ""
-"Invalid Credentials provided. Please check EAS client ID and EAS client "
-"secret."
+"Invalid Credentials provided. Please check EAS client ID and EAS client secret."
 msgstr ""
-"Ungültige Anmeldedaten angegeben.  Überprüfen Sie bitte die EAS-Client-ID "
-"und das EAS-Client-Geheimnis."
+"Ungültige Anmeldedaten angegeben. Überprüfen Sie bitte die EAS-Client-ID und "
+"das EAS-Client-Geheimnis."
 
 #: EAScompliance.php:2157
-#, fuzzy
-#| msgid ""
-#| "Invalid Credentials provided. Please check EAS client ID and EAS client "
-#| "secret."
 msgid ""
-"Invalid Client credentials provided. Please check EAS client ID and EAS "
-"client secret."
+"Invalid Client credentials provided. Please check EAS client ID and EAS client "
+"secret."
 msgstr ""
-"Ungültige Anmeldedaten angegeben.  Überprüfen Sie bitte die EAS-Client-ID "
-"und das EAS-Client-Geheimnis."
+"Ungültige Client-Anmeldedaten angegeben. Überprüfen Sie bitte die EAS-Client-"
+"ID und das EAS-Client-Geheimnis."
 
 #: EAScompliance.php:2347
-#, fuzzy, php-format
-#| msgid ""
-#| "We can’t proceed landed cost calculation because required delivery "
-#| "address field '$field_name' is disabled. Please contact support to fix "
-#| "the issue."
+#, php-format
 msgid ""
 "We can’t proceed landed cost calculation because required delivery address "
 "field '%s' is disabled. Please contact support to fix the issue."
 msgstr ""
-"Wir können die Einstandspreisberechnung nicht fortsetzen, da das "
-"erforderliche Lieferadressenfeld \"$field_name\" deaktiviert ist."
+"Wir können die Einstandspreisberechnung nicht fortsetzen, da das erforderliche "
+"Lieferadressenfeld '%s' deaktiviert ist. Bitte wenden Sie sich an den Support, "
+"um das Problem zu beheben."
 
 #: EAScompliance.php:2350
-#, fuzzy, php-format
-#| msgid ""
-#| "We can’t proceed landed cost calculation because required delivery "
-#| "address field '$field_name' is empty."
+#, php-format
 msgid ""
 "We can’t proceed landed cost calculation because required delivery address "
 "field '%s' is empty."
 msgstr ""
-"Wir können die Einstandspreisberechnung nicht fortsetzen, da das "
-"erforderliche Lieferadressenfeld \"$field_name\" leer ist."
+"Wir können die Einstandspreisberechnung nicht fortsetzen, da das erforderliche "
+"Lieferadressenfeld '%s' leer ist."
 
 #: EAScompliance.php:2809 EAScompliance.php:3083
-#, fuzzy, php-format
-#| msgid "Field $fields is required, please enter $fields and try again."
+#, php-format
 msgid "Field %s is required, please enter %s and try again."
 msgstr ""
-"Feld $fields ist erforderlich, bitte geben Sie $fields ein und versuchen Sie "
-"es erneut."
+"Feld %s ist erforderlich, bitte geben Sie %s ein und versuchen Sie es erneut."
 
 #: EAScompliance.php:2811 EAScompliance.php:3085
-#, fuzzy, php-format
-#| msgid ""
-#| "Fields [$fields] are required, please enter [$fields], and try again."
+#, php-format
 msgid "Fields [%s] are required, please enter [%s], and try again."
 msgstr ""
-"Felder [$fields] sind erforderlich, bitte geben Sie [$fields] ein und "
-"versuchen Sie es erneut."
+"Felder [%s] sind erforderlich, bitte geben Sie [%s] ein und versuchen Sie es "
+"erneut."
 
 #: EAScompliance.php:3265
 msgid ""
-"Please provide company VAT number. If your company is not registered for "
-"VAT, please enter any number and press \"...try again\" 3 times.  Do not "
-"leave the VAT field empty for B2B sales. Note that VAT validation field may "
-"be visible in the \"Shipping address\" section."
+"Please provide company VAT number. If your company is not registered for VAT, "
+"please enter any number and press \"...try again\" 3 times.  Do not leave the "
+"VAT field empty for B2B sales. Note that VAT validation field may be visible "
+"in the \"Shipping address\" section."
 msgstr ""
+"Bitte geben Sie die USt-IdNr. des Unternehmens an. Wenn Ihr Unternehmen nicht "
+"für die Mehrwertsteuer registriert ist, geben Sie bitte eine beliebige Nummer "
+"ein und klicken Sie 3-mal auf \"...try again\". Lassen Sie das USt-IdNr.-Feld "
+"bei B2B-Verkäufen nicht leer. Beachten Sie, dass das Validierungsfeld für die "
+"USt-IdNr. möglicherweise im Abschnitt \"Lieferadresse\" sichtbar ist."
 
 #: EAScompliance.php:3268
 msgid ""
-"Please provide company VAT number. If your company is not registered for "
-"VAT, please remove Company field above. Do not leave the VAT field empty for "
-"B2B sales. Note that VAT validation field may be visible in the \"Shipping "
+"Please provide company VAT number. If your company is not registered for VAT, "
+"please remove Company field above. Do not leave the VAT field empty for B2B "
+"sales. Note that VAT validation field may be visible in the \"Shipping "
 "address\" section."
 msgstr ""
+"Bitte geben Sie die USt-IdNr. des Unternehmens an. Wenn Ihr Unternehmen nicht "
+"für die Mehrwertsteuer registriert ist, leeren Sie bitte das Feld Firma oben. "
+"Lassen Sie das USt-IdNr.-Feld bei B2B-Verkäufen nicht leer. Beachten Sie, dass "
+"das Validierungsfeld für die USt-IdNr. möglicherweise im Abschnitt "
+"\"Lieferadresse\" sichtbar ist."
 
 #: EAScompliance.php:3294
 msgid ""
@@ -244,6 +242,10 @@ msgid ""
 "registered in the country the order is being delivered to. If this isn`t a "
 "business order, please clear the Company field above to continue."
 msgstr ""
+"Die eingegebene USt-IdNr. ist im Zielland nicht gültig. Sie muss in dem Land "
+"registriert sein, in das die Bestellung geliefert wird. Wenn dies keine "
+"geschäftliche Bestellung ist, leeren Sie bitte das Feld Firma oben, um "
+"fortzufahren."
 
 #: EAScompliance.php:3302
 msgid ""
@@ -251,23 +253,28 @@ msgid ""
 "registered in the country the order is being delivered to. If this isn`t a "
 "business order, please clear the Company field above to continue."
 msgstr ""
+"Die angegebene USt-IdNr. ist im Zielland nicht gültig. Sie muss in dem Land "
+"registriert sein, in das die Bestellung geliefert wird. Wenn dies keine "
+"geschäftliche Bestellung ist, leeren Sie bitte das Feld Firma oben, um "
+"fortzufahren."
 
 #: EAScompliance.php:3388
 msgid "Sorry, duplicate item Ids found for these items: "
-msgstr ""
+msgstr "Entschuldigung, für diese Artikel wurden doppelte Artikel-IDs gefunden: "
 
 #: EAScompliance.php:3389
-msgid ""
-"Please correct the item Ids to be unique within the order and try again."
+msgid "Please correct the item Ids to be unique within the order and try again."
 msgstr ""
+"Bitte korrigieren Sie die Artikel-IDs, damit sie innerhalb der Bestellung "
+"eindeutig sind, und versuchen Sie es erneut."
 
 #: EAScompliance.php:4488
 msgid ""
 "Landed cost calculation can’t be processed until Delivery Name and address "
 "provided"
 msgstr ""
-"Die Anlieferungskostenberechnung kann erst erfolgen, wenn Name und Adresse "
-"der Lieferung angegeben sind"
+"Die Einstandspreisberechnung kann erst erfolgen, wenn Name und Adresse der "
+"Lieferung angegeben sind"
 
 #: EAScompliance.php:4492
 msgid "Order shipping country must be in EU"
@@ -276,27 +283,25 @@ msgstr "Das Versandland der Bestellung muss in der EU liegen"
 #: EAScompliance.php:4572
 #, php-format
 msgid "no payload item found for order item %s"
-msgstr ""
+msgstr "kein Payload-Element für Bestellposition %s gefunden"
 
 #: EAScompliance.php:4622
 msgid "createpostsaleorder failed"
-msgstr "createpostsaleorder fehlschlagen"
+msgstr "createpostsaleorder fehlgeschlagen"
 
 #: EAScompliance.php:4775
 #, php-format
 msgid "Tracking number %s notify successful for order %s"
-msgstr ""
+msgstr "Benachrichtigung für Sendungsnummer %s für Bestellung %s erfolgreich"
 
 #: EAScompliance.php:4781
 #, php-format
 msgid "Tracking number notify failed for order %s"
-msgstr ""
+msgstr "Benachrichtigung für Sendungsnummer für Bestellung %s fehlgeschlagen"
 
 #: EAScompliance.php:5611
-#, fuzzy
-#| msgid "Taxes & Duties"
 msgid " & duties"
-msgstr "Steuern und Zölle"
+msgstr " & Zölle"
 
 #: EAScompliance.php:5700
 msgid "incl."
@@ -304,7 +309,7 @@ msgstr "inkl."
 
 #: EAScompliance.php:5740
 msgid "Incl."
-msgstr "inkl."
+msgstr "Inkl."
 
 #: EAScompliance.php:5744
 msgid "Prices are VAT exclusive, you might be obligated to pay VAT on delivery"
@@ -315,8 +320,10 @@ msgstr ""
 #: EAScompliance.php:6311
 msgid ""
 "Customs Duties Missing. We found error in your cart. Please reload page. <a "
-"href=\"./\">reload</a>"
-msgstr "ZOLLGEBÜHREN FEHLEN. Please reload page. <a href=\"./\">neu laden</a>"
+"href=\"./\">reload"
+msgstr ""
+"Zollgebühren fehlen. Wir haben einen Fehler in Ihrem Warenkorb gefunden. Bitte "
+"laden Sie die Seite neu. <a href=\"./\">neu laden"
 
 #: EAScompliance.php:6323 EAScompliance.php:6359 EAScompliance.php:6426
 msgid "PLEASE RE-CALCULATE CUSTOMS DUTIES"
@@ -327,42 +334,48 @@ msgid ""
 "Customer information/delivery address changed. This might influence on the "
 "taxes in your order. Please press button \"Recalculate taxes and duties\""
 msgstr ""
+"Kundeninformationen/Lieferadresse geändert. Dies kann die Steuern in Ihrer "
+"Bestellung beeinflussen. Bitte klicken Sie auf die Schaltfläche \"Steuern und "
+"Abgaben neu berechnen\""
 
 #: EAScompliance.php:6432
 msgid ""
 "Cart contend changed. Taxes should be recalculated. Please press button "
 "\"Recalculate taxes and duties\""
 msgstr ""
+"Warenkorbinhalt geändert. Die Steuern sollten neu berechnet werden. Bitte "
+"klicken Sie auf die Schaltfläche \"Steuern und Abgaben neu berechnen\""
 
 #: EAScompliance.php:6445
 msgid ""
-"Total order amount unexpectedly changed. Taxes should be recalculated. "
-"Please press button \"Recalculate taxes and duties\""
+"Total order amount unexpectedly changed. Taxes should be recalculated. Please "
+"press button \"Recalculate taxes and duties\""
 msgstr ""
+"Der Gesamtbestellbetrag hat sich unerwartet geändert. Die Steuern sollten neu "
+"berechnet werden. Bitte klicken Sie auf die Schaltfläche \"Steuern und Abgaben "
+"neu berechnen\""
 
 #: EAScompliance.php:6522
 msgid "number of order_items does not match number of items in cart"
 msgstr ""
-"Die order_items stimmt nicht mit der Anzahl der Artikel im Warenkorb überein"
+"Die Anzahl der order_items stimmt nicht mit der Anzahl der Artikel im "
+"Warenkorb überein"
 
 #: EAScompliance.php:6815
-#, fuzzy, php-format
-#| msgid "Notify Order number $order_id successful"
+#, php-format
 msgid "Notify Order number %s successful"
-msgstr "Benachrichtigung Bestellnummer $order_id erfolgreich"
+msgstr "Benachrichtigung Bestellnummer %s erfolgreich"
 
 #: EAScompliance.php:6826
-#, fuzzy, php-format
-#| msgid "Notify Order number $order_id failed: "
+#, php-format
 msgid "Notify Order number %s failed: "
-msgstr "Benachrichtigung Bestellnummer $order_id fehlgeshlagen: "
+msgstr "Benachrichtigung Bestellnummer %s fehlgeschlagen: "
 
 #: EAScompliance.php:6947
 msgid ""
-"Order status changed from $status_from to $status_to .  EAS API payment "
-"notified"
+"Order status changed from $status_from to$status_to .  EAS API payment notified"
 msgstr ""
-"Der Bestellstatus wurde von $status_from zu $status_to geändert. EAS API-"
+"Der Bestellstatus wurde von $status_from zu$status_to geändert. EAS API-"
 "Zahlung gemeldet"
 
 #: EAScompliance.php:6966 EAScompliance.php:10083
@@ -370,10 +383,9 @@ msgid "Order status change notification failed: "
 msgstr "Benachrichtigung über Bestellstatusänderung fehlgeschlagen: "
 
 #: EAScompliance.php:7037
-#, fuzzy, php-format
-#| msgid "Order $order_id payment notified to EAS"
+#, php-format
 msgid "Order %s payment notified to EAS"
-msgstr "Bezahlung der Bestellung $order_id an EAS gemeldet"
+msgstr "Bezahlung der Bestellung %s an EAS gemeldet"
 
 #: EAScompliance.php:7045
 msgid ""
@@ -381,34 +393,33 @@ msgid ""
 "provided. Login to dashboard to create shipments"
 msgstr ""
 "EAS EU-Konformität: Bestellung erstellt. Kann nicht versendet werden, da S10 "
-"nicht bereitgestellt wird. Melden Sie sich beim Dashboard an, um Sendungen "
-"zu erstellen"
+"nicht bereitgestellt wird. Melden Sie sich beim Dashboard an, um Sendungen zu "
+"erstellen"
 
 #: EAScompliance.php:7055 EAScompliance.php:7317
-#, fuzzy, php-format
-#| msgid "Order status change notification failed: "
+#, php-format
 msgid "Order %s payment notification failed: "
-msgstr "Benachrichtigung über Bestellstatusänderung fehlgeschlagen: "
+msgstr "Zahlungsbenachrichtigung für Bestellung %s fehlgeschlagen: "
 
 #: EAScompliance.php:7125
 msgid "Order status changed to Canceled. EAS API notified."
-msgstr ""
-"Der Bestellstatus wurde von $status_from zu $status_to geändert. EAS API-"
-"Zahlung gemeldet."
+msgstr "Bestellstatus auf Storniert geändert. EAS API benachrichtigt."
 
 #: EAScompliance.php:7221
 msgid ""
-"Order was processed by EAS solution, but returns should be handled in the "
-"EAS dashboard https:///dashaboard.easproject.com "
+"Order was processed by EAS solution, but returns should be handled in the EAS "
+"dashboard https:///dashaboard.easproject.com "
 msgstr ""
+"Die Bestellung wurde von der EAS-Lösung verarbeitet, aber Rücksendungen "
+"sollten im EAS-Dashboard https://dashboard.easproject.com bearbeitet werden "
 
 #: EAScompliance.php:7767
 msgid ""
 "Refund is cancelled. This order was created by different EM from that is "
 "configured in EAS EU compliance plugin."
 msgstr ""
-"Die Rückerstattung $refund_id wurde storniert und wegen unzureichender "
-"Restmenge gelöscht."
+"Die Rückerstattung wurde storniert. Diese Bestellung wurde von einem anderen "
+"EM erstellt als dem, der im EAS EU compliance-Plugin konfiguriert ist."
 
 #: EAScompliance.php:7782
 msgid "Refund create failed: "
@@ -417,39 +428,52 @@ msgstr "Erstellung der Rückerstattung fehlgeschlagen: "
 #: EAScompliance.php:7820
 msgid ""
 "EAS solution reported \"insufficient remaining quantity\". Please create "
-"refund in <a href=\"https://dashboard.easproject.com\">EAS dashboard</a> "
-"manually."
+"refund in <a href=\"https://dashboard.easproject.com\">EAS dashboard manually."
 msgstr ""
+"Die EAS-Lösung meldete \"unzureichende Restmenge\". Bitte erstellen Sie die "
+"Rückerstattung manuell im <a href=\"https://dashboard.easproject.com\">EAS-"
+"Dashboard."
 
 #: EAScompliance.php:7826
 msgid "EAS solution does not support gift card refunds. No actions required."
 msgstr ""
+"Die EAS-Lösung unterstützt keine Rückerstattungen für Geschenkkarten. Keine "
+"Aktion erforderlich."
 
 #: EAScompliance.php:7832 EAScompliance.php:7850
 msgid ""
 "EAS solution was not able to process refund. Please create refund in <a "
-"href=\"https://dashboard.easproject.com\">EAS dashboard</a> manually."
+"href=\"https://dashboard.easproject.com\">EAS dashboard manually."
 msgstr ""
+"Die EAS-Lösung konnte die Rückerstattung nicht verarbeiten. Bitte erstellen "
+"Sie die Rückerstattung manuell im <a href=\"https://"
+"dashboard.easproject.com\">EAS-Dashboard."
 
 #: EAScompliance.php:7838
 #, php-format
 msgid ""
-"EAS does not support zero quantity refunds. Refund %s was not captured by "
-"EAS solution. Please create refund/discount in <a href=\"https://"
-"dashboard.easproject.com\">EAS dashboard</a> manually."
+"EAS does not support zero quantity refunds. Refund %s was not captured by EAS "
+"solution. Please create refund/discount in <a href=\"https://"
+"dashboard.easproject.com\">EAS dashboard manually."
 msgstr ""
+"EAS unterstützt keine Rückerstattungen mit Menge Null. Rückerstattung %s wurde "
+"von der EAS-Lösung nicht erfasst. Bitte erstellen Sie die Rückerstattung/den "
+"Rabatt manuell im <a href=\"https://dashboard.easproject.com\">EAS-Dashboard."
 
 #: EAScompliance.php:7844
 msgid ""
-"EAS solution reported \"Refund total cannot be more than order total\". "
-"Please create refund in <a href=\"https://dashboard.easproject.com\">EAS "
-"dashboard</a> manually."
+"EAS solution reported \"Refund total cannot be more than order total\". Please "
+"create refund in <a href=\"https://dashboard.easproject.com\">EAS dashboard "
+"manually."
 msgstr ""
+"Die EAS-Lösung meldete \"Rückerstattungssumme darf nicht höher als die "
+"Bestellsumme sein\". Bitte erstellen Sie die Rückerstattung manuell im <a "
+"href=\"https://dashboard.easproject.com\">EAS-Dashboard."
 
 #: EAScompliance.php:7888
 #, php-format
 msgid "EAS refund confirm failed with status %s body %s"
-msgstr ""
+msgstr "EAS-Rückerstattungsbestätigung fehlgeschlagen mit Status %s Body %s"
 
 #: EAScompliance.php:7891
 msgid "Refund confirmed to EAS"
@@ -457,7 +481,7 @@ msgstr "Rückerstattung an EAS bestätigt"
 
 #: EAScompliance.php:7896
 msgid "Refund confirm failed: "
-msgstr "Erstellung der Rückerstattung fehlgeschlagen: "
+msgstr "Bestätigung der Rückerstattung fehlgeschlagen: "
 
 #: EAScompliance.php:7917
 msgid "Log EAS order data"
@@ -465,11 +489,11 @@ msgstr "EAS-Auftragsdaten protokollieren"
 
 #: EAScompliance.php:7930
 msgid "Calculate Taxes & Duties EAS"
-msgstr "Steuern und EAS Abgaben berechnen"
+msgstr "Steuern und EAS-Abgaben berechnen"
 
 #: EAScompliance.php:7938
 msgid "Re-Export to EAS"
-msgstr "Re-Export to EAS"
+msgstr "Erneut nach EAS exportieren"
 
 #: EAScompliance.php:8254
 msgid "Info"
@@ -485,7 +509,7 @@ msgstr "Allgemein"
 
 #: EAScompliance.php:8292
 msgid "Enable/Disable"
-msgstr "Aktivieren/deaktivieren"
+msgstr "Aktivieren/Deaktivieren"
 
 #: EAScompliance.php:8299
 msgid "Language"
@@ -497,11 +521,11 @@ msgstr "Wählen Sie die Sprache für die Benutzeroberfläche des Plug-ins"
 
 #: EAScompliance.php:8303
 msgid "Default"
-msgstr "Default"
+msgstr "Standard"
 
 #: EAScompliance.php:8305
 msgid "Store Default"
-msgstr "Geschäft Voreinstellung"
+msgstr "Shop-Standard"
 
 #: EAScompliance.php:8306
 msgid "English"
@@ -525,75 +549,75 @@ msgstr "Italiano"
 
 #: EAScompliance.php:8311
 msgid "Netherlands"
-msgstr "Dutch"
+msgstr "Nederlands"
 
 #: EAScompliance.php:8312
 msgid "Swedish"
-msgstr "Svensk"
+msgstr "Svenska"
 
 #: EAScompliance.php:8313
 msgid "Czech"
-msgstr "Češka"
+msgstr "Čeština"
 
 #: EAScompliance.php:8319
 msgid "Enable test mode"
-msgstr ""
+msgstr "Testmodus aktivieren"
 
 #: EAScompliance.php:8321
 msgid "Check this option, if you are using test credentials"
-msgstr ""
+msgstr "Aktivieren Sie diese Option, wenn Sie Testzugangsdaten verwenden"
 
 #: EAScompliance.php:8327
 msgid "EAS client ID"
-msgstr "EAS-Kunden-ID"
+msgstr "EAS-Client-ID"
 
 #: EAScompliance.php:8329
-#, fuzzy
-#| msgid "Use the client ID you received from EAS Project"
 msgid ""
 "Use the client ID you received from EAS Project Dashboard <a "
-"class=\"easproj_dashboard_url\"></a>"
+"class=\"easproj_dashboard_url\">"
 msgstr ""
-"Verwenden Sie die Kunden-ID, die Sie von EAS Project Dashboard <a href=\\"
-"\"https://dashboard.easproject.com\\\">https://dashboard.easproject.com</a> "
-"erhalten haben"
+"Verwenden Sie die Client-ID, die Sie vom EAS Project Dashboard <a "
+"class=\"easproj_dashboard_url\"> erhalten haben"
 
 #: EAScompliance.php:8335
 msgid "EAS client secret"
-msgstr "EAS-Kunden-Geheimnis"
+msgstr "EAS-Client-Geheimnis"
 
 #: EAScompliance.php:8337
-#, fuzzy
-#| msgid "Use the client ID you received from EAS Project"
 msgid ""
 "Use the client secret you received from EAS Project Dashboard <a "
-"class=\"easproj_dashboard_url\"></a>"
+"class=\"easproj_dashboard_url\">"
 msgstr ""
-"Verwenden Sie die Kunden-ID, die Sie von EAS Project Dashboard <a href=\\"
-"\"https://dashboard.easproject.com\\\">https://dashboard.easproject.com</a> "
-"erhalten haben"
+"Verwenden Sie das Client-Geheimnis, das Sie vom EAS Project Dashboard <a "
+"class=\"easproj_dashboard_url\"> erhalten haben"
 
 #: EAScompliance.php:8344
 msgid "Standard mode"
-msgstr "Standard-Kaufabwicklung"
+msgstr "Standardmodus"
 
 #: EAScompliance.php:8346
 msgid ""
 "This integration type is to be used predominantly by Non-EU electronic "
-"merchants that use only IOSS special VAT scheme. Do not use this option if "
-"you supply goods from within EU territory. VAT will be calculated by "
-"WooCommerce or any third party plugins."
+"merchants that use only IOSS special VAT scheme. Do not use this option if you "
+"supply goods from within EU territory. VAT will be calculated by WooCommerce "
+"or any third party plugins."
 msgstr ""
+"Dieser Integrationstyp ist vorwiegend für Nicht-EU-Onlinehändler bestimmt, die "
+"ausschließlich die besondere IOSS-Mehrwertsteuerregelung nutzen. Verwenden Sie "
+"diese Option nicht, wenn Sie Waren aus dem EU-Gebiet liefern. Die "
+"Mehrwertsteuer wird von WooCommerce oder Plugins von Drittanbietern berechnet."
 
 #: EAScompliance.php:8351
 msgid "IOSS threshold in Standard mode"
-msgstr ""
+msgstr "IOSS-Schwellenwert im Standardmodus"
 
 #: EAScompliance.php:8353
 msgid ""
 "Apply 150 EUR IOSS threshold in EAS standard mode. Option is available only "
 "when EAS plugin is in standard mode."
 msgstr ""
+"150 EUR IOSS-Schwellenwert im EAS-Standardmodus anwenden. Die Option ist nur "
+"verfügbar, wenn sich das EAS-Plugin im Standardmodus befindet."
 
 #: EAScompliance.php:8359
 msgid "Process imported orders"
@@ -601,13 +625,15 @@ msgstr "Importierte Bestellungen verarbeiten"
 
 #: EAScompliance.php:8367
 msgid "Prohibit non IOSS sales to EU countries"
-msgstr ""
+msgstr "Nicht-IOSS-Verkäufe in EU-Länder verbieten"
 
 #: EAScompliance.php:8369
 msgid ""
 "This option will prohibit sales for orders over 150€ (intrinsic value - the "
 "cost of merchandise only without VAT and shipping rate)"
 msgstr ""
+"Diese Option verbietet Verkäufe für Bestellungen über 150 € (Eigenwert – nur "
+"der Warenwert ohne Mehrwertsteuer und Versandkosten)"
 
 #: EAScompliance.php:8374
 msgid "B2B VAT validation"
@@ -616,6 +642,8 @@ msgstr "B2B-Mehrwertsteuervalidierung"
 #: EAScompliance.php:8376
 msgid "Add company VAT number validation on the checkout page"
 msgstr ""
+"Validierung der Umsatzsteuer-Identifikationsnummer des Unternehmens auf der "
+"Kassenseite hinzufügen"
 
 #: EAScompliance.php:8381
 msgid "B2B skip VAT number validation with warning"
@@ -624,63 +652,60 @@ msgstr ""
 "Warnung"
 
 #: EAScompliance.php:8383
-#, fuzzy
-#| msgid ""
-#| "This option allows B2B customer orders with 3rd failed attempt for VAT "
-#| "validation"
 msgid ""
 "The option allows for B2B customer to finalise order even after three "
 "unsuccessful attempts of their VAT number validation."
 msgstr ""
-"Mit dieser Option können B2B-Kunden ihre Bestellung auch nach drei "
-"erfolglosen Versuchen zur Validierung ihrer Umsatzsteuer-"
-"Identifikationsnummer abschließen."
+"Mit dieser Option können B2B-Kunden ihre Bestellung auch nach drei erfolglosen "
+"Versuchen zur Validierung ihrer Umsatzsteuer-Identifikationsnummer abschließen."
 
 #: EAScompliance.php:8388
 msgid "Notification text for the customer will be displayed. "
-msgstr ""
+msgstr "Benachrichtigungstext für den Kunden wird angezeigt. "
 
 #: EAScompliance.php:8390
 msgid ""
-"You can change the text. Notice, text will be saved for default store "
-"language only."
+"You can change the text. Notice, text will be saved for default store language "
+"only."
 msgstr ""
+"Sie können den Text ändern. Hinweis: Der Text wird nur für die Standardsprache "
+"des Shops gespeichert."
 
 #: EAScompliance.php:8394
 msgid "Show payment methods"
-msgstr ""
+msgstr "Zahlungsmethoden anzeigen"
 
 #: EAScompliance.php:8396
 msgid "Load payment methods from server before taxes are calculated"
-msgstr ""
+msgstr "Zahlungsmethoden vom Server laden, bevor Steuern berechnet werden"
 
 #: EAScompliance.php:8401
 msgid "Log levels"
-msgstr "Debuggen"
+msgstr "Protokollstufen"
 
 #: EAScompliance.php:8404
 msgid "Debug messages levels"
-msgstr ""
+msgstr "Stufen für Debug-Meldungen"
 
 #: EAScompliance.php:8411
 msgid "Dump blackbox"
-msgstr ""
+msgstr "Blackbox dumpen"
 
 #: EAScompliance.php:8423
 msgid "Taxation"
-msgstr "Steueroptionen"
+msgstr "Besteuerung"
 
 #: EAScompliance.php:8426
 msgid ""
 "Deduct home VAT for deliveries to countries where tax calculations are  not "
 "supported"
 msgstr ""
-"Ziehen Sie die Mehrwertsteuer für Lieferungen in Länder ab, in denen "
+"Inländische Mehrwertsteuer für Lieferungen in Länder abziehen, in denen "
 "Steuerberechnungen nicht unterstützt werden"
 
 #: EAScompliance.php:8434
 msgid "Handle Northern Ireland as IOSS"
-msgstr ""
+msgstr "Nordirland als IOSS behandeln"
 
 #: EAScompliance.php:8441
 msgid "Non-EU Countries support"
@@ -688,7 +713,7 @@ msgstr "Unterstützung für Nicht-EU-Länder"
 
 #: EAScompliance.php:8444
 msgid "Supported countries outside EU"
-msgstr ""
+msgstr "Unterstützte Länder außerhalb der EU"
 
 #: EAScompliance.php:8450
 msgid "Shipping methods by post"
@@ -700,7 +725,7 @@ msgstr "Wählen Sie Versandarten für die Zustellung per Post"
 
 #: EAScompliance.php:8458 EAScompliance.php:8460
 msgid "Default product type"
-msgstr "Geschenkkarten Produktarten"
+msgstr "Standard-Produkttyp"
 
 #: EAScompliance.php:8463
 msgid "Physical goods"
@@ -712,11 +737,11 @@ msgstr "Status bezahlter Bestellungen"
 
 #: EAScompliance.php:8469
 msgid "Status(es) denoting orders which have been paid for"
-msgstr "Status(e) für Bestellungen, die bezahlt wurden"
+msgstr "Status für Bestellungen, die bezahlt wurden"
 
 #: EAScompliance.php:8475
 msgid "Giftcard product types"
-msgstr "Geschenkkarten Produktarten"
+msgstr "Geschenkkarten-Produktarten"
 
 #: EAScompliance.php:8478
 msgid "Product type(s) used for Gift cards management"
@@ -724,11 +749,11 @@ msgstr "Für die Verwaltung von Geschenkkarten verwendete(r) Produkttyp(en)"
 
 #: EAScompliance.php:8492
 msgid "Freeze prices for all countries"
-msgstr ""
+msgstr "Preise für alle Länder einfrieren"
 
 #: EAScompliance.php:8499
 msgid "Multi-currency convert cart prices"
-msgstr ""
+msgstr "Warenkorbpreise in mehrere Währungen umrechnen"
 
 #: EAScompliance.php:8509
 msgid "Product Attributes"
@@ -749,15 +774,15 @@ msgstr ""
 
 #: EAScompliance.php:8528
 msgid "Warehouse country"
-msgstr ""
+msgstr "Lagerland"
 
 #: EAScompliance.php:8531
 msgid ""
 "Location warehouse country attribute slug. Attribute will be created if does "
 "not exist."
 msgstr ""
-"Slug für den Standort des Warenlagerlandattributs. Attribut wird erstellt, "
-"wenn es nicht vorhanden ist."
+"Slug für das Attribut des Lagerlandes. Attribut wird erstellt, wenn es nicht "
+"vorhanden ist."
 
 #: EAScompliance.php:8537
 msgid "Reduced VAT for TBE"
@@ -768,7 +793,7 @@ msgid ""
 "Reduced VAT for TBE attribute attribute slug. Attribute will be created if "
 "does not exist."
 msgstr ""
-"Reduzierte Mehrwertsteuer für TBE-Attribut-Attribut-Slug. Attribut wird "
+"Slug für das Attribut Reduzierte Mehrwertsteuer für TBE. Attribut wird "
 "erstellt, wenn es nicht vorhanden ist."
 
 #: EAScompliance.php:8546
@@ -780,8 +805,8 @@ msgid ""
 "Act as Disclosed Agent attribute slug. Attribute will be created if does not "
 "exist."
 msgstr ""
-"Act as Disclosed Agent attribute slug. Attribut wird erstellt, wenn es nicht "
-"vorhanden ist."
+"Slug für das Attribut Als offengelegter Agent tätig sein. Attribut wird "
+"erstellt, wenn es nicht vorhanden ist."
 
 #: EAScompliance.php:8555
 msgid "Seller registration country"
@@ -789,11 +814,11 @@ msgstr "Registrierungsland des Verkäufers"
 
 #: EAScompliance.php:8558
 msgid ""
-"Seller registration country attribute slug. Attribute will be created if "
-"does not exist."
+"Seller registration country attribute slug. Attribute will be created if does "
+"not exist."
 msgstr ""
-"Registrierungsland des Verkäufers Attribut-Slug. Attribut wird erstellt, "
-"wenn es nicht vorhanden ist."
+"Slug für das Attribut Registrierungsland des Verkäufers. Attribut wird "
+"erstellt, wenn es nicht vorhanden ist."
 
 #: EAScompliance.php:8564
 msgid "Originating Country"
@@ -804,8 +829,8 @@ msgid ""
 "Originating Country attribute slug. Attribute will be created if does not "
 "exist."
 msgstr ""
-"Herkunftsland Attribut-Slug. Attribut wird erstellt, wenn es nicht vorhanden "
-"ist."
+"Slug für das Attribut Herkunftsland. Attribut wird erstellt, wenn es nicht "
+"vorhanden ist."
 
 #: EAScompliance.php:8577 EAScompliance.php:8580
 msgid "Design"
@@ -813,10 +838,10 @@ msgstr "Design"
 
 #: EAScompliance.php:8584
 msgid ""
-"If empty values are left, default colors and font size will be applied to "
-"the button."
+"If empty values are left, default colors and font size will be applied to the "
+"button."
 msgstr ""
-"Wenn leere Werte übrig bleiben, werden Standardfarben und Schriftgröße auf "
+"Wenn Werte leer gelassen werden, werden Standardfarben und Schriftgröße auf "
 "die Schaltfläche angewendet."
 
 #: EAScompliance.php:8588
@@ -829,7 +854,7 @@ msgstr "Schriftgröße der Schaltfläche"
 
 #: EAScompliance.php:8597
 msgid "Please select font size (without px , only number)"
-msgstr "Bitte Schriftgröße auswählen (ohne px , nur Zahl)"
+msgstr "Bitte Schriftgröße auswählen (ohne px, nur Zahl)"
 
 #: EAScompliance.php:8601
 msgid "Button text color"
@@ -849,11 +874,11 @@ msgstr "Bitte Hintergrundfarbe auswählen"
 
 #: EAScompliance.php:8615
 msgid "Button background color on mouse over"
-msgstr "Hintergrundfarbe der Schaltfläche bei Mauszeiger"
+msgstr "Hintergrundfarbe der Schaltfläche beim Überfahren mit der Maus"
 
 #: EAScompliance.php:8618
 msgid "Please select background color on mouse over"
-msgstr "Bitte Hintergrundfarbe auswählen, wenn Sie mit der Maus darüber fahren"
+msgstr "Bitte Hintergrundfarbe beim Überfahren mit der Maus auswählen"
 
 #: EAScompliance.php:8622
 msgid "Font color on mouse over"
@@ -862,64 +887,70 @@ msgstr "Schriftfarbe bei Mouseover"
 #: EAScompliance.php:8625
 msgid "Please select mouse over color for text on button"
 msgstr ""
-"Bitte wählen Sie die Maus über die Farbe für den Text auf der Schaltfläche"
+"Bitte wählen Sie die Textfarbe auf der Schaltfläche beim Überfahren mit der "
+"Maus"
 
 #: EAScompliance.php:8630
 msgid "Button Example"
-msgstr "Beispiel für Schaltflächen"
+msgstr "Beispiel für Schaltfläche"
 
 #: EAScompliance.php:8639
 msgid "Reload Checkout Page"
-msgstr ""
+msgstr "Kassenseite neu laden"
 
 #: EAScompliance.php:8643
 msgid ""
 "Please use this option only if payment step in the store’s theme can’t be "
 "reached, until checkout page is reloaded"
 msgstr ""
+"Bitte verwenden Sie diese Option nur, wenn der Zahlungsschritt im Theme des "
+"Shops nicht erreicht werden kann, bevor die Kassenseite neu geladen wird"
 
 #: EAScompliance.php:8652
 msgid "Advanced"
-msgstr ""
+msgstr "Erweitert"
 
 #: EAScompliance.php:8656
 msgid "Exclude from change tracking"
-msgstr ""
+msgstr "Von der Änderungsverfolgung ausschließen"
 
 #: EAScompliance.php:8659
 msgid ""
 "Do not check equality for listed fields saved during calculation and when "
 "order is being created"
 msgstr ""
+"Gleichheit für aufgelistete Felder, die während der Berechnung und beim "
+"Erstellen der Bestellung gespeichert wurden, nicht prüfen"
 
 #: EAScompliance.php:8666
 msgid "Linnworks IOSS Number"
-msgstr ""
+msgstr "Linnworks IOSS-Nummer"
 
 #: EAScompliance.php:8668
 msgid "Save IOSS number in the order meta"
-msgstr ""
+msgstr "IOSS-Nummer in den Bestell-Metadaten speichern"
 
 #: EAScompliance.php:8673
-#, fuzzy
-#| msgid "Default"
 msgid "Default HS Code"
-msgstr "Default"
+msgstr "Standard-HS-Code"
 
 #: EAScompliance.php:8675
 msgid ""
 "The default HS code will be applied to products without a configured HS code."
 msgstr ""
+"Der Standard-HS-Code wird auf Produkte ohne konfigurierten HS-Code angewendet."
 
 #: EAScompliance.php:8681
 msgid "Checkout blocks"
-msgstr ""
+msgstr "Kassen-Blöcke"
 
 #: EAScompliance.php:8685
 msgid ""
 "Enable plugin for checkout blocks. Warning: this feature is being developed "
 "and may have limited functionality."
 msgstr ""
+"Plugin für Kassen-Blöcke aktivieren. Warnung: Diese Funktion befindet sich in "
+"der Entwicklung und hat möglicherweise nur eine eingeschränkte Funktionalität."
 
 #: EAScompliance.php:8724
 msgid ""
@@ -927,28 +958,22 @@ msgid ""
 "selling Gift cards please enter Product type(s) in relevant configuration "
 "settings"
 msgstr ""
-"Achtung!  EAS-Plug-in hat Produkttyp(en) für Geschenkkarten erkannt. Wenn "
-"Sie Geschenkkarten verkaufen, geben Sie bitte Produkttyp(en) für "
-"Geschenkkarten in den relevanten Konfigurationseinstellungen ein"
+"Achtung! Das EAS-Plug-in hat Produkttyp(en) für Geschenkkarten erkannt. Wenn "
+"Sie Geschenkkarten verkaufen, geben Sie bitte die Produkttyp(en) in den "
+"relevanten Konfigurationseinstellungen ein"
 
 #: EAScompliance.php:8728
-#, fuzzy
-#| msgid ""
-#| "Landed cost calculation will be prohibbited for EU on checkout because "
-#| "required delivery Phone field is disabled. Please visit Appearance → "
-#| "Customize page. Select \"WooCommerce\" then \"Checkout\" and change "
-#| "settings for the Phone field settings to Optional or Required."
 msgid ""
-"Landed cost calculation will be prohibited for EU on checkout because "
-"required delivery Phone field is disabled. Please visit Appearance > "
-"Customize page. Select \"WooCommerce\" then \"Checkout\" and change settings "
-"for the Phone field settings to Optional or Required."
+"Landed cost calculation will be prohibited for EU on checkout because required "
+"delivery Phone field is disabled. Please visit Appearance > Customize page. "
+"Select \"WooCommerce\" then \"Checkout\" and change settings for the Phone "
+"field settings to Optional or Required."
 msgstr ""
-"Die Berechnung der Landkosten ist für die EU beim Checkout verboten, da das "
-"Feld für das erforderliche Liefertelefon deaktiviert ist. Bitte besuchen Sie "
-"die Seite Erscheinungsbild → Anpassen. Wählen Sie \"WooCommerce\" und dann "
-"\"Kasse\" und ändern Sie die Einstellungen für die Telefonfeldeinstellungen "
-"in Optional oder Erforderlich."
+"Die Einstandspreisberechnung ist für die EU beim Checkout deaktiviert, da das "
+"erforderliche Telefonfeld für die Lieferung deaktiviert ist. Bitte besuchen "
+"Sie die Seite Design > Customizer. Wählen Sie \"WooCommerce\" und dann "
+"\"Kasse\" und ändern Sie die Einstellungen für das Telefonfeld auf Optional "
+"oder Erforderlich."
 
 #: EAScompliance.php:8756 EAScompliance.php:8763
 msgid "EAS MPM"
@@ -964,32 +989,13 @@ msgid "Connection status"
 msgstr "Verbindungsstatus"
 
 #: EAScompliance.php:8824
-#, fuzzy, php-format
-#| msgid ""
-#| "EAS EU compliance plugin stores logs to the WooCommerce default logging "
-#| "folder.<br><br> To see logs, please choose required log file with the "
-#| "following name template <b>eascomplience-YEAR-MONTH-DAY-UniqueID.log</b> "
-#| "from dropdown in upper right corner and press \"View\" in the\n"
-#| "            <a href=\"/wp-admin/admin.php?page=wc-status&tab=logs\n"
-#| "\">Logs page</a>"
-msgid ""
-"EAS EU compliance plugin stores logs to the WooCommerce default logging "
-"folder.<br><br>\n"
-"                To see logs, please choose required log file with the "
-"following name template <b>eascompliance-YEAR-MONTH-DAY-UniqueID.log</b>\n"
-"                from dropdown in upper right corner and press \"View\" in "
-"the <a href=\"%s\">Logs page</a>"
-msgstr ""
-"Das EAS EU-Konformitäts-Plugin speichert Protokolle im Standard-"
-"Protokollierungsordner von WooCommerce.<br><br> Um Protokolle anzuzeigen, "
-"wählen Sie bitte die erforderliche Protokolldatei mit dem folgenden Namen "
-"template <b>eascomplience-YEAR-MONTH-DAY-UniqueID.log</ b> aus der Dropdown-"
-"Liste in der oberen rechten Ecke und drücken Sie \"Ansicht\" in der\n"
-"<a href=\"/wp-admin/admin.php?page=wc-status&tab=logs\">Logs-Seite</a>"
+#, php-format
+msgid "EAS EU compliance plugin stores logs to the WooCommerce default logging "
+msgstr "Das EAS EU-Konformitäts-Plugin speichert Protokolle im Standard-"
 
 #: EAScompliance.php:8977
 msgid "EAS Merchandise module"
-msgstr "EAS Merchandise Modul"
+msgstr "EAS Merchandise-Modul"
 
 #: EAScompliance.php:9055
 msgid "Your EAS Identifier:"
@@ -1009,7 +1015,7 @@ msgstr "Elektronische Schnittstelle"
 
 #: EAScompliance.php:9067
 msgid "Not electronic Interface"
-msgstr "Nicht elektronische Schnittstelle"
+msgstr "Nicht-elektronische Schnittstelle"
 
 #: EAScompliance.php:9071
 msgid "OSS Registered:"
@@ -1025,51 +1031,61 @@ msgstr "Nein"
 
 #: EAScompliance.php:9080
 msgid "Product Description language:"
-msgstr "Produktbeschreibung Sprache:"
+msgstr "Sprache der Produktbeschreibung:"
 
 #: EAScompliance.php:9403
 msgid ""
-"VAT rates for European countries detected in the WooCommerce Tax Settings. "
-"EAS solution will consider all prices as VAT included. Please contact EAS "
-"support at support@easproject.com to check that EAS solution is properly "
-"configured."
+"VAT rates for European countries detected in the WooCommerce Tax Settings. EAS "
+"solution will consider all prices as VAT included. Please contact EAS support "
+"at support@easproject.com to check that EAS solution is properly configured."
 msgstr ""
+"Mehrwertsteuersätze für europäische Länder in den WooCommerce-"
+"Steuereinstellungen erkannt. Die EAS-Lösung betrachtet alle Preise als "
+"inklusive Mehrwertsteuer. Bitte wenden Sie sich an den EAS-Support unter "
+"support@easproject.com, um zu überprüfen, ob die EAS-Lösung korrekt "
+"konfiguriert ist."
 
 #: EAScompliance.php:9416
 msgid ""
-"Authorisation failed, wrong credentials provided. Please check your Client "
-"ID and Client secret."
+"Authorisation failed, wrong credentials provided. Please check your Client ID "
+"and Client secret."
 msgstr ""
-"Autorisierung fehlgeschlagen, falsche Anmeldeinformationen angegeben.  "
-"Überprüfen Sie bitte die EAS-Client-ID und das EAS-Client-Geheimnis."
+"Autorisierung fehlgeschlagen, falsche Anmeldeinformationen angegeben. Bitte "
+"überprüfen Sie Ihre Client-ID und Ihr Client-Geheimnis."
 
 #: EAScompliance.php:9441
 msgid "Sorry, your WooCommerce version \""
-msgstr ""
+msgstr "Entschuldigung, Ihre WooCommerce-Version \""
 
 #: EAScompliance.php:9527
 msgid ""
-"Option \"IOSS threshold in Standard mode\" disabled. Default store currency "
-"is not supported by EU Central Bank and it is not possible to calculate IOSS "
+"Option \"IOSS threshold in Standard mode\" disabled. Default store currency is "
+"not supported by EU Central Bank and it is not possible to calculate IOSS "
 "threshold. Please change store currency before enabling the option. How to "
 "change currency <a href=\"https://woocommerce.com/document/shop-currency/"
-"\">https://woocommerce.com/document/shop-currency/</a>"
+"\">https://woocommerce.com/document/shop-currency/"
 msgstr ""
+"Option \"IOSS-Schwellenwert im Standardmodus\" deaktiviert. Die "
+"Standardwährung des Shops wird von der Europäischen Zentralbank nicht "
+"unterstützt und es ist nicht möglich, den IOSS-Schwellenwert zu berechnen. "
+"Bitte ändern Sie die Shop-Währung, bevor Sie die Option aktivieren. So ändern "
+"Sie die Währung: <a href=\"https://woocommerce.com/document/shop-currency/"
+"\">https://woocommerce.com/document/shop-currency/"
 
 #: EAScompliance.php:9625
 msgid "EAS processed"
-msgstr "Verarbeitete EAS"
+msgstr "Von EAS verarbeitet"
 
 #: EAScompliance.php:9626 EAScompliance.php:9787 EAScompliance.php:9825
 msgid "VAT Scheme"
-msgstr ""
+msgstr "Mehrwertsteuerregelung"
 
 #: EAScompliance.php:9831
 #, php-format
-msgid "VAT Scheme <span class=\"count\">(%s)</span>"
-msgid_plural "VAT Scheme <span class=\"count\">(%s)</span>"
-msgstr[0] ""
-msgstr[1] ""
+msgid "VAT Scheme <span class=\"count\">(%s)"
+msgid_plural "VAT Scheme <span class=\"count\">(%s)"
+msgstr[0] "Mehrwertsteuerregelung <span class=\"count\">(%s)"
+msgstr[1] "Mehrwertsteuerregelungen <span class=\"count\">(%s)"
 
 #: EAScompliance.php:10097
 msgid "B2B Sale"
@@ -1090,286 +1106,8 @@ msgstr "Gültige Umsatzsteuer-Identifikationsnummer"
 #: EAScompliance.php:10123
 msgid "VAT number can be validated manually at"
 msgstr ""
-"Die Umsatzsteuer-Identifikationsnummer kann manuell unter validiert werden"
+"Die Umsatzsteuer-Identifikationsnummer kann manuell validiert werden unter"
 
 #: EAScompliance.php:10124
 msgid "European Commission VIES"
-msgstr "VIES  der Europäischen Kommission"
-
-#, fuzzy
-#~| msgid "Taxes & Duties"
-#~ msgid "Customs duties"
-#~ msgstr "Steuern und Zölle"
-
-#~ msgid "VAT Amount"
-#~ msgstr "Mehrwertsteuerbetrag"
-
-#~ msgid "VAT Rate"
-#~ msgstr "Mehrwertsteuersatz"
-
-#~ msgid "Other fees"
-#~ msgstr "Sonstige Gebühren"
-
-#~ msgid "VAT on Other fees"
-#~ msgstr "Mehrwertsteuer auf sonstige Gebühren"
-
-#~ msgid "EAS API Base URL"
-#~ msgstr "EAS-API-Basis-URL"
-
-#~ msgid "API URL"
-#~ msgstr "API-URL"
-
-#~ msgid "Use the secret you received from EAS Project"
-#~ msgstr ""
-#~ "Verwenden Sie das Geheimnis, das Sie von  EAS Project Dashboard <a href=\\"
-#~ "\"https://dashboard.easproject.com\\\">https://dashboard.easproject.com</"
-#~ "a> erhalten haben"
-
-#~ msgid "B2B VAT confirmation url"
-#~ msgstr "B2B-Mehrwertsteuerbestätigungs-URL"
-
-#~ msgid "To connect to the EAS Merchandise module, follow these steps:"
-#~ msgstr ""
-#~ "Befolgen Sie diese Schritte, um eine Verbindung zum EAS-Warenmodul "
-#~ "herzustellen:"
-
-#, fuzzy
-#~| msgid "Go to WooCommerce → Settings → Advanced → REST API menu."
-#~ msgid "Go to WooCommerce > Settings > Advanced > REST API menu."
-#~ msgstr ""
-#~ "Gehen Sie zu WooCommerce → Einstellungen → Erweitert → REST-API-Menü."
-
-#, fuzzy
-#~| msgid "Press the button “Add key”."
-#~ msgid "Press the button \"Add key\"."
-#~ msgstr "Drücken Sie die Taste \"Schlüssel hinzufügen\"."
-
-#, fuzzy
-#~| msgid ""
-#~| "In opened window, fill Description with any name, set permissions to → "
-#~| "Read/write. User field will be\n"
-#~| "                filled automatically by the system, leave it as is."
-#~ msgid ""
-#~ "In opened window, fill Description with any name, set permissions to > "
-#~ "Read/write. User field will be\n"
-#~ "                filled automatically by the system, leave it as is."
-#~ msgstr ""
-#~ "Füllen Sie im geöffneten Fenster die Beschreibung mit einem beliebigen "
-#~ "Namen aus und setzen Sie die Berechtigungen auf → Lesen / Schreiben. Das "
-#~ "Benutzerfeld wird sein\n"
-#~ "automatisch vom System ausgefüllt, lassen Sie es so wie es ist."
-
-#, fuzzy
-#~| msgid "Press the “Generate API key” button."
-#~ msgid "Press the \"Generate API key\" button."
-#~ msgstr "Klicken Sie auf die Schaltfläche \"API-Schlüssel generieren\"."
-
-#~ msgid "A window with key details will appear. Leave it open."
-#~ msgstr "Ein Fenster mit wichtigen Details wird angezeigt. Lass es offen."
-
-#~ msgid ""
-#~ "Go to <a target=\"_blank\" href=\"https://mpm.easproject.com/\">https://"
-#~ "mpm.easproject.com/</a>"
-#~ msgstr ""
-#~ "Gehe zu <a target=\"_blank\" href=\"https://npm .osten project.com /"
-#~ "\">https://npm.east project.com /</a>"
-
-#~ msgid ""
-#~ "Authenticate using your login and password to the EAS Merchandise module. "
-#~ "Login and password are the\n"
-#~ "                same as for EAS Dashboard."
-#~ msgstr ""
-#~ "Authentifizieren Sie sich mit Ihrem Login und Passwort für das EAS "
-#~ "Merchandise-Modul. Login und Passwort sind die\n"
-#~ "das gleiche gilt für das EAS-Dashboard."
-
-#, fuzzy
-#~| msgid ""
-#~| "Inside EAS Merchandise module, press button “Create” and select "
-#~| "WooCommerce."
-#~ msgid ""
-#~ "Inside EAS Merchandise module, press button \"Create\" and select "
-#~ "WooCommerce."
-#~ msgstr ""
-#~ "Drücken Sie im EAS Merchandise-Modul die Taste \"Erstellen\" und wählen "
-#~ "Sie WooCommerce."
-
-#~ msgid ""
-#~ "In the opened window, insert the following data: Name of the Store, Full "
-#~ "URL and generated API keys\n"
-#~ "                during step 4. Press Save. If inserted data is correct, "
-#~ "the connection will be established."
-#~ msgstr ""
-#~ "Geben Sie im geöffneten Fenster die folgenden Daten ein: Name des "
-#~ "Geschäfts, vollständige URL und generierte API-Schlüssel\n"
-#~ "während Schritt 4. Drücken Sie Speichern. Wenn die eingegebenen Daten "
-#~ "korrekt sind, wird die Verbindung hergestellt."
-
-#~ msgid ""
-#~ "Afterwards, the mapping process is initiated, a new window is opened. Map "
-#~ "fields according to the\n"
-#~ "                detailed instructions available in WC manual (Section "
-#~ "3.7). Please find the manual in our Help desk: <a\n"
-#~ "                        href=\"https://easproject.zendesk.com/hc/en-us/"
-#~ "articles/6152957985053-WooCommerce-full-manual\"\n"
-#~ "                        target=\"_blank\">https://easproject.zendesk.com/"
-#~ "hc/en-us/articles/6152957985053-WooCommerce-full-manual"
-#~ msgstr ""
-#~ "Afterwards, the mapping process is initiated, a new window is opened. Map "
-#~ "fields according to the\n"
-#~ "                detailed instructions available in manual. Please find "
-#~ "the manual in our Help desk: <a\n"
-#~ "                        href=\"https://help.easproject.com/hc/en-us/"
-#~ "articles/11829479851549e\"\n"
-#~ "                        target=\"_blank\">EAS Merchandise module, "
-#~ "connecting and configuration"
-
-#, fuzzy
-#~| msgid ""
-#~| "After proper mapping, Press the “Start processing” button to parse SKU "
-#~| "data from the shop into the\n"
-#~| "                Merchandise module. Parsing make take some time, "
-#~| "depending on the number of SKUs in the Merchant store."
-#~ msgid ""
-#~ "After proper mapping, Press the \"Start processing\" button to parse SKU "
-#~ "data from the shop into the\n"
-#~ "                Merchandise module. Parsing make take some time, "
-#~ "depending on the number of SKUs in the Merchant store."
-#~ msgstr ""
-#~ "Klicken Sie nach dem ordnungsgemäßen Mapping auf die Schaltfläche "
-#~ "\"Verarbeitung starten\", um die SKU-Daten aus dem Shop in die\n"
-#~ "                Warenmodul. Das Parsen dauert einige Zeit, abhängig von "
-#~ "der Anzahl der SKUs im Händlergeschäft."
-
-#~ msgid ""
-#~ "The connection now is established and products from the Merchant’s store "
-#~ "are linked to EAS Merchandise\n"
-#~ "                module."
-#~ msgstr ""
-#~ "Die Verbindung ist nun hergestellt und Produkte aus dem Shop des Händlers "
-#~ "sind mit EAS-Waren verknüpft\n"
-#~ "Modul."
-
-#~ msgid ""
-#~ "Refund $refund_id cancelled and removed due to insufficient remaining "
-#~ "quantity. "
-#~ msgstr ""
-#~ "Die Rückerstattung $refund_id wurde storniert und wegen unzureichender "
-#~ "Restmenge gelöscht. "
-
-#~ msgid "Refund $refund_id cancelled and removed due containing Giftcard. "
-#~ msgstr ""
-#~ "Die Rückerstattung $refund_id ist storniert und wegen der beinhalteten "
-#~ "Geschenkkarte entfernt. "
-
-#~ msgid ""
-#~ "Refund $refund_id cancelled and removed due EAS return management service "
-#~ "temporary unavailable. Please try to create Refund later "
-#~ msgstr ""
-#~ "Die Rückerstattung $refund_id wurde storniert und entfernt, da der EAS-"
-#~ "Rückgabeverwaltungsdienst vorübergehend nicht verfügbar ist. Versuchen "
-#~ "Sie bitte später, eine Rückerstattung zu erstellen "
-
-#~ msgid ""
-#~ "Refund $refund_id cancelled and removed. Please enter quantity greater "
-#~ "then 0 for items to be returned and try again. "
-#~ msgstr ""
-#~ "Rückerstattung $refund_id storniert und entfernt. Bitte geben Sie eine "
-#~ "Menge größer als 0 für Artikel ein, die zurückgegeben werden sollen, und "
-#~ "versuchen Sie es erneut. "
-
-#~ msgid ""
-#~ "Refund $refund_id cancelled and removed. Refund total cannot be more than "
-#~ "order total."
-#~ msgstr ""
-#~ "Rückerstattung $refund_id storniert und entfernt. Die Gesamtsumme der "
-#~ "Rückerstattung darf nicht höher sein als die Gesamtsumme der Bestellung."
-
-#, fuzzy
-#~| msgid ""
-#~| "Refund $refund_id cancelled and removed. Refund total cannot be more "
-#~| "than order total."
-#~ msgid ""
-#~ "Refund $refund_id cancelled and removed. Refund response status is not OK."
-#~ msgstr ""
-#~ "Rückerstattung $refund_id storniert und entfernt. Die Gesamtsumme der "
-#~ "Rückerstattung darf nicht höher sein als die Gesamtsumme der Bestellung."
-
-#~ msgid "No tax rate found, please check plugin settings"
-#~ msgstr "Kein Steuersatz gefunden, bitte Plug-in-Einstellungen prüfen"
-
-#~ msgid "Multiple coupons not supported, please contact support"
-#~ msgstr ""
-#~ "Mehrere Coupons werden nicht unterstützt, bitte wenden Sie sich an den "
-#~ "Support"
-
-#~ msgid "Selected coupon type is not supported, please contact support"
-#~ msgstr ""
-#~ "Der ausgewählte Gutscheintyp wird nicht unterstützt, bitte wenden Sie "
-#~ "sich an den Support"
-
-#~ msgid "Incl. Taxes & Duties: "
-#~ msgstr "Steuern und Zölle. "
-
-#~ msgid ""
-#~ "EAS EU compliance plugin automates your EU & UK VAT and Customs "
-#~ "compliance. EAS EU compliance  is a comprehensive fully automated "
-#~ "solution of EU VAT and Customs for new special EU VAT schemes and UK VAT "
-#~ "and Customs compiance.  With EAS selling to all EU countries and UK is "
-#~ "just as easy as your domestic sales, oreven easier! EAS removes all the "
-#~ "tax and customs compliance barriers preventing your sales throughout the "
-#~ "whole EU and UK!"
-#~ msgstr ""
-#~ "Das EAS EU-Compliance-Plug-in automatisiert Ihre EU- und UK-Umsatzsteuer- "
-#~ "und Zoll-Compliance. EAS EU Compliance ist eine vollständig "
-#~ "automatisierte EU-Umsatzsteuer- und Zolllösung für die neuen EU-"
-#~ "Mehrwertsteuer-Sonderregelungen und die Einhaltung der Mehrwertsteuer- "
-#~ "und Zollbestimmungen im Vereinigten Königreich. Mit EAS ist der Verkauf "
-#~ "in allen EU-Ländern und Großbritannien so einfach wie Ihr nationaler "
-#~ "Verkauf, wenn nicht einfacher! EAS beseitigt alle Steuer- und "
-#~ "Zollschranken, die Ihre Verkäufe in der gesamten EU und im Vereinigten "
-#~ "Königreich verhindern!"
-
-#~ msgid ""
-#~ "Due to correct display of Duties and Taxes for the client EAS compliance "
-#~ "plugin changed setting $setting in the $tax_section"
-#~ msgstr ""
-#~ "Aufgrund der korrekten Anzeige von Zöllen und Steuern für den Kunden hat "
-#~ "das EAS-Compliance-Plug-in die Einstellung $setting in der $tax_section "
-#~ "geändert"
-
-#~ msgid "Display prices during cart and checkout"
-#~ msgstr "Zeigen Sie Preise während des Warenkorbs und der Kaufabwicklung an"
-
-#~ msgid "Tax options"
-#~ msgstr "Steueroptionen"
-
-#~ msgid "Sales order received, updating order $order_id"
-#~ msgstr "Kundenauftrag erhalten, Bestellung $order_id wird aktualisiert"
-
-#, fuzzy
-#~| msgid ""
-#~| "We can’t proceed landed cost calculation because required delivery "
-#~| "address field '$field_name' is disabled. Please contact support to fix "
-#~| "the issue."
-#~ msgid ""
-#~ "We can’t proceed landed cost calculation because required delivery Phone "
-#~ "field is disabled. Please contact support to fix the issue."
-#~ msgstr ""
-#~ "Wir können die Einstandspreisberechnung nicht fortsetzen, da das "
-#~ "erforderliche Lieferadressenfeld \"$field_name\" deaktiviert ist."
-
-#~ msgid "Security check"
-#~ msgstr "Sicherheitskontrolle"
-
-#~ msgid "Version"
-#~ msgstr "Version"
-
-#~ msgid "$payload_total_order_amount $a not equal order total $b"
-#~ msgstr "$payload_total_order_amount $a not equal order total $b"
-
-#~ msgid "Debug"
-#~ msgstr "Debug"
-
-#~ msgid "CUSTOMS DUTIES MISSING"
-#~ msgstr "CUSTOMS DUTIES MISSING"
+msgstr "VIES der Europäischen Kommission"

@@ -14,7 +14,7 @@ msgstr ""
 "X-Poedit-KeywordsList: "
 "__;_e;_ex:1,2c;_n:1,2;_n_noop:1,2;_nx:1,2,4c;_nx_noop:1,2,3c;_x:1,2c;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;EAS_TR\n"
 "X-Poedit-SourceCharset: UTF-8\n"
-"X-Generator: Poedit 3.10\n"
+"X-Generator: Poedit 3.9\n"
 "X-Poedit-SearchPath-0: EAScompliance.php\n"
 
 #: EAScompliance.php:136
@@ -162,32 +162,24 @@ msgid ""
 msgstr ""
 
 #: EAScompliance.php:2347
-#, fuzzy, php-format
-#| msgid ""
-#| "We can’t proceed landed cost calculation because required delivery "
-#| "address field '$field_name' is disabled. Please contact support to fix "
-#| "the issue."
+#, php-format
 msgid ""
 "We can’t proceed landed cost calculation because required delivery address "
 "field '%s' is disabled. Please contact support to fix the issue."
 msgstr ""
 "We can’t proceed landed cost calculation because required delivery address "
-"field '$field_name' is disabled in the store. Please contact store support "
-"to fix the issue."
+"field %s' is disabled in the store. Please contact store support to fix the "
+"issue."
 
 #: EAScompliance.php:2350
-#, fuzzy, php-format
-#| msgid ""
-#| "We can’t proceed landed cost calculation because required delivery "
-#| "address field '$field_name' is disabled. Please contact support to fix "
-#| "the issue."
+#, php-format
 msgid ""
 "We can’t proceed landed cost calculation because required delivery address "
 "field '%s' is empty."
 msgstr ""
 "We can’t proceed landed cost calculation because required delivery address "
-"field '$field_name' is disabled in the store. Please contact store support "
-"to fix the issue."
+"field '%s' is disabled in the store. Please contact store support to fix the "
+"issue."
 
 #: EAScompliance.php:2809 EAScompliance.php:3083
 #, php-format
@@ -510,28 +502,24 @@ msgid "EAS client ID"
 msgstr ""
 
 #: EAScompliance.php:8329
-#, fuzzy
-#| msgid "Use the client ID you received from EAS Project"
 msgid ""
 "Use the client ID you received from EAS Project Dashboard <a "
 "class=\"easproj_dashboard_url\"></a>"
 msgstr ""
-"Use the client ID you received from EAS Project Dashboard <a href=\"https://"
-"dashboard.easproject.com\">https://dashboard.easproject.com</a>"
+"Use the client ID you received from EAS Project Dashboard <a "
+"href=\"easproj_dashboard_url\">https://dashboard.easproject.com</a>"
 
 #: EAScompliance.php:8335
 msgid "EAS client secret"
 msgstr ""
 
 #: EAScompliance.php:8337
-#, fuzzy
-#| msgid "Use the client ID you received from EAS Project"
 msgid ""
 "Use the client secret you received from EAS Project Dashboard <a "
 "class=\"easproj_dashboard_url\"></a>"
 msgstr ""
-"Use the client ID you received from EAS Project Dashboard <a href=\"https://"
-"dashboard.easproject.com\">https://dashboard.easproject.com</a>"
+"Use the client ID you received from EAS Project Dashboard <a "
+"href=\"easproj_dashboard_url\">https://dashboard.easproject.com</a>"
 
 #: EAScompliance.php:8344
 msgid "Standard mode"

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: eascompliance\n"
 "POT-Creation-Date: 2026-12-28 20:52+0200\n"
-"PO-Revision-Date: \n"
+"PO-Revision-Date: 2026-12-29 09:16+0100\n"
 "Last-Translator: \n"
 "Language-Team: info@easproject.com\n"
 "Language: cs_CZ\n"
@@ -12,9 +12,9 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n>=2 && n<=4 ? 1 : 2);\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-KeywordsList: "
-"__;_e;_ex:1,2c;_n:1,2;_n_noop:1,2;_nx:1,2,4c;_nx_noop:1,2,3c;_x:1,2c;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;EAS_TR;Description\n"
+"__;_e;_ex:1,2c;_n:1,2;n_noop:1,2;nx:1,2,4c;nx_noop:1,2,3c;x:1,2c;esc_attr;esc_attr_e;esc_attr_x:1,2c;esc_html;esc_html_e;esc_html_x:1,2c;EAS_TR;Description\n"
 "X-Poedit-SourceCharset: UTF-8\n"
-"X-Generator: Poedit 3.10\n"
+"X-Generator: Poedit 3.9\n"
 "X-Poedit-SearchPath-0: ./EAScompliance.php\n"
 
 #: EAScompliance.php:136
@@ -30,24 +30,21 @@ msgid ""
 "Sorry, we don't support sales over 150€. Please remove some items from the "
 "cart to place the order."
 msgstr ""
+"Omlouváme se, nepodporujeme prodeje nad 150 €. Chcete-li objednávku "
+"dokončit, odstraňte prosím některé položky z košíku."
 
 #: EAScompliance.php:460
-#, fuzzy, php-format
-#| msgid ""
-#| "Plugin '$plugin' deactivated. Sorry we don’t support your WooCommerce "
-#| "version $wc. Please upgrade WooCommerce to latest version."
+#, php-format
 msgid ""
 "Plugin '%s' deactivated. Sorry we don’t support your WooCommerce version %s. "
 "Please upgrade WooCommerce to latest version."
 msgstr ""
-"Plugin '$plugin' byl deaktivován. Omlouváme se, ale vaše verze WooCommerce "
-"$wc již není podporována. Upgradujte WooCommerce na nejnovější verzi."
+"Plugin '%s' byl deaktivován. Omlouváme se, ale vaše verze WooCommerce %s již "
+"není podporována. Upgradujte WooCommerce na nejnovější verzi."
 
 #: EAScompliance.php:1072 EAScompliance.php:1548
 msgid "Please calculate taxes and duties to proceed with order payment"
-msgstr ""
-"Please calculate taxes and duties to proceed with order paymentVypočítejte "
-"daně a cla, abyste mohli pokračovat v platbě objednávky"
+msgstr "Vypočítejte daně a cla, abyste mohli pokračovat v platbě objednávky"
 
 #: EAScompliance.php:1105
 msgid "Taxes & Duties"
@@ -91,9 +88,7 @@ msgstr "potvrzení"
 
 #: EAScompliance.php:1535
 msgid "Sorry, didn't work, please try again"
-msgstr ""
-"Sorry, didn't work, please try againOmlouváme se, něco nefunguje, zkuste to "
-"prosím znovu"
+msgstr "Omlouváme se, nepodařilo se to, zkuste to prosím znovu"
 
 #: EAScompliance.php:1536
 msgid "Recalculate Taxes and Duties"
@@ -101,52 +96,48 @@ msgstr "Přepočítat daně a cla"
 
 #: EAScompliance.php:1537
 msgid "Standard Checkout"
-msgstr "Standartní pokladna"
+msgstr "Standardní pokladna"
 
 #: EAScompliance.php:1538
 msgid "reload"
-msgstr "znovu načís"
+msgstr "znovu načíst"
 
 #: EAScompliance.php:1539
 msgid "Security check, please reload page. "
-msgstr "Bezpečnostní kontrola, znovu načtěte stránku, "
+msgstr "Bezpečnostní kontrola, znovu načtěte stránku. "
 
 #: EAScompliance.php:1541
 msgid "VAT validation successful"
-msgstr ""
+msgstr "Ověření DIČ (DPH) bylo úspěšné"
 
 #: EAScompliance.php:1542
-msgid "VAT validation failed for $vat in $country"
-msgstr ""
+msgid "VAT validation failed for $vat in$country"
+msgstr "Ověření DIČ (DPH) selhalo pro $vat v zemi$country"
 
 #: EAScompliance.php:1543
 msgid "Validating VAT..."
-msgstr ""
+msgstr "Ověřování DIČ (DPH)..."
 
 #: EAScompliance.php:1544
 msgid "Company VAT number for EU customers only (optional)"
-msgstr ""
+msgstr "DIČ společnosti pouze pro zákazníky z EU (volitelné)"
 
 #: EAScompliance.php:1545
 msgid "Validate"
-msgstr ""
+msgstr "Ověřit"
 
 #: EAScompliance.php:1547
-#, fuzzy
-#| msgid "Please calculate taxes and duties to proceed with order payment"
 msgid "Please calculate taxes before placing order"
-msgstr ""
-"Please calculate taxes and duties to proceed with order paymentVypočítejte "
-"daně a cla, abyste mohli pokračovat v platbě objednávky"
+msgstr "Před zadáním objednávky prosím vypočítejte daně"
 
 #: EAScompliance.php:1618
 msgid ""
 "This attribute is required for EAScompliance plugin. Please don't delete"
-msgstr ""
+msgstr "Tento atribut je vyžadován pro plugin EAScompliance. Prosím nemazat"
 
 #: EAScompliance.php:1671 EAScompliance.php:1731
 msgid "Company VAT number for EU customers only"
-msgstr ""
+msgstr "DIČ společnosti pouze pro zákazníky z EU"
 
 #: EAScompliance.php:1679 EAScompliance.php:1739
 msgid "Unable to set required fields"
@@ -157,6 +148,8 @@ msgid ""
 "System was not able to check entered VAT number. You can proceed with order. "
 "You will be contacted for VAT number check."
 msgstr ""
+"Systém nemohl zkontrolovat zadané DIČ. Můžete pokračovat v objednávce. Pro "
+"kontrolu DIČ budete kontaktováni."
 
 #: EAScompliance.php:2145 EAScompliance.php:2160
 msgid ""
@@ -175,72 +168,65 @@ msgstr ""
 "klíč klienta EAS."
 
 #: EAScompliance.php:2157
-#, fuzzy
-#| msgid ""
-#| "Invalid Credentials provided. Please check EAS client ID and EAS client "
-#| "secret."
 msgid ""
 "Invalid Client credentials provided. Please check EAS client ID and EAS "
 "client secret."
 msgstr ""
-"Byly zadány neplatné přihlašovací údaje. Zkontrolujte ID klienta EAS a tajný "
-"klíč klienta EAS."
+"Byly zadány neplatné přihlašovací údaje klienta. Zkontrolujte ID klienta EAS "
+"a tajný klíč klienta EAS."
 
 #: EAScompliance.php:2347
-#, fuzzy, php-format
-#| msgid ""
-#| "We can’t proceed landed cost calculation because required delivery "
-#| "address field '$field_name' is disabled. Please contact support to fix "
-#| "the issue."
+#, php-format
 msgid ""
 "We can’t proceed landed cost calculation because required delivery address "
 "field '%s' is disabled. Please contact support to fix the issue."
 msgstr ""
-"Nemůžeme pokračovat ve výpočtu ceny za vykládku, protože pole požadované "
-"doručovací adresy „$field_name“ je zakázáno. Chcete-li problém vyřešit, "
+"Nemůžeme pokračovat ve výpočtu celkových nákladů (landed cost), protože "
+"povinné pole doručovací adresy '%s' je zakázáno. Chcete-li problém vyřešit, "
 "kontaktujte podporu."
 
 #: EAScompliance.php:2350
-#, fuzzy, php-format
-#| msgid ""
-#| "We can’t proceed landed cost calculation because required delivery "
-#| "address field '$field_name' is empty."
+#, php-format
 msgid ""
 "We can’t proceed landed cost calculation because required delivery address "
 "field '%s' is empty."
 msgstr ""
-"Nemůžeme pokračovat ve výpočtu ceny za vykládku, protože pole požadované "
-"dodací adresy '$field_name' je prázdné."
+"Nemůžeme pokračovat ve výpočtu celkových nákladů (landed cost), protože "
+"povinné pole dodací adresy '%s' je prázdné."
 
 #: EAScompliance.php:2809 EAScompliance.php:3083
-#, fuzzy, php-format
-#| msgid "Field $fields is required, please enter $fields and try again."
+#, php-format
 msgid "Field %s is required, please enter %s and try again."
-msgstr "Pole $fields je povinné, zadejte $fields a zkuste to znovu."
+msgstr "Pole %s je povinné, zadejte %s a zkuste to znovu."
 
 #: EAScompliance.php:2811 EAScompliance.php:3085
-#, fuzzy, php-format
-#| msgid ""
-#| "Fields [$fields] are required, please enter [$fields], and try again."
+#, php-format
 msgid "Fields [%s] are required, please enter [%s], and try again."
-msgstr ""
-"Pole [$fields] jsou povinná, zadejte prosím [$fields] a zkuste to znovu."
+msgstr "Pole [%s] jsou povinná, zadejte prosím [%s] a zkuste to znovu."
 
 #: EAScompliance.php:3265
 msgid ""
 "Please provide company VAT number. If your company is not registered for "
-"VAT, please enter any number and press \"...try again\" 3 times.  Do not "
+"VAT, please enter any number and press "...try again" 3 times.  Do not "
 "leave the VAT field empty for B2B sales. Note that VAT validation field may "
-"be visible in the \"Shipping address\" section."
+"be visible in the "Shipping address" section."
 msgstr ""
+"Zadejte prosím DIČ společnosti. Pokud vaše společnost není registrována k "
+"DPH, zadejte libovolné číslo a stiskněte 3krát "...try again". U B2B "
+"prodejů nenechávejte pole DIČ prázdné. Upozorňujeme, že pole pro ověření DIČ "
+"může být viditelné v sekci "Doručovací adresa"."
 
 #: EAScompliance.php:3268
 msgid ""
 "Please provide company VAT number. If your company is not registered for "
 "VAT, please remove Company field above. Do not leave the VAT field empty for "
-"B2B sales. Note that VAT validation field may be visible in the \"Shipping "
-"address\" section."
+"B2B sales. Note that VAT validation field may be visible in the "Shipping "
+"address" section."
 msgstr ""
+"Zadejte prosím DIČ společnosti. Pokud vaše společnost není registrována k "
+"DPH, vymažte prosím pole Společnost výše. U B2B prodejů nenechávejte pole "
+"DIČ prázdné. Upozorňujeme, že pole pro ověření DIČ může být viditelné v "
+"sekci "Doručovací adresa"."
 
 #: EAScompliance.php:3294
 msgid ""
@@ -248,6 +234,9 @@ msgid ""
 "registered in the country the order is being delivered to. If this isn`t a "
 "business order, please clear the Company field above to continue."
 msgstr ""
+"Zadané DIČ není v cílové zemi platné. Musí být registrováno v zemi, do "
+"které je objednávka doručována. Pokud se nejedná o firemní objednávku, "
+"pokračujte vymazáním pole Společnost výše."
 
 #: EAScompliance.php:3302
 msgid ""
@@ -255,6 +244,9 @@ msgid ""
 "registered in the country the order is being delivered to. If this isn`t a "
 "business order, please clear the Company field above to continue."
 msgstr ""
+"Uvedené DIČ není v cílové zemi platné. Musí být registrováno v zemi, do "
+"které je objednávka doručována. Pokud se nejedná o firemní objednávku, "
+"pokračujte vymazáním pole Společnost výše."
 
 #: EAScompliance.php:3388
 msgid "Sorry, duplicate item Ids found for these items: "
@@ -272,18 +264,17 @@ msgid ""
 "Landed cost calculation can’t be processed until Delivery Name and address "
 "provided"
 msgstr ""
-"Výpočet nákladů na vykládku nelze zpracovat, dokud nebude uvedeno dodací "
-"jméno a adresa"
+"Výpočet celkových nákladů (landed cost) nelze zpracovat, dokud nebude "
+"uvedeno jméno a adresa pro doručení"
 
 #: EAScompliance.php:4492
 msgid "Order shipping country must be in EU"
 msgstr "Země odeslání objednávky musí být v EU"
 
 #: EAScompliance.php:4572
-#, fuzzy, php-format
-#| msgid "Sorry, duplicate item Ids found for these items: "
+#, php-format
 msgid "no payload item found for order item %s"
-msgstr "Je nám líto, pro tyto položky byla nalezena duplicitní ID položek: "
+msgstr "pro položku objednávky %s nebyla nalezena žádná položka payload"
 
 #: EAScompliance.php:4622
 msgid "createpostsaleorder failed"
@@ -292,26 +283,24 @@ msgstr "vytvoření poprodejní objednávky se nezdařilo"
 #: EAScompliance.php:4775
 #, php-format
 msgid "Tracking number %s notify successful for order %s"
-msgstr ""
+msgstr "Oznámení sledovacího čísla %s pro objednávku %s bylo úspěšné"
 
 #: EAScompliance.php:4781
 #, php-format
 msgid "Tracking number notify failed for order %s"
-msgstr ""
+msgstr "Oznámení sledovacího čísla pro objednávku %s se nezdařilo"
 
 #: EAScompliance.php:5611
-#, fuzzy
-#| msgid "Taxes & Duties"
 msgid " & duties"
-msgstr "Daně a cla"
+msgstr " a cla"
 
 #: EAScompliance.php:5700
 msgid "incl."
-msgstr ""
+msgstr "vč."
 
 #: EAScompliance.php:5740
 msgid "Incl."
-msgstr ""
+msgstr "Vč."
 
 #: EAScompliance.php:5744
 msgid "Prices are VAT exclusive, you might be obligated to pay VAT on delivery"
@@ -320,82 +309,82 @@ msgstr "Ceny jsou bez DPH, můžete být povinni zaplatit DPH při dodání"
 #: EAScompliance.php:6311
 msgid ""
 "Customs Duties Missing. We found error in your cart. Please reload page. <a "
-"href=\"./\">reload</a>"
+"href="./">reload"
 msgstr ""
 "Chybí celní poplatky. Našli jsme chybu ve vašem košíku. Načtěte stránku "
-"znovu. <a href=\"./\">reload</a>"
+"znovu. <a href="./">znovu načíst"
 
 #: EAScompliance.php:6323 EAScompliance.php:6359 EAScompliance.php:6426
 msgid "PLEASE RE-CALCULATE CUSTOMS DUTIES"
-msgstr "PROSÍM PŘEPOČÍTEJTE CELNÍ POVINNOST"
+msgstr "PROSÍM PŘEPOČÍTEJTE CELNÍ POPLATKY"
 
 #: EAScompliance.php:6430
 msgid ""
 "Customer information/delivery address changed. This might influence on the "
-"taxes in your order. Please press button \"Recalculate taxes and duties\""
+"taxes in your order. Please press button "Recalculate taxes and duties""
 msgstr ""
+"Informace o zákazníkovi / doručovací adresa se změnila. To může ovlivnit "
+"daně ve vaší objednávce. Stiskněte prosím tlačítko "Přepočítat daně a cla""
 
 #: EAScompliance.php:6432
 msgid ""
 "Cart contend changed. Taxes should be recalculated. Please press button "
-"\"Recalculate taxes and duties\""
+""Recalculate taxes and duties""
 msgstr ""
+"Obsah košíku se změnil. Daně by měly být přepočítány. Stiskněte prosím "
+"tlačítko "Přepočítat daně a cla""
 
 #: EAScompliance.php:6445
 msgid ""
 "Total order amount unexpectedly changed. Taxes should be recalculated. "
-"Please press button \"Recalculate taxes and duties\""
+"Please press button "Recalculate taxes and duties""
 msgstr ""
+"Celková částka objednávky se neočekávaně změnila. Daně by měly být "
+"přepočítány. Stiskněte prosím tlačítko "Přepočítat daně a cla""
 
 #: EAScompliance.php:6522
 msgid "number of order_items does not match number of items in cart"
-msgstr ""
-"number of order_items does not match number of items in cartpočet položek "
-"objednávky neodpovídá počtu položek v košíku"
+msgstr "počet order_items neodpovídá počtu položek v košíku"
 
 #: EAScompliance.php:6815
-#, fuzzy, php-format
-#| msgid "Notify Order number $order_id successful"
+#, php-format
 msgid "Notify Order number %s successful"
-msgstr "Oznámení čísla objednávky $order_id bylo úspěšné"
+msgstr "Oznámení čísla objednávky %s bylo úspěšné"
 
 #: EAScompliance.php:6826
-#, fuzzy, php-format
-#| msgid "Notify Order number $order_id failed: "
+#, php-format
 msgid "Notify Order number %s failed: "
-msgstr "Oznámení čísla objednávky $order_id bylo neúspěšné "
+msgstr "Oznámení čísla objednávky %s bylo neúspěšné: "
 
 #: EAScompliance.php:6947
 msgid ""
-"Order status changed from $status_from to $status_to .  EAS API payment "
+"Order status changed from $status_from to$status_to .  EAS API payment "
 "notified"
 msgstr ""
-"Stav objednávky se změnil z $status_from na $status_to . EAS API platba "
-"oznámena"
+"Stav objednávky se změnil z $status_from na$status_to. Platba byla oznámena "
+"EAS API"
 
 #: EAScompliance.php:6966 EAScompliance.php:10083
 msgid "Order status change notification failed: "
 msgstr "Oznámení o změně stavu objednávky se nezdařilo: "
 
 #: EAScompliance.php:7037
-#, fuzzy, php-format
-#| msgid "Order $order_id payment notified to EAS"
+#, php-format
 msgid "Order %s payment notified to EAS"
-msgstr "Objednávka $order_id platba oznámena EAS"
+msgstr "Platba objednávky %s byla oznámena EAS"
 
 #: EAScompliance.php:7045
 msgid ""
 "EAS EU compliance: Order created. Cannot make shipments as S10 is not "
 "provided. Login to dashboard to create shipments"
 msgstr ""
-"EAS EU complince: Objednávka vytvořena. Zaslání nelze provést protože S10 "
+"EAS EU compliance: Objednávka vytvořena. Zásilky nelze vytvořit, protože S10 "
 "není k dispozici. Přihlaste se do řídicího panelu a vytvořte zásilky"
 
 #: EAScompliance.php:7055 EAScompliance.php:7317
-#, fuzzy, php-format
-#| msgid "Order status change notification failed: "
+#, php-format
 msgid "Order %s payment notification failed: "
-msgstr "Oznámení o změně stavu objednávky se nezdařilo: "
+msgstr "Oznámení platby objednávky %s se nezdařilo: "
 
 #: EAScompliance.php:7125
 msgid "Order status changed to Canceled. EAS API notified."
@@ -407,7 +396,7 @@ msgid ""
 "EAS dashboard https:///dashaboard.easproject.com "
 msgstr ""
 "Objednávka byla zpracována řešením EAS, ale vrácení by se mělo zpracovávat "
-"na řídicím panelu EAS https:///dashaboard.easproject.com "
+"na řídicím panelu EAS https://dashboard.easproject.com "
 
 #: EAScompliance.php:7767
 msgid ""
@@ -423,40 +412,52 @@ msgstr "Vytvoření refundace se nezdařilo: "
 
 #: EAScompliance.php:7820
 msgid ""
-"EAS solution reported \"insufficient remaining quantity\". Please create "
-"refund in <a href=\"https://dashboard.easproject.com\">EAS dashboard</a> "
+"EAS solution reported "insufficient remaining quantity". Please create "
+"refund in <a href="https://dashboard.easproject.com">EAS dashboard "
 "manually."
 msgstr ""
+"Řešení EAS nahlásilo "nedostatečné zbývající množství". Vytvořte prosím "
+"refundaci ručně na <a href="https://dashboard.easproject.com">řídicím "
+"panelu EAS."
 
 #: EAScompliance.php:7826
 msgid "EAS solution does not support gift card refunds. No actions required."
 msgstr ""
+"Řešení EAS nepodporuje refundace dárkových karet. Není vyžadována žádná akce."
 
 #: EAScompliance.php:7832 EAScompliance.php:7850
 msgid ""
 "EAS solution was not able to process refund. Please create refund in <a "
-"href=\"https://dashboard.easproject.com\">EAS dashboard</a> manually."
+"href="https://dashboard.easproject.com">EAS dashboard manually."
 msgstr ""
+"Řešení EAS nemohlo zpracovat refundaci. Vytvořte prosím refundaci ručně na "
+"<a href="https://dashboard.easproject.com">řídicím panelu EAS."
 
 #: EAScompliance.php:7838
 #, php-format
 msgid ""
 "EAS does not support zero quantity refunds. Refund %s was not captured by "
-"EAS solution. Please create refund/discount in <a href=\"https://"
-"dashboard.easproject.com\">EAS dashboard</a> manually."
+"EAS solution. Please create refund/discount in <a href="https://"
+"dashboard.easproject.com">EAS dashboard manually."
 msgstr ""
+"EAS nepodporuje refundace s nulovým množstvím. Refundace %s nebyla řešením "
+"EAS zaznamenána. Vytvořte prosím refundaci/slevu ručně na <a href="https://"
+"dashboard.easproject.com">řídicím panelu EAS."
 
 #: EAScompliance.php:7844
 msgid ""
-"EAS solution reported \"Refund total cannot be more than order total\". "
-"Please create refund in <a href=\"https://dashboard.easproject.com\">EAS "
-"dashboard</a> manually."
+"EAS solution reported "Refund total cannot be more than order total". "
+"Please create refund in <a href="https://dashboard.easproject.com">EAS "
+"dashboard manually."
 msgstr ""
+"Řešení EAS nahlásilo "Celková částka refundace nesmí být vyšší než "
+"celková částka objednávky". Vytvořte prosím refundaci ručně na <a "
+"href="https://dashboard.easproject.com">řídicím panelu EAS."
 
 #: EAScompliance.php:7888
 #, php-format
 msgid "EAS refund confirm failed with status %s body %s"
-msgstr ""
+msgstr "Potvrzení refundace EAS selhalo se stavem %s a tělem %s"
 
 #: EAScompliance.php:7891
 msgid "Refund confirmed to EAS"
@@ -476,7 +477,7 @@ msgstr "Vypočítat daně a cla EAS"
 
 #: EAScompliance.php:7938
 msgid "Re-Export to EAS"
-msgstr ""
+msgstr "Znovu exportovat do EAS"
 
 #: EAScompliance.php:8254
 msgid "Info"
@@ -484,7 +485,7 @@ msgstr "Info"
 
 #: EAScompliance.php:8255
 msgid "Error"
-msgstr "Error"
+msgstr "Chyba"
 
 #: EAScompliance.php:8288
 msgid "General"
@@ -496,7 +497,7 @@ msgstr "Povolit/Zakázat"
 
 #: EAScompliance.php:8299
 msgid "Language"
-msgstr "Jayzk"
+msgstr "Jazyk"
 
 #: EAScompliance.php:8301
 msgid "Choose language for user interface of plugin"
@@ -508,7 +509,7 @@ msgstr "Výchozí"
 
 #: EAScompliance.php:8305
 msgid "Store Default"
-msgstr "Výchzí obchodu"
+msgstr "Výchozí obchodu"
 
 #: EAScompliance.php:8306
 msgid "English"
@@ -532,47 +533,47 @@ msgstr "Italiano"
 
 #: EAScompliance.php:8311
 msgid "Netherlands"
-msgstr "Dutch"
+msgstr "Nederlands"
 
 #: EAScompliance.php:8312
 msgid "Swedish"
-msgstr "Svensk"
+msgstr "Svenska"
 
 #: EAScompliance.php:8313
 msgid "Czech"
-msgstr "Češka"
+msgstr "Čeština"
 
 #: EAScompliance.php:8319
 msgid "Enable test mode"
-msgstr ""
+msgstr "Povolit testovací režim"
 
 #: EAScompliance.php:8321
 msgid "Check this option, if you are using test credentials"
-msgstr ""
+msgstr "Zaškrtněte tuto možnost, pokud používáte testovací přihlašovací údaje"
 
 #: EAScompliance.php:8327
 msgid "EAS client ID"
 msgstr "EAS ID klienta"
 
 #: EAScompliance.php:8329
-#, fuzzy
-#| msgid "Use the client ID you received from EAS Project"
 msgid ""
 "Use the client ID you received from EAS Project Dashboard <a "
-"class=\"easproj_dashboard_url\"></a>"
-msgstr "Použijte ID klienta, které jste obdrželi od EAS Project"
+"class="easproj_dashboard_url">"
+msgstr ""
+"Použijte ID klienta, které jste obdrželi z řídicího panelu EAS Project <a "
+"class="easproj_dashboard_url">"
 
 #: EAScompliance.php:8335
 msgid "EAS client secret"
-msgstr "EAS skrytý klient"
+msgstr "EAS tajný klíč klienta"
 
 #: EAScompliance.php:8337
-#, fuzzy
-#| msgid "Use the client ID you received from EAS Project"
 msgid ""
 "Use the client secret you received from EAS Project Dashboard <a "
-"class=\"easproj_dashboard_url\"></a>"
-msgstr "Použijte ID klienta, které jste obdrželi od EAS Project"
+"class="easproj_dashboard_url">"
+msgstr ""
+"Použijte tajný klíč klienta, který jste obdrželi z řídicího panelu EAS "
+"Project <a class="easproj_dashboard_url">"
 
 #: EAScompliance.php:8344
 msgid "Standard mode"
@@ -585,16 +586,22 @@ msgid ""
 "you supply goods from within EU territory. VAT will be calculated by "
 "WooCommerce or any third party plugins."
 msgstr ""
+"Tento typ integrace je určen především pro e-shopy mimo EU, které používají "
+"pouze zvláštní režim DPH IOSS. Nepoužívejte tuto možnost, pokud dodáváte "
+"zboží z území EU. DPH bude vypočítána systémem WooCommerce nebo pluginy "
+"třetích stran."
 
 #: EAScompliance.php:8351
 msgid "IOSS threshold in Standard mode"
-msgstr ""
+msgstr "Limit IOSS ve standardním režimu"
 
 #: EAScompliance.php:8353
 msgid ""
 "Apply 150 EUR IOSS threshold in EAS standard mode. Option is available only "
 "when EAS plugin is in standard mode."
 msgstr ""
+"Použít limit IOSS 150 EUR ve standardním režimu EAS. Možnost je dostupná "
+"pouze tehdy, když je plugin EAS ve standardním režimu."
 
 #: EAScompliance.php:8359
 msgid "Process imported orders"
@@ -602,49 +609,55 @@ msgstr "Zpracovat importované objednávky"
 
 #: EAScompliance.php:8367
 msgid "Prohibit non IOSS sales to EU countries"
-msgstr ""
+msgstr "Zakázat prodeje mimo režim IOSS do zemí EU"
 
 #: EAScompliance.php:8369
 msgid ""
 "This option will prohibit sales for orders over 150€ (intrinsic value - the "
 "cost of merchandise only without VAT and shipping rate)"
 msgstr ""
+"Tato možnost zakáže prodeje pro objednávky nad 150 € (vlastní hodnota – "
+"pouze cena zboží bez DPH a dopravy)"
 
 #: EAScompliance.php:8374
 msgid "B2B VAT validation"
-msgstr ""
+msgstr "B2B ověřování DIČ (DPH)"
 
 #: EAScompliance.php:8376
 msgid "Add company VAT number validation on the checkout page"
-msgstr ""
+msgstr "Přidat ověřování DIČ společnosti na stránku pokladny"
 
 #: EAScompliance.php:8381
 msgid "B2B skip VAT number validation with warning"
-msgstr ""
+msgstr "Přeskočit B2B ověřování DIČ s varováním"
 
 #: EAScompliance.php:8383
 msgid ""
 "The option allows for B2B customer to finalise order even after three "
 "unsuccessful attempts of their VAT number validation."
 msgstr ""
+"Tato možnost umožňuje B2B zákazníkovi dokončit objednávku i po třech "
+"neúspěšných pokusech o ověření jeho DIČ."
 
 #: EAScompliance.php:8388
 msgid "Notification text for the customer will be displayed. "
-msgstr ""
+msgstr "Zobrazí se oznamovací text pro zákazníka. "
 
 #: EAScompliance.php:8390
 msgid ""
 "You can change the text. Notice, text will be saved for default store "
 "language only."
 msgstr ""
+"Text můžete změnit. Upozornění: text bude uložen pouze pro výchozí jazyk "
+"obchodu."
 
 #: EAScompliance.php:8394
 msgid "Show payment methods"
-msgstr ""
+msgstr "Zobrazit platební metody"
 
 #: EAScompliance.php:8396
 msgid "Load payment methods from server before taxes are calculated"
-msgstr ""
+msgstr "Načíst platební metody ze serveru před výpočtem daní"
 
 #: EAScompliance.php:8401
 msgid "Log levels"
@@ -652,11 +665,11 @@ msgstr "Úrovně protokolu"
 
 #: EAScompliance.php:8404
 msgid "Debug messages levels"
-msgstr ""
+msgstr "Úrovně ladicích zpráv"
 
 #: EAScompliance.php:8411
 msgid "Dump blackbox"
-msgstr ""
+msgstr "Vypsat blackbox (Dump blackbox)"
 
 #: EAScompliance.php:8423
 msgid "Taxation"
@@ -671,7 +684,7 @@ msgstr ""
 
 #: EAScompliance.php:8434
 msgid "Handle Northern Ireland as IOSS"
-msgstr ""
+msgstr "Zpracovávat Severní Irsko jako IOSS"
 
 #: EAScompliance.php:8441
 msgid "Non-EU Countries support"
@@ -679,7 +692,7 @@ msgstr "Podpora – země mimo EU"
 
 #: EAScompliance.php:8444
 msgid "Supported countries outside EU"
-msgstr ""
+msgstr "Podporované země mimo EU"
 
 #: EAScompliance.php:8450
 msgid "Shipping methods by post"
@@ -699,7 +712,7 @@ msgstr "Fyzické zboží"
 
 #: EAScompliance.php:8466
 msgid "Paid order statuses"
-msgstr "Stav zaplacených objednávek"
+msgstr "Stavy zaplacených objednávek"
 
 #: EAScompliance.php:8469
 msgid "Status(es) denoting orders which have been paid for"
@@ -715,11 +728,11 @@ msgstr "Typ(y) produktu používané pro správu dárkových karet"
 
 #: EAScompliance.php:8492
 msgid "Freeze prices for all countries"
-msgstr ""
+msgstr "Zmrazit ceny pro všechny země"
 
 #: EAScompliance.php:8499
 msgid "Multi-currency convert cart prices"
-msgstr ""
+msgstr "Převádět ceny v košíku pro více měn"
 
 #: EAScompliance.php:8509
 msgid "Product Attributes"
@@ -739,7 +752,7 @@ msgstr "Slug atributu HS kódu. Pokud atribut neexistuje, bude vytvořen."
 
 #: EAScompliance.php:8528
 msgid "Warehouse country"
-msgstr ""
+msgstr "Země skladu"
 
 #: EAScompliance.php:8531
 msgid ""
@@ -757,19 +770,19 @@ msgid ""
 "Reduced VAT for TBE attribute attribute slug. Attribute will be created if "
 "does not exist."
 msgstr ""
-"Slug atributu Snížené DPH pro TBE. Pokud atribut neexistuje, bude vytvořen."
+"Slug atributu Snížená DPH pro TBE. Pokud atribut neexistuje, bude vytvořen."
 
 #: EAScompliance.php:8546
 msgid "Act as Disclosed Agent"
-msgstr "Působení jako odhalený agent"
+msgstr "Působit jako zveřejněný zástupce"
 
 #: EAScompliance.php:8549
 msgid ""
 "Act as Disclosed Agent attribute slug. Attribute will be created if does not "
 "exist."
 msgstr ""
-"Slug atributu Působení jako Odhalený Agent. Pokud atribut neexistuje, bude "
-"vytvořen."
+"Slug atributu Působit jako zveřejněný zástupce. Pokud atribut neexistuje, "
+"bude vytvořen."
 
 #: EAScompliance.php:8555
 msgid "Seller registration country"
@@ -795,7 +808,7 @@ msgstr "Slug atributu země původu. Pokud atribut neexistuje, bude vytvořen."
 
 #: EAScompliance.php:8577 EAScompliance.php:8580
 msgid "Design"
-msgstr "DesignDesign"
+msgstr "Design"
 
 #: EAScompliance.php:8584
 msgid ""
@@ -811,11 +824,11 @@ msgstr "Text tlačítka"
 
 #: EAScompliance.php:8594
 msgid "Button font size"
-msgstr "Button font sizeVelikost fontu textu tlačítka"
+msgstr "Velikost písma tlačítka"
 
 #: EAScompliance.php:8597
 msgid "Please select font size (without px , only number)"
-msgstr "Vyberte prosím velikost písma (bez pixelů, pouze číslo)"
+msgstr "Vyberte prosím velikost písma (bez px, pouze číslo)"
 
 #: EAScompliance.php:8601
 msgid "Button text color"
@@ -835,19 +848,19 @@ msgstr "Vyberte prosím barvu pozadí"
 
 #: EAScompliance.php:8615
 msgid "Button background color on mouse over"
-msgstr "Barva pozadí tlačítka při umístění kurzoru"
+msgstr "Barva pozadí tlačítka při najetí myší"
 
 #: EAScompliance.php:8618
 msgid "Please select background color on mouse over"
-msgstr "Zvolte barvu pozadí při umístění kurzoru"
+msgstr "Zvolte barvu pozadí při najetí myší"
 
 #: EAScompliance.php:8622
 msgid "Font color on mouse over"
-msgstr "Barva textu tlačítka při umístění kurzoru"
+msgstr "Barva textu tlačítka při najetí myší"
 
 #: EAScompliance.php:8625
 msgid "Please select mouse over color for text on button"
-msgstr "Zvolte barvu textu při umístění kurzoru"
+msgstr "Zvolte barvu textu při najetí myší"
 
 #: EAScompliance.php:8630
 msgid "Button Example"
@@ -855,56 +868,61 @@ msgstr "Příklad tlačítka"
 
 #: EAScompliance.php:8639
 msgid "Reload Checkout Page"
-msgstr ""
+msgstr "Znovu načíst stránku pokladny"
 
 #: EAScompliance.php:8643
 msgid ""
 "Please use this option only if payment step in the store’s theme can’t be "
 "reached, until checkout page is reloaded"
 msgstr ""
+"Tuto možnost použijte pouze v případě, že v šabloně obchodu nelze dosáhnout "
+"kroku platby, dokud není stránka pokladny znovu načtena"
 
 #: EAScompliance.php:8652
 msgid "Advanced"
-msgstr ""
+msgstr "Pokročilé"
 
 #: EAScompliance.php:8656
 msgid "Exclude from change tracking"
-msgstr ""
+msgstr "Vyloučit ze sledování změn"
 
 #: EAScompliance.php:8659
 msgid ""
 "Do not check equality for listed fields saved during calculation and when "
 "order is being created"
 msgstr ""
+"Nekontrolovat shodu u uvedených polí uložených během výpočtu a při vytváření "
+"objednávky"
 
 #: EAScompliance.php:8666
 msgid "Linnworks IOSS Number"
-msgstr ""
+msgstr "Číslo IOSS Linnworks"
 
 #: EAScompliance.php:8668
 msgid "Save IOSS number in the order meta"
-msgstr ""
+msgstr "Uložit číslo IOSS do metadat objednávky"
 
 #: EAScompliance.php:8673
-#, fuzzy
-#| msgid "Default"
 msgid "Default HS Code"
-msgstr "Výchozí"
+msgstr "Výchozí HS kód"
 
 #: EAScompliance.php:8675
 msgid ""
 "The default HS code will be applied to products without a configured HS code."
 msgstr ""
+"Výchozí HS kód bude použit u produktů bez nakonfigurovaného HS kódu."
 
 #: EAScompliance.php:8681
 msgid "Checkout blocks"
-msgstr ""
+msgstr "Bloky pokladny"
 
 #: EAScompliance.php:8685
 msgid ""
 "Enable plugin for checkout blocks. Warning: this feature is being developed "
 "and may have limited functionality."
 msgstr ""
+"Povolit plugin pro bloky pokladny. Upozornění: tato funkce je ve vývoji a "
+"může mít omezenou funkčnost."
 
 #: EAScompliance.php:8724
 msgid ""
@@ -912,26 +930,20 @@ msgid ""
 "selling Gift cards please enter Product type(s) in relevant configuration "
 "settings"
 msgstr ""
-"Pozor! Plugin EAS detekoval produkt Typu(s) dárková karta, pokud prodáváte "
-"dárkové karty, zadejte typ(s) v příslušných konfiguračních nastaveních"
+"Pozor! Plugin EAS detekoval typ(y) produktu dárková karta. Pokud prodáváte "
+"dárkové karty, zadejte typ(y) v příslušných konfiguračních nastaveních"
 
 #: EAScompliance.php:8728
-#, fuzzy
-#| msgid ""
-#| "Landed cost calculation will be prohibbited for EU on checkout because "
-#| "required delivery Phone field is disabled. Please visit Appearance → "
-#| "Customize page. Select \"WooCommerce\" then \"Checkout\" and change "
-#| "settings for the Phone field settings to Optional or Required."
 msgid ""
 "Landed cost calculation will be prohibited for EU on checkout because "
 "required delivery Phone field is disabled. Please visit Appearance > "
-"Customize page. Select \"WooCommerce\" then \"Checkout\" and change settings "
+"Customize page. Select "WooCommerce" then "Checkout" and change settings "
 "for the Phone field settings to Optional or Required."
 msgstr ""
-"Přijatý výpočet ceny bude pro EU při pokladně zakázán, protože pole Telefon "
-"pro požadované doručení je deaktivováno. Navštivte stránku Vzhled → "
-"Přizpůsobit. Vyberte „WooCommerce“, poté „Pokladna“ a změňte nastavení pro "
-"pole Telefon na Volitelné nebo Povinné."
+"Výpočet celkových nákladů (landed cost) bude pro EU v pokladně zakázán, "
+"protože povinné pole Telefon pro doručení je zakázáno. Navštivte stránku "
+"Vzhled > Přizpůsobit. Vyberte „WooCommerce“, poté „Pokladna“ a změňte "
+"nastavení pole Telefon na Volitelné nebo Povinné."
 
 #: EAScompliance.php:8756 EAScompliance.php:8763
 msgid "EAS MPM"
@@ -939,7 +951,7 @@ msgstr "EAS MPM"
 
 #: EAScompliance.php:8756 EAScompliance.php:8765 EAScompliance.php:8821
 msgid "EAS Logs"
-msgstr "EAS MPM"
+msgstr "Protokoly EAS"
 
 #: EAScompliance.php:8756 EAScompliance.php:8764 EAScompliance.php:9051
 #: EAScompliance.php:9091
@@ -947,29 +959,34 @@ msgid "Connection status"
 msgstr "Stav připojení"
 
 #: EAScompliance.php:8824
-#, fuzzy, php-format
-#| msgid ""
-#| "EAS EU compliance plugin stores logs to the WooCommerce default logging "
-#| "folder.<br><br> To see logs, please choose required log file with the "
-#| "following name template <b>eascomplience-YEAR-MONTH-DAY-UniqueID.log</b> "
-#| "from dropdown in upper right corner and press \"View\" in the\n"
-#| "            <a href=\"/wp-admin/admin.php?page=wc-status&tab=logs\n"
-#| "\">Logs page</a>"
+#, php-format
 msgid ""
 "EAS EU compliance plugin stores logs to the WooCommerce default logging "
-"folder.<br><br>\n"
+"folder.
+
+
+
+
+
+\n"
 "                To see logs, please choose required log file with the "
-"following name template <b>eascompliance-YEAR-MONTH-DAY-UniqueID.log</b>\n"
-"                from dropdown in upper right corner and press \"View\" in "
-"the <a href=\"%s\">Logs page</a>"
+"following name template eascompliance-YEAR-MONTH-DAY-UniqueID.log\n"
+"                from dropdown in upper right corner and press "View" in "
+"the <a href="%s">Logs page"
 msgstr ""
-"Plugin EAS pro shodu s EU ukládá protokoly do výchozí složky protokolování "
-"WooCommerce.<br><br> Chcete-li zobrazit protokoly, vyberte požadovaný soubor "
-"protokolu s následující šablonou názvu <b>eascomplience-YEAR-MONTH-DAY-"
-"UniqueID.log</b > z rozevíracího seznamu v pravém horním rohu a stiskněte "
-"\"Zobrazit\" v\n"
-"<a href=\"/wp-admin/admin.php?page=wc-status&tab=logs\n"
-"\">Logs page</a>"
+"Plugin EAS EU compliance ukládá protokoly do výchozí složky protokolování "
+"WooCommerce.
+
+
+
+
+
+\n"
+"                Chcete-li zobrazit protokoly, vyberte požadovaný soubor "
+"protokolu s následující šablonou názvu eascompliance-YEAR-MONTH-DAY-"
+"UniqueID.log\n"
+"                z rozevíracího seznamu v pravém horním rohu a stiskněte "
+""Zobrazit" na <a href="%s">stránce Protokoly"
 
 #: EAScompliance.php:8977
 msgid "EAS Merchandise module"
@@ -1032,17 +1049,22 @@ msgstr ""
 "Zkontrolujte prosím své ID klienta a tajný klíč klienta."
 
 #: EAScompliance.php:9441
-msgid "Sorry, your WooCommerce version \""
-msgstr "Je nám líto, vaše verze WooCommerce \""
+msgid "Sorry, your WooCommerce version ""
+msgstr "Je nám líto, vaše verze WooCommerce ""
 
 #: EAScompliance.php:9527
 msgid ""
-"Option \"IOSS threshold in Standard mode\" disabled. Default store currency "
+"Option "IOSS threshold in Standard mode" disabled. Default store currency "
 "is not supported by EU Central Bank and it is not possible to calculate IOSS "
 "threshold. Please change store currency before enabling the option. How to "
-"change currency <a href=\"https://woocommerce.com/document/shop-currency/"
-"\">https://woocommerce.com/document/shop-currency/</a>"
+"change currency <a href="https://woocommerce.com/document/shop-currency/"
+"">https://woocommerce.com/document/shop-currency/"
 msgstr ""
+"Možnost "Limit IOSS ve standardním režimu" je zakázána. Výchozí měna "
+"obchodu není podporována Evropskou centrální bankou a nelze vypočítat limit "
+"IOSS. Před povolením této možnosti změňte měnu obchodu. Jak změnit měnu: <a "
+"href="https://woocommerce.com/document/shop-currency/">https://woocommerce."
+"com/document/shop-currency/"
 
 #: EAScompliance.php:9625
 msgid "EAS processed"
@@ -1050,226 +1072,36 @@ msgstr "Zpracováno EAS"
 
 #: EAScompliance.php:9626 EAScompliance.php:9787 EAScompliance.php:9825
 msgid "VAT Scheme"
-msgstr ""
+msgstr "Režim DPH"
 
 #: EAScompliance.php:9831
 #, php-format
-msgid "VAT Scheme <span class=\"count\">(%s)</span>"
-msgid_plural "VAT Scheme <span class=\"count\">(%s)</span>"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgid "VAT Scheme <span class="count">(%s)"
+msgid_plural "VAT Scheme <span class="count">(%s)"
+msgstr[0] "Režim DPH <span class="count">(%s)"
+msgstr[1] "Režimy DPH <span class="count">(%s)"
+msgstr[2] "Režimů DPH <span class="count">(%s)"
 
 #: EAScompliance.php:10097
 msgid "B2B Sale"
-msgstr ""
+msgstr "B2B prodej"
 
 #: EAScompliance.php:10109
 msgid "Company name"
-msgstr ""
+msgstr "Název společnosti"
 
 #: EAScompliance.php:10114
 msgid "Company VAT Number"
-msgstr ""
+msgstr "DIČ společnosti"
 
 #: EAScompliance.php:10119
 msgid "Valid VAT Number"
-msgstr ""
+msgstr "Platné DIČ"
 
 #: EAScompliance.php:10123
 msgid "VAT number can be validated manually at"
-msgstr ""
+msgstr "DIČ lze ručně ověřit na"
 
 #: EAScompliance.php:10124
 msgid "European Commission VIES"
-msgstr ""
-
-#, fuzzy
-#~| msgid "Taxes & Duties"
-#~ msgid "Customs duties"
-#~ msgstr "Daně a cla"
-
-#~ msgid "Order "
-#~ msgstr "Objednávka "
-
-#~ msgid "EAS API Base URL"
-#~ msgstr "EAS API Base URL"
-
-#~ msgid "API URL"
-#~ msgstr "API URL"
-
-#~ msgid "Use the secret you received from EAS Project"
-#~ msgstr "Použijte skrytý klíč, který jste obdrželi od EAS Project"
-
-#, fuzzy
-#~| msgid "confirmation"
-#~ msgid "B2B VAT confirmation url"
-#~ msgstr "potvrzení"
-
-#~ msgid "To connect to the EAS Merchandise module, follow these steps:"
-#~ msgstr "Chcete-li se připojit k modulu EAS Zboží, postupujte takto:"
-
-#, fuzzy
-#~| msgid "Go to WooCommerce → Settings → Advanced → REST API menu."
-#~ msgid "Go to WooCommerce > Settings > Advanced > REST API menu."
-#~ msgstr "Přejděte do nabídky WooCommerce → Nastavení → Upřesnit → REST API."
-
-#, fuzzy
-#~| msgid "Press the button “Add key”."
-#~ msgid "Press the button \"Add key\"."
-#~ msgstr "Stiskněte tlačítko „Přidat klíč“."
-
-#, fuzzy
-#~| msgid ""
-#~| "In opened window, fill Description with any name, set permissions to → "
-#~| "Read/write. User field will be\n"
-#~| "                filled automatically by the system, leave it as is."
-#~ msgid ""
-#~ "In opened window, fill Description with any name, set permissions to > "
-#~ "Read/write. User field will be\n"
-#~ "                filled automatically by the system, leave it as is."
-#~ msgstr ""
-#~ "V otevřeném okně vyplňte Popis libovolným názvem, nastavte oprávnění na → "
-#~ "Čtení/zápis. Uživatelské pole bude\n"
-#~ "                 automaticky vyplněno systémem, ponechte jej tak, jak je."
-
-#, fuzzy
-#~| msgid "Press the “Generate API key” button."
-#~ msgid "Press the \"Generate API key\" button."
-#~ msgstr "Stiskněte tlačítko „Generovat klíč API“."
-
-#~ msgid "A window with key details will appear. Leave it open."
-#~ msgstr "Zobrazí se okno s klíčovými detaily. To ponchte otevřené."
-
-#~ msgid ""
-#~ "Go to <a target=\"_blank\" href=\"https://mpm.easproject.com/\">https://"
-#~ "mpm.easproject.com/</a>"
-#~ msgstr ""
-#~ "Jděte na <a target=\"_blank\" href=\"https://mpm.easproject.com/"
-#~ "\">https://mpm.easproject.com/</a>"
-
-#~ msgid ""
-#~ "Authenticate using your login and password to the EAS Merchandise module. "
-#~ "Login and password are the\n"
-#~ "                same as for EAS Dashboard."
-#~ msgstr ""
-#~ "Proveďte autentizaci pomocí svého přihlašovacího jména a hesla do modulu "
-#~ "EAS Zboží. Přihlášení a heslo jsou\n"
-#~ "                 stejné jako u EAS Dashboard."
-
-#, fuzzy
-#~| msgid ""
-#~| "Inside EAS Merchandise module, press button “Create” and select "
-#~| "WooCommerce."
-#~ msgid ""
-#~ "Inside EAS Merchandise module, press button \"Create\" and select "
-#~ "WooCommerce."
-#~ msgstr ""
-#~ "Uvnitř modulu EAS Zboží stiskněte tlačítko „Vytvořit“ a vyberte "
-#~ "WooCommerce."
-
-#~ msgid ""
-#~ "In the opened window, insert the following data: Name of the Store, Full "
-#~ "URL and generated API keys\n"
-#~ "                during step 4. Press Save. If inserted data is correct, "
-#~ "the connection will be established."
-#~ msgstr ""
-#~ "Do otevřeného okna vložte tyto údaje: Název obchodu, Úplná URL a "
-#~ "vygenerované API klíče\n"
-#~ "                 během kroku 4. Stiskněte Uložit. Pokud jsou vložená data "
-#~ "správná, spojení se naváže."
-
-#~ msgid ""
-#~ "Afterwards, the mapping process is initiated, a new window is opened. Map "
-#~ "fields according to the\n"
-#~ "                detailed instructions available in WC manual (Section "
-#~ "3.7). Please find the manual in our Help desk: <a\n"
-#~ "                        href=\"https://easproject.zendesk.com/hc/en-us/"
-#~ "articles/6152957985053-WooCommerce-full-manual\"\n"
-#~ "                        target=\"_blank\">https://easproject.zendesk.com/"
-#~ "hc/en-us/articles/6152957985053-WooCommerce-full-manual"
-#~ msgstr ""
-#~ "Poté je zahájen proces mapování, otevře se nové okno. Mapová pole podle\n"
-#~ "                 podrobné pokyny jsou k dispozici v manuálu. Please find "
-#~ "the manual in our Help desk: <a\n"
-#~ "                        href=\"https://help.easproject.com/hc/en-us/"
-#~ "articles/11829479851549\"\n"
-#~ "                        target=\"_blank\">EAS Merchandise module, "
-#~ "connecting and configuration"
-
-#, fuzzy
-#~| msgid ""
-#~| "After proper mapping, Press the “Start processing” button to parse SKU "
-#~| "data from the shop into the\n"
-#~| "                Merchandise module. Parsing make take some time, "
-#~| "depending on the number of SKUs in the Merchant store."
-#~ msgid ""
-#~ "After proper mapping, Press the \"Start processing\" button to parse SKU "
-#~ "data from the shop into the\n"
-#~ "                Merchandise module. Parsing make take some time, "
-#~ "depending on the number of SKUs in the Merchant store."
-#~ msgstr ""
-#~ "Po správném mapování stiskněte tlačítko „Zahájit zpracování“ pro analýzu "
-#~ "dat SKU z obchodu do\n"
-#~ "                 Modul zboží. Analýza trvá nějakou dobu v závislosti na "
-#~ "počtu SKU v obchodě obchodníka."
-
-#~ msgid ""
-#~ "The connection now is established and products from the Merchant’s store "
-#~ "are linked to EAS Merchandise\n"
-#~ "                module."
-#~ msgstr ""
-#~ "Spojení je nyní navázáno a produkty z obchodu obchodníka jsou propojeny s "
-#~ "modulem EAS Zboží."
-
-#~ msgid ""
-#~ "Refund $refund_id cancelled and removed due to insufficient remaining "
-#~ "quantity. "
-#~ msgstr ""
-#~ "Refundace $refund_id byla zrušena a odstraněna z důvodu nedostatečného "
-#~ "zbývajícího množství. "
-
-#~ msgid "Refund $refund_id cancelled and removed due containing Giftcard. "
-#~ msgstr ""
-#~ "Refundace $refund_id byla zrušena a odstraněna v souvislosti s dárkovou "
-#~ "kartou. "
-
-#~ msgid ""
-#~ "Refund $refund_id cancelled and removed due EAS return management service "
-#~ "temporary unavailable. Please try to create Refund later "
-#~ msgstr ""
-#~ "Refundace $refund_id byla zrušena a odstraněna z důvodu dočasné "
-#~ "nedostupnosti služby správy refundací EAS. Zkuste prosím vytvořit "
-#~ "refundaci později "
-
-#~ msgid ""
-#~ "Refund $refund_id cancelled and removed. Please enter quantity greater "
-#~ "then 0 for items to be returned and try again. "
-#~ msgstr ""
-#~ "Refundace $refund_id byla zrušena a odstraněna. Celková refundace nemůže "
-#~ "být vyšší než celková částka objednávky. "
-
-#~ msgid ""
-#~ "Refund $refund_id cancelled and removed. Refund total cannot be more than "
-#~ "order total."
-#~ msgstr ""
-#~ "Refundace $refund_id byla zrušena a odstraněna. Stav odpovědi na vrácení "
-#~ "peněz nebyla OK."
-
-#~ msgid ""
-#~ "Refund $refund_id cancelled and removed. Refund response status is not OK."
-#~ msgstr ""
-#~ "Refundace $refund_id byla zrušena a odstraněna. Stav odpovědi na vrácení "
-#~ "peněz nebyla OK."
-
-#~ msgid "No tax rate found, please check plugin settings"
-#~ msgstr "Nebyla nalezena žádná daňová sazba, zkontrolujte nastavení pluginu"
-
-#~ msgid "Multiple coupons not supported, please contact support"
-#~ msgstr "Více kuponů není podporováno, kontaktujte prosím podporu"
-
-#~ msgid "Selected coupon type is not supported, please contact support"
-#~ msgstr "Vybraný typ kupónu není podporován, kontaktujte prosím podporu"
-
-#~ msgid "Incl. Taxes & Duties: "
-#~ msgstr "Vč. Daně a cla: "
+msgstr "VIES Evropské komise" 
