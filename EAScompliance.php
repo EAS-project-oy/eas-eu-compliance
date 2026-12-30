@@ -2355,6 +2355,19 @@ function eascompliance_make_eas_api_request_json()
 			}
 		}
 
+        $id_provided_by_em ='product_'.(string)$product_id;
+
+        // append suffix if items with same id_provided_by_em already present in order_breakdown_items
+        $suffix = 1;
+        foreach($order_breakdown_items as $item) {
+            if ( $item['id_provided_by_em'] == $id_provided_by_em . ($suffix == 1 ? '' : "#{$suffix}") ) {
+                $suffix += 1;
+            }
+        }
+        if ($suffix > 1) {
+            $id_provided_by_em = $id_provided_by_em . "#{$suffix}";
+        }
+
 		// line_tax is positive when other tax rates for supported countries present, avoid -0
         $cost_provided_by_em = (float)number_format((float)($cart_item['line_total'] + $cart_item['line_tax']) / $cart_item['quantity'], 2, '.', '');
 
@@ -2374,7 +2387,7 @@ function eascompliance_make_eas_api_request_json()
         $order_breakdown_item = array(
             'short_description' => $product->get_name(),
             'long_description' => '',
-            'id_provided_by_em' => 'product_'.(string)$product_id,
+            'id_provided_by_em' => $id_provided_by_em,
             'quantity' => (int)$cart_item['quantity'],
             'cost_provided_by_em' => $cost_provided_by_em,
             'weight' => $product->get_weight() === '' ? 0 : floatval($product->get_weight()),
@@ -2760,6 +2773,17 @@ function eascompliance_make_eas_api_request_json_from_order($order_id)
 			$type_of_goods = 'GIFTCARD';
 		}
 
+        $id_provided_by_em ='product_'.(string)$product_id;
+        // append suffix if items with same id_provided_by_em already present in order_breakdown_items
+        $suffix = 1;
+        foreach($order_breakdown_items as $item) {
+            if ( $item['id_provided_by_em'] == $id_provided_by_em . ($suffix == 1 ? '' : "#{$suffix}") ) {
+                $suffix += 1;
+            }
+        }
+        if ($suffix > 1) {
+            $id_provided_by_em = $id_provided_by_em . "#{$suffix}";
+        }
 
         // avoid -0
         $order_item_tax = $order_item->get_meta('VAT Amount');
@@ -2772,7 +2796,7 @@ function eascompliance_make_eas_api_request_json_from_order($order_id)
         $order_breakdown_item = array(
             'short_description' => $product->get_name(),
             'long_description' => '',
-            'id_provided_by_em' => 'product_'.(string)$product_id,
+            'id_provided_by_em' => $id_provided_by_em,
             'quantity' => $order_item['quantity'],
             'cost_provided_by_em' => $cost_provided_by_em,
             'weight' => $product->get_weight() === '' ? 0 : floatval($product->get_weight()),
@@ -3048,10 +3072,22 @@ function eascompliance_make_eas_api_request_json_from_order2($order_id)
             }
         }
 
+        $id_provided_by_em ='product_'.(string)$product_id;
+        // append suffix if items with same id_provided_by_em already present in order_breakdown_items
+        $suffix = 1;
+        foreach($order_breakdown_items as $item) {
+            if ( $item['id_provided_by_em'] == $id_provided_by_em . ($suffix == 1 ? '' : "#{$suffix}") ) {
+                $suffix += 1;
+            }
+        }
+        if ($suffix > 1) {
+            $id_provided_by_em = $id_provided_by_em . "#{$suffix}";
+        }
+
         $order_breakdown_item = array(
             'short_description' => $product->get_name(),
             'long_description' => '',
-            'id_provided_by_em' => 'product_'.(string)$product_id,
+            'id_provided_by_em' => $id_provided_by_em,
             'quantity' => $order_item['quantity'],
             'weight' => $product->get_weight() === '' ? 0 : floatval($product->get_weight()),
 			'type_of_goods' => $type_of_goods,
@@ -3736,9 +3772,13 @@ function eascompliance_redirect_confirm($eas_checkout_token=null)
         }
         $has_goods_in_cart = false;
 
+        $suffixes = array(); // id_provided_by_em => suffix
         foreach ($cart->cart_contents as $k => &$cart_item) {
             $product_id = $cart_item['variation_id'] ?: $cart_item['product_id'];
             $product = wc_get_product($product_id);
+
+            $id_provided_by_em = 'product_'.(string)$product_id;
+            $suffixes[$id_provided_by_em] += 1;
 
             // match cart_item with payload_item
             $payload_item = null;
@@ -3749,6 +3789,12 @@ function eascompliance_redirect_confirm($eas_checkout_token=null)
                 }
 
                 if ($pi['item_id'] === 'product_'.(string)$product_id) {
+                    $payload_item = $pi;
+                    break;
+                }
+
+                // account for product suffix in payload item_id
+                if ($suffixes[$id_provided_by_em] > 1 && $pi['item_id'] === $id_provided_by_em . "#{$suffixes[$id_provided_by_em]}") {
                     $payload_item = $pi;
                     break;
                 }
@@ -4436,12 +4482,16 @@ function eascompliance_order_createpostsaleorder($order)
             }
         }
 
+        $suffixes = array(); // id_provided_by_em => suffix
         foreach ($order->get_items() as $k => &$order_item) {
             $product_id = $order_item['variation_id'] ?: $order_item['product_id'];
             $product = wc_get_product($product_id);
             if ($product === false) {
                continue;
             }
+
+            $id_provided_by_em = 'product_'.(string)$product_id;
+            $suffixes[$id_provided_by_em] += 1;
 
             $payload_item_found = false;
             foreach ($payload_items as $payload_item) {
@@ -4450,6 +4500,12 @@ function eascompliance_order_createpostsaleorder($order)
                     break;
                 }
                 if ((string)$payload_item['item_id'] === 'product_'.(string)$product_id) {
+                    $payload_item_found = true;
+                    break;
+                }
+
+                // account for product suffix in payload item_id
+                if ($suffixes[$id_provided_by_em] > 1 && $payload_item['item_id'] === $id_provided_by_em . "#{$suffixes[$id_provided_by_em]}") {
                     $payload_item_found = true;
                     break;
                 }
